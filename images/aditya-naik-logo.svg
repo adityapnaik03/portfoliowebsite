@@ -1,48 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 88" width="420" height="88">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 76" width="380" height="76">
   <defs>
     <linearGradient id="frontFace" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#ffffff" />
-      <stop offset="55%" stop-color="#e8eaf6" />
+      <stop offset="60%" stop-color="#e8eaf6" />
       <stop offset="100%" stop-color="#c5cae9" />
     </linearGradient>
-    <linearGradient id="sideBevel" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#9fa8da" />
-      <stop offset="100%" stop-color="#5c6bc0" />
-    </linearGradient>
-    <linearGradient id="deepShadow" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#4e5999" />
-      <stop offset="100%" stop-color="#283593" />
-    </linearGradient>
-    <filter id="glow" x="-15%" y="-15%" width="130%" height="130%">
-      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1f30ff" flood-opacity="0.28" />
+    <filter id="glow" x="-10%" y="-20%" width="120%" height="140%">
+      <feDropShadow dx="2" dy="3" stdDeviation="4" flood-color="#1f30ff" flood-opacity="0.35" />
     </filter>
   </defs>
-
-  <!-- 3D Extruded Geometric AN Monogram -->
-  <g filter="url(#glow)" transform="translate(8, 12)">
-    <!-- 3D Extrusion Back Layer -->
-    <g transform="translate(5, 4)" fill="url(#deepShadow)">
-      <!-- Bold Geometric A with inner cutout -->
-      <path fill-rule="evenodd" d="M0,56 L20,6 L34,6 L54,56 L41,56 L36,43 L18,43 L13,56 Z M21,33 L33,33 L27,17 Z" />
-      <!-- Bold Geometric N -->
-      <polygon points="60,6 73,6 92,38 92,6 105,6 105,56 92,56 73,24 73,56 60,56" />
-    </g>
-    <!-- 3D Mid Bevel Layer -->
-    <g transform="translate(2.5, 2)" fill="url(#sideBevel)">
-      <path fill-rule="evenodd" d="M0,56 L20,6 L34,6 L54,56 L41,56 L36,43 L18,43 L13,56 Z M21,33 L33,33 L27,17 Z" />
-      <polygon points="60,6 73,6 92,38 92,6 105,6 105,56 92,56 73,24 73,56 60,56" />
-    </g>
-    <!-- Front Crisp Metallic White Face -->
-    <g fill="url(#frontFace)">
-      <path fill-rule="evenodd" d="M0,56 L20,6 L34,6 L54,56 L41,56 L36,43 L18,43 L13,56 Z M21,33 L33,33 L27,17 Z" />
-      <polygon points="60,6 73,6 92,38 92,6 105,6 105,56 92,56 73,24 73,56 60,56" />
-    </g>
-  </g>
-
-  <!-- ADITYA NAIK Wordmark in ALL CAPS -->
-  <g transform="translate(128, 0)">
-    <text x="0" y="54" fill="#f4f2ee" font-family="'Bebas Neue', Impact, sans-serif" font-size="44" font-weight="700" letter-spacing="3.5">ADITYA NAIK</text>
-    <rect x="0" y="63" width="212" height="2.5" rx="1.25" fill="#1f30ff" opacity="0.9" />
-    <text x="0" y="79" fill="#8f9bff" font-family="'Inter', sans-serif" font-size="10.5" font-weight="600" letter-spacing="4.2">DEV &amp; AI PORTFOLIO</text>
-  </g>
+  <rect width="380" height="76" rx="12" fill="#0a0e2a" />
+  <text
+    x="190"
+    y="51"
+    text-anchor="middle"
+    fill="url(#frontFace)"
+    filter="url(#glow)"
+    font-family="'Inter', system-ui, sans-serif"
+    font-size="38"
+    font-weight="700"
+    letter-spacing="4"
+  >ᴀᴅɪᴛʏᴀ ɴᴀɪᴋ</text>
 </svg>
