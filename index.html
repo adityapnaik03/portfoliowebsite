@@ -639,18 +639,36 @@
 
       // ==========================================
       // BUILD 3D SMALL-CAPS GEOMETRIC LETTER SHAPES FOR "ᴀᴅɪᴛʏᴀ ɴᴀɪᴋ"
+      // Optical kerning pairs eliminate the gap between Y and A!
       // ==========================================
       function createAdityaNaikShapes() {
-        const letterGap = 1.65;
-        const wordGap = 4.4;
+        const baseGap = 1.05;
+        const wordGap = 3.5;
         const text = "ADITYA NAIK";
-        const widths = { A: 6.8, D: 6.4, I: 1.45, T: 5.8, Y: 6.4, N: 6.2, K: 6.0 };
+        const widths = { A: 6.6, D: 6.2, I: 1.45, T: 5.6, Y: 6.2, N: 6.0, K: 5.8 };
+        const kerning = {
+          AD: 0.05,
+          DI: 0.05,
+          IT: -0.25,
+          TY: -0.95,
+          YA: -1.45, // Tucks A cleanly under Y's right arm so ADITYA has zero gap!
+          NA: -0.15,
+          AI: -0.1,
+          IK: 0.05
+        };
+
+        const getAdvance = (i) => {
+          const ch = text[i];
+          const next = text[i + 1];
+          if (ch === " ") return wordGap;
+          if (!next || next === " ") return widths[ch];
+          const pair = ch + next;
+          return widths[ch] + baseGap + (kerning[pair] || 0);
+        };
 
         let totalW = 0;
         for (let i = 0; i < text.length; i++) {
-          const ch = text[i];
-          if (ch === " ") totalW += wordGap;
-          else totalW += widths[ch] + (i < text.length - 1 && text[i + 1] !== " " ? letterGap : 0);
+          totalW += getAdvance(i);
         }
 
         const shapes = [];
@@ -683,36 +701,36 @@
             continue;
           }
           if (ch === "A") {
-            shapes.push(polyShape([[0,0],[1.45,0],[2.05,1.8],[4.75,1.8],[5.35,0],[6.8,0],[4.1,7.6],[2.7,7.6]], [[2.45,3.05],[3.4,5.95],[4.35,3.05]]));
+            shapes.push(polyShape([[0,0],[1.42,0],[2.0,1.8],[4.6,1.8],[5.18,0],[6.6,0],[3.98,7.6],[2.62,7.6]], [[2.4,3.05],[3.3,5.9],[4.2,3.05]]));
           } else if (ch === "D") {
             const s = new THREE.Shape();
             s.moveTo(cx, oy);
-            s.lineTo(cx + 3.1, oy);
-            s.bezierCurveTo(cx + 5.35, oy, cx + 6.4, oy + 1.35, cx + 6.4, oy + 3.8);
-            s.bezierCurveTo(cx + 6.4, oy + 6.25, cx + 5.35, oy + 7.6, cx + 3.1, oy + 7.6);
+            s.lineTo(cx + 3.0, oy);
+            s.bezierCurveTo(cx + 5.2, oy, cx + 6.2, oy + 1.35, cx + 6.2, oy + 3.8);
+            s.bezierCurveTo(cx + 6.2, oy + 6.25, cx + 5.2, oy + 7.6, cx + 3.0, oy + 7.6);
             s.lineTo(cx, oy + 7.6);
             s.closePath();
             const h = new THREE.Path();
-            h.moveTo(cx + 1.4, oy + 1.32);
-            h.lineTo(cx + 1.4, oy + 6.28);
-            h.lineTo(cx + 3.0, oy + 6.28);
-            h.bezierCurveTo(cx + 4.4, oy + 6.28, cx + 5.0, oy + 5.3, cx + 5.0, oy + 3.8);
-            h.bezierCurveTo(cx + 5.0, oy + 2.3, cx + 4.4, oy + 1.32, cx + 3.0, oy + 1.32);
+            h.moveTo(cx + 1.38, oy + 1.32);
+            h.lineTo(cx + 1.38, oy + 6.28);
+            h.lineTo(cx + 2.9, oy + 6.28);
+            h.bezierCurveTo(cx + 4.25, oy + 6.28, cx + 4.82, oy + 5.3, cx + 4.82, oy + 3.8);
+            h.bezierCurveTo(cx + 4.82, oy + 2.3, cx + 4.25, oy + 1.32, cx + 2.9, oy + 1.32);
             h.closePath();
             s.holes.push(h);
             shapes.push(s);
           } else if (ch === "I") {
             shapes.push(polyShape([[0,0],[1.45,0],[1.45,7.6],[0,7.6]]));
           } else if (ch === "T") {
-            shapes.push(polyShape([[2.18,0],[3.62,0],[3.62,6.28],[5.8,6.28],[5.8,7.6],[0,7.6],[0,6.28],[2.18,6.28]]));
+            shapes.push(polyShape([[2.08,0],[3.52,0],[3.52,6.25],[5.6,6.25],[5.6,7.6],[0,7.6],[0,6.25],[2.08,6.25]]));
           } else if (ch === "Y") {
-            shapes.push(polyShape([[2.48,0],[3.92,0],[3.92,3.15],[6.4,7.6],[4.85,7.6],[3.2,4.55],[1.55,7.6],[0,7.6],[2.48,3.15]]));
+            shapes.push(polyShape([[2.38,0],[3.82,0],[3.82,3.15],[6.2,7.6],[4.65,7.6],[3.1,4.55],[1.55,7.6],[0,7.6],[2.38,3.15]]));
           } else if (ch === "N") {
-            shapes.push(polyShape([[0,0],[1.42,0],[1.42,5.15],[4.78,0],[6.2,0],[6.2,7.6],[4.78,7.6],[4.78,2.45],[1.42,7.6],[0,7.6]]));
+            shapes.push(polyShape([[0,0],[1.4,0],[1.4,5.15],[4.6,0],[6.0,0],[6.0,7.6],[4.6,7.6],[4.6,2.45],[1.4,7.6],[0,7.6]]));
           } else if (ch === "K") {
-            shapes.push(polyShape([[0,0],[1.42,0],[1.42,3.1],[2.25,3.95],[4.4,0],[6.05,0],[3.25,4.75],[5.85,7.6],[4.2,7.6],[1.42,4.55],[1.42,7.6],[0,7.6]]));
+            shapes.push(polyShape([[0,0],[1.4,0],[1.4,3.1],[2.2,3.95],[4.25,0],[5.85,0],[3.15,4.75],[5.65,7.6],[4.05,7.6],[1.4,4.55],[1.4,7.6],[0,7.6]]));
           }
-          cx += widths[ch] + (i < text.length - 1 && text[i + 1] !== " " ? letterGap : 0);
+          cx += getAdvance(i);
         }
         return shapes;
       }
@@ -893,9 +911,10 @@
           host.innerHTML = "";
           host.appendChild(renderer.domElement);
 
+          // Bright Studio Softbox Room (exact divithchhajed.com luminous metallic shine!)
           const pmrem = new THREE.PMREMGenerator(renderer);
           const envScene = new THREE.Scene();
-          envScene.background = new THREE.Color(0x101748);
+          envScene.background = new THREE.Color(0x28357a);
           const addPanel = (px, py, pz, rx, ry, w, h, intensity) => {
             const g = new THREE.PlaneGeometry(w, h);
             const m = new THREE.MeshBasicMaterial({ color: new THREE.Color().setScalar(intensity), side: THREE.DoubleSide });
@@ -904,51 +923,56 @@
             mesh.rotation.set(rx, ry, 0);
             envScene.add(mesh);
           };
-          addPanel(0, 14, 10, Math.PI / 2.4, 0, 32, 16, 10);
-          addPanel(-18, 4, 10, 0, Math.PI / 3, 16, 18, 7);
-          addPanel(18, -4, 10, 0, -Math.PI / 3, 16, 18, 5);
-          addPanel(0, -14, 8, -Math.PI / 2.5, 0, 28, 14, 3.5);
+          addPanel(0, 12, 18, Math.PI / 2.6, 0, 38, 18, 11);
+          addPanel(0, 0, 26, 0, 0, 34, 16, 4.5);
+          addPanel(-22, 4, 14, 0, Math.PI / 3, 24, 24, 9);
+          addPanel(22, -4, 14, 0, -Math.PI / 3, 24, 24, 7);
+          addPanel(0, -16, 12, -Math.PI / 2.6, 0, 36, 18, 5);
           const envRT = pmrem.fromScene(envScene, 0.04);
           scene.environment = envRT.texture;
           pmrem.dispose();
 
-          const dirLight = new THREE.DirectionalLight(0xffffff, 2.8);
-          dirLight.position.set(22, 26, 48);
+          const dirLight = new THREE.DirectionalLight(0xffffff, 2.7);
+          dirLight.position.set(16, 24, 52);
           scene.add(dirLight);
 
-          const rimLight = new THREE.PointLight(0x8f9bff, 55, 160);
-          rimLight.position.set(-38, -14, 26);
+          const rimLight = new THREE.PointLight(0x8f9bff, 65, 180);
+          rimLight.position.set(-40, -12, 32);
           scene.add(rimLight);
 
-          const fillLight = new THREE.PointLight(0x1f30ff, 35, 150);
-          fillLight.position.set(34, -18, 22);
+          const fillLight = new THREE.PointLight(0x3646ff, 45, 170);
+          fillLight.position.set(38, -16, 28);
           scene.add(fillLight);
 
-          const ambLight = new THREE.AmbientLight(0xffffff, 0.55);
+          const ambLight = new THREE.AmbientLight(0xffffff, 0.65);
           scene.add(ambLight);
 
           const shapes = createAdityaNaikShapes();
           const extrudeGeo = new THREE.ExtrudeGeometry(shapes, {
-            depth: 3.4,
+            depth: 3.6,
             bevelEnabled: true,
-            bevelThickness: 0.36,
-            bevelSize: 0.22,
+            bevelThickness: 0.42,
+            bevelSize: 0.24,
             bevelSegments: 5,
-            curveSegments: 14
+            curveSegments: 16
           });
-          extrudeGeo.translate(0, 0, -1.7);
+          extrudeGeo.translate(0, 0, -1.8);
           extrudeGeo.computeVertexNormals();
 
-          const blueColor = new THREE.Color("#2b3eff");
+          const blueColor = new THREE.Color("#2738ff");
           const whiteColor = new THREE.Color("#f4f2ee");
+          const blueEmissive = new THREE.Color("#1f30ff");
+          const whiteEmissive = new THREE.Color("#d0d8ff");
 
           const material = new THREE.MeshPhysicalMaterial({
             color: whiteColor.clone(),
-            metalness: 0.85,
+            emissive: whiteEmissive.clone(),
+            emissiveIntensity: 0.14,
+            metalness: 0.72,
             roughness: 0.16,
             clearcoat: 1.0,
             clearcoatRoughness: 0.06,
-            iridescence: 0.4
+            iridescence: 0.35
           });
 
           const logoGroup = new THREE.Group();
@@ -1063,7 +1087,8 @@
                   st.rotY = st.spinToY;
                 }
               } else if (st.hovering) {
-                st.spinVel += (1.65 - st.spinVel) * Math.min(1, dt * 5);
+                // Smooth crisp self-rotation around Y-axis when cursor is on it!
+                st.spinVel += (2.15 - st.spinVel) * Math.min(1, dt * 6);
                 st.rotY += st.spinVel * dt;
               } else {
                 st.spinVel *= Math.pow(0.05, dt);
@@ -1076,11 +1101,13 @@
             logoGroup.rotation.y = st.rotY;
             logoGroup.rotation.x = st.rotX;
             logoGroup.rotation.z = 0;
-            logoGroup.position.y = Math.sin(elapsed * 1.4) * 0.2;
+            logoGroup.position.y = Math.sin(elapsed * 1.4) * 0.18;
 
             st.lightProgress += (st.targetLight - st.lightProgress) * Math.min(1, dt * 5);
             material.color.copy(blueColor).lerp(whiteColor, st.lightProgress);
-            material.metalness = 0.55 + st.lightProgress * 0.3;
+            material.emissive.copy(blueEmissive).lerp(whiteEmissive, st.lightProgress);
+            material.emissiveIntensity = 0.42 - st.lightProgress * 0.28;
+            material.metalness = 0.52 + st.lightProgress * 0.22;
 
             renderer.render(scene, camera);
             rafId = requestAnimationFrame(animate);
@@ -1450,6 +1477,72 @@
       }
 
       // ==========================================
+      // INLINE HERO PORTRAIT SVGs (Zero broken-image risk!)
+      // ==========================================
+      function HeroGreySVG({ className = "" }) {
+        return (
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" className={className}>
+            <defs>
+              <linearGradient id="greySkin" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#f4f2ee" />
+                <stop offset="100%" stopColor="#d5d7e3" />
+              </linearGradient>
+              <linearGradient id="greyShirt" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor="#e2e4ef" />
+                <stop offset="100%" stopColor="#b8bdd4" />
+              </linearGradient>
+            </defs>
+            <path d="M165,600 C175,495 215,435 280,415 L360,408 C425,420 475,485 495,600 Z" fill="url(#greyShirt)" />
+            <path d="M258,425 C285,455 345,458 380,420 C362,400 288,398 258,425 Z" fill="#c7cce0" />
+            <path d="M286,348 L290,422 C315,434 345,430 356,412 L348,342 Z" fill="url(#greySkin)" />
+            <path d="M254,195 C242,218 238,242 242,256 L224,282 C221,288 224,294 233,296 L239,297 L237,310 C237,315 241,318 244,321 L241,329 C241,337 249,346 266,350 C286,354 316,354 342,340 C376,322 396,274 392,226 C388,168 345,134 294,142 C270,146 260,174 254,195 Z" fill="url(#greySkin)" />
+            <path d="M242,214 C232,188 244,142 280,122 C295,113 316,108 342,115 C364,120 388,136 404,162 C416,182 418,214 408,244 C416,250 422,262 414,274 C404,286 385,286 376,278 C365,296 355,298 348,284 C346,254 342,232 325,218 C318,212 315,228 308,232 C296,238 280,222 268,214 C258,208 248,210 242,214 Z" fill="#eceef6" />
+            <g fill="none" stroke="#8f9bff" strokeWidth="4" strokeLinecap="round">
+              <ellipse cx="256" cy="264" rx="18" ry="15" />
+              <line x1="274" y1="262" x2="328" y2="254" />
+            </g>
+          </svg>
+        );
+      }
+
+      function HeroColorSVG({ className = "", style = {} }) {
+        return (
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" className={className} style={style}>
+            <defs>
+              <linearGradient id="skinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#f2b895" />
+                <stop offset="100%" stopColor="#d48964" />
+              </linearGradient>
+              <linearGradient id="hoodieGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#1f30ff" />
+                <stop offset="50%" stopColor="#1824b8" />
+                <stop offset="100%" stopColor="#0e145c" />
+              </linearGradient>
+              <linearGradient id="hairGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#283059" />
+                <stop offset="100%" stopColor="#0c1026" />
+              </linearGradient>
+            </defs>
+            <path d="M165,600 C175,495 215,435 280,415 L360,408 C425,420 475,485 495,600 Z" fill="url(#hoodieGrad)" />
+            <path d="M258,425 C285,455 345,458 380,420 C362,400 288,398 258,425 Z" fill="#8f9bff" opacity="0.85" />
+            <path d="M245,470 L282,600" stroke="#00e5ff" strokeWidth="4" opacity="0.6" strokeLinecap="round" />
+            <path d="M286,348 L290,422 C315,434 345,430 356,412 L348,342 Z" fill="#c97d5a" />
+            <path d="M254,195 C242,218 238,242 242,256 L224,282 C221,288 224,294 233,296 L239,297 L237,310 C237,315 241,318 244,321 L241,329 C241,337 249,346 266,350 C286,354 316,354 342,340 C376,322 396,274 392,226 C388,168 345,134 294,142 C270,146 260,174 254,195 Z" fill="url(#skinGrad)" />
+            <ellipse cx="332" cy="272" rx="11" ry="17" fill="#d48964" />
+            <path d="M332,262 C336,264 336,278 331,281" fill="none" stroke="#9e5a3b" strokeWidth="2.5" strokeLinecap="round" />
+            <ellipse cx="255" cy="264" rx="4.5" ry="6" fill="#0a0e2a" />
+            <circle cx="254" cy="262" r="1.5" fill="#ffffff" />
+            <path d="M242,214 C232,188 244,142 280,122 C295,113 316,108 342,115 C364,120 388,136 404,162 C416,182 418,214 408,244 C416,250 422,262 414,274 C404,286 385,286 376,278 C365,296 355,298 348,284 C346,254 342,232 325,218 C318,212 315,228 308,232 C296,238 280,222 268,214 C258,208 248,210 242,214 Z" fill="url(#hairGrad)" />
+            <path d="M270,152 C298,136 338,138 368,162" fill="none" stroke="#8f9bff" strokeWidth="4" strokeLinecap="round" opacity="0.45" />
+            <g fill="rgba(143, 155, 255, 0.22)" stroke="#ffffff" strokeWidth="4.5" strokeLinecap="round">
+              <ellipse cx="256" cy="264" rx="18" ry="15" />
+              <line x1="274" y1="262" x2="328" y2="254" />
+            </g>
+          </svg>
+        );
+      }
+
+      // ==========================================
       // HERO SECTION
       // ==========================================
       function HeroSection({ setCursorLabel }) {
@@ -1478,9 +1571,9 @@
           >
             <div className="h-28 sm:h-36" />
 
-            <div className="max-w-[1440px] w-full mx-auto px-6 md:px-10 lg:px-[75px] my-auto pb-20 sm:pb-10 relative z-10">
-              <div className="max-w-[660px]">
-                <h1 className="font-display text-[clamp(2.5rem,min(6.4vw,12vh),6.4rem)] leading-[1.08] tracking-[-0.02em] text-white text-left md:text-right select-none">
+            <div className="max-w-[1440px] w-full mx-auto px-6 md:px-10 lg:px-[75px] my-auto pb-20 sm:pb-10 relative z-20 pointer-events-none">
+              <div className="md:max-w-[56%] lg:max-w-[600px]">
+                <h1 className="font-display text-[clamp(2.3rem,min(5.8vw,11.5vh),5.8rem)] leading-[1.08] tracking-[-0.02em] text-white text-left md:text-right select-none">
                   {lines.map((line, lIdx) => (
                     <span key={lIdx} className="block overflow-hidden whitespace-nowrap">
                       {line.split("").map((ch, cIdx) => (
@@ -1519,7 +1612,7 @@
                 setCursorLabel("");
               }}
               data-cursor-hover="true"
-              className="absolute bottom-0 right-2 sm:right-[clamp(20px,6vw,75px)] w-[clamp(240px,min(64vh,38vw),640px)] aspect-square z-10 pointer-events-auto"
+              className="absolute bottom-0 right-2 sm:right-[clamp(16px,4vw,65px)] w-[clamp(220px,min(54vh,35vw),520px)] aspect-square z-10 pointer-events-auto"
             >
               <div
                 className="absolute inset-[14%] rounded-full transition-opacity duration-300 pointer-events-none"
@@ -1529,11 +1622,9 @@
                   clipPath: spot.active ? `circle(34% at ${spot.x}% ${spot.y}%)` : "circle(0% at 50% 50%)"
                 }}
               />
-              <img src="images/hero-grey.svg" alt="Aditya Naik Silhouette" className="absolute inset-0 w-full h-full object-contain object-bottom pointer-events-none select-none" />
-              <img
-                src="images/hero-color.svg"
-                alt="Aditya Naik Portrait"
-                className="absolute inset-0 w-full h-full object-contain object-bottom pointer-events-none select-none transition-[clip-path] duration-100 ease-out"
+              <HeroGreySVG className="absolute inset-0 w-full h-full pointer-events-none select-none" />
+              <HeroColorSVG
+                className="absolute inset-0 w-full h-full pointer-events-none select-none transition-[clip-path] duration-100 ease-out"
                 style={{ clipPath: spot.active ? `circle(34% at ${spot.x}% ${spot.y}%)` : "circle(0% at 50% 50%)" }}
               />
               {spot.active && (
