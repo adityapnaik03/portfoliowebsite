@@ -77,6 +77,7 @@
       html {
         height: auto;
         background-color: #0a0e2a;
+        overflow-x: clip;
       }
 
       html.lenis, html.lenis body {
@@ -94,7 +95,7 @@
         background-color: #05071a;
         color: #f4f2ee;
         font-family: 'Inter', system-ui, -apple-system, sans-serif;
-        overflow-x: hidden;
+        overflow-x: clip;
         -webkit-font-smoothing: antialiased;
       }
 
@@ -741,6 +742,7 @@
       function Floating3DLogo({
         phase,
         route,
+        heroLight,
         scrolledPastHero,
         inFooter,
         quickMenuOpen,
@@ -858,19 +860,16 @@
             st.spinToY = nearestForward - Math.PI * 2 * 3;
             st.spinVel = 0;
           } else {
+            // Exact divithchhajed.com non-center flight (nav <-> bottom <-> footer):
+            // 1200ms cubic Bézier + spinBurst(Math.sign(dx) * (8 + dist / 90)) easing smoothly back to 0.6 rad/s!
             st.flightType = "cubic";
             st.flightDur = 1200;
             st.spinTurnActive = false;
             const dx = st.toX - st.fromX;
             const dist = Math.hypot(dx, st.toY - st.fromY);
             if (dist > 40) {
-              st.spinTurnActive = true;
-              st.spinTurnT = 0;
-              st.spinTurnDur = 1200;
-              st.spinFromY = st.rotY;
-              const nearestForward = Math.round(st.rotY / (Math.PI * 2)) * (Math.PI * 2);
-              const dir = dx >= 0 ? 1 : -1;
-              st.spinToY = nearestForward + dir * Math.PI * 2 * 2;
+              const dir = dx === 0 ? 1 : Math.sign(dx);
+              st.spinVel = dir * (8 + dist / 90);
             }
           }
 
@@ -884,9 +883,9 @@
             phase === "loading" ||
             phase === "cover" ||
             phase === "reveal" ||
-            (route === "home" && !scrolledPastHero && !inFooter);
+            (route === "home" && heroLight && !inFooter);
           st.targetLight = shouldBeLight ? 1 : 0;
-        }, [phase, route, scrolledPastHero, inFooter]);
+        }, [phase, route, heroLight, inFooter]);
 
         useEffect(() => {
           const host = canvasHostRef.current;
@@ -1270,45 +1269,52 @@
       }
 
       // ==========================================
-      // DYNAMIC SCROLL-DRIVEN CURVED HORIZON RIM (svg.bend-rim)
+      // DYNAMIC SCROLL-DRIVEN CURVED HORIZON RIM (Hero Curtain & Footer Peel)
       // ==========================================
-      function DynamicBendRim({ mainRef }) {
-        const [rimState, setRimState] = useState({ visible: false, y: 0, bend: 0, opacity: 0 });
+      function DynamicBendRim({ mainRef, contentRef, route }) {
+        const [footerRim, setFooterRim] = useState({ visible: false, y: 0, bend: 0, opacity: 0 });
+        const [heroRim, setHeroRim] = useState({ visible: false, y: 0, bend: 0, opacity: 0 });
 
         useEffect(() => {
           let rafId;
           const update = () => {
+            const vh = window.innerHeight;
             if (mainRef.current) {
               const rect = mainRef.current.getBoundingClientRect();
-              const vh = window.innerHeight;
               const y = rect.bottom;
               if (y <= vh + 20 && y >= -40) {
                 const progress = Math.max(0, Math.min(1, (vh - y) / vh));
-                // Arc bows dynamically up to 76px mid-peel and flattens slightly at edges
                 const bend = Math.sin(progress * Math.PI) * 76 + 18;
-                setRimState({ visible: true, y, bend, opacity: Math.min(1, progress * 2.2 + 0.25) });
+                setFooterRim({ visible: true, y, bend, opacity: Math.min(1, progress * 2.2 + 0.25) });
               } else {
-                setRimState((prev) => (prev.visible ? { ...prev, visible: false } : prev));
+                setFooterRim((prev) => (prev.visible ? { ...prev, visible: false } : prev));
               }
+            }
+            if (route === "home" && contentRef.current) {
+              const cRect = contentRef.current.getBoundingClientRect();
+              const cy = cRect.top;
+              if (cy <= vh + 10 && cy >= -20) {
+                const progress = Math.max(0, Math.min(1, (vh - cy) / vh));
+                const bend = Math.sin(progress * Math.PI) * 44 + 8;
+                setHeroRim({ visible: true, y: cy, bend, opacity: Math.sin(progress * Math.PI) * 0.85 + 0.1 });
+              } else {
+                setHeroRim((prev) => (prev.visible ? { ...prev, visible: false } : prev));
+              }
+            } else {
+              setHeroRim((prev) => (prev.visible ? { ...prev, visible: false } : prev));
             }
             rafId = requestAnimationFrame(update);
           };
           rafId = requestAnimationFrame(update);
           return () => cancelAnimationFrame(rafId);
-        }, [mainRef]);
+        }, [mainRef, contentRef, route]);
 
-        if (!rimState.visible) return null;
+        if (!footerRim.visible && !heroRim.visible) return null;
 
         const vw = typeof window !== "undefined" ? window.innerWidth : 1440;
-        const y = rimState.y;
-        const ctrlY = y - rimState.bend;
 
         return (
-          <svg
-            className="fixed inset-0 z-[60] pointer-events-none w-full h-full"
-            preserveAspectRatio="none"
-            style={{ opacity: rimState.opacity }}
-          >
+          <svg className="fixed inset-0 z-[60] pointer-events-none w-full h-full" preserveAspectRatio="none">
             <defs>
               <linearGradient id="bendRimFade" x1="0%" y1="0%" x2="100%" y2="0%">
                 <stop offset="0%" stopColor="#8f9bff" stopOpacity="0" />
@@ -1325,13 +1331,26 @@
                 </feMerge>
               </filter>
             </defs>
-            <path
-              d={`M 0,${y} Q ${vw / 2},${ctrlY} ${vw},${y}`}
-              fill="none"
-              stroke="url(#bendRimFade)"
-              strokeWidth="2.5"
-              filter="url(#bendRimBlur)"
-            />
+            {heroRim.visible && (
+              <path
+                d={`M 0,${heroRim.y} Q ${vw / 2},${heroRim.y - heroRim.bend} ${vw},${heroRim.y}`}
+                fill="none"
+                stroke="url(#bendRimFade)"
+                strokeWidth="2"
+                filter="url(#bendRimBlur)"
+                style={{ opacity: heroRim.opacity }}
+              />
+            )}
+            {footerRim.visible && (
+              <path
+                d={`M 0,${footerRim.y} Q ${vw / 2},${footerRim.y - footerRim.bend} ${vw},${footerRim.y}`}
+                fill="none"
+                stroke="url(#bendRimFade)"
+                strokeWidth="2.5"
+                filter="url(#bendRimBlur)"
+                style={{ opacity: footerRim.opacity }}
+              />
+            )}
           </svg>
         );
       }
@@ -1801,15 +1820,14 @@
       }
 
       // ==========================================
-      // HOME VIEW (With Scroll-Pinned Services Accordion!)
+      // HOME VIEW (Sticky Hero + Curtain .home__content + Pinned Services)
       // ==========================================
-      function HomeView({ onNavigate, setCursorLabel }) {
+      function HomeView({ onNavigate, setCursorLabel, contentRef, headerNode }) {
         const [openService, setOpenService] = useState(0);
         const [hoverService, setHoverService] = useState(null);
         const [floatPos, setFloatPos] = useState({ x: 0, y: 0 });
         const servicesWrapRef = useRef(null);
 
-        // Scroll-pinned auto-cycling through 01 -> 02 -> 03 (exact divithchhajed.com behavior!)
         useEffect(() => {
           const onScroll = () => {
             if (!servicesWrapRef.current || window.innerWidth < 768) return;
@@ -1838,9 +1856,13 @@
 
         return (
           <div className="relative z-[2] bg-[#0a0e2a]">
-            <HeroSection setCursorLabel={setCursorLabel} />
+            {/* Sticky Hero keeps top-right nav pinned behind rising .home__content curtain! */}
+            <div className="relative md:sticky top-0 z-[1]">
+              {headerNode}
+              <HeroSection setCursorLabel={setCursorLabel} />
+            </div>
 
-            <div className="relative z-[2] bg-[#0a0e2a]">
+            <div ref={contentRef} className="relative z-[2] bg-[#0a0e2a]">
               {/* Intro Statement */}
               <section aria-label="About Aditya" className="px-6 md:px-10 lg:px-[75px] pt-[clamp(100px,14vw,220px)] pb-[clamp(60px,8vw,120px)] max-w-[1440px] mx-auto">
                 <p className="text-[clamp(30px,4.4vw,76px)] leading-[1.12] font-medium tracking-[-0.02em] text-[#f4f2ee] max-w-[1300px]">
@@ -2834,12 +2856,14 @@
         const [waitingContent, setWaitingContent] = useState(false);
         const [enteringContent, setEnteringContent] = useState(false);
         const [scrolledPastHero, setScrolledPastHero] = useState(false);
+        const [heroLight, setHeroLight] = useState(true);
         const [inFooter, setInFooter] = useState(false);
         const [quickMenuOpen, setQuickMenuOpen] = useState(false);
         const [mobileOpen, setMobileOpen] = useState(false);
         const [cursorLabel, setCursorLabel] = useState("");
         const [contactOpen, setContactOpen] = useState(false);
         const mainRef = useRef(null);
+        const homeContentRef = useRef(null);
 
         // Initialize Lenis Smooth Scrolling
         useEffect(() => {
@@ -2866,6 +2890,7 @@
         useEffect(() => {
           const onScroll = () => {
             const vh = window.innerHeight;
+            setHeroLight(window.scrollY < vh * 0.85);
             setScrolledPastHero((prev) => (prev ? window.scrollY > vh * 0.15 : window.scrollY > vh * 0.3));
             if (mainRef.current) {
               const rect = mainRef.current.getBoundingClientRect();
@@ -2909,6 +2934,7 @@
             window.location.hash = target === "home" ? "#/" : `#/${target}`;
             if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true });
             else window.scrollTo(0, 0);
+            setHeroLight(true);
             setScrolledPastHero(false);
             setInFooter(false);
 
@@ -2951,8 +2977,32 @@
             ? { label: "ABOUT", key: "about" }
             : { label: "HOME", key: "home" };
 
+        const headerBar = (
+          <header className="absolute top-0 left-0 right-0 z-30 px-6 md:px-10 lg:px-[75px] pt-[36px] sm:pt-[52px]">
+            <div className="max-w-[1440px] mx-auto flex items-center justify-end">
+              <nav className="hidden md:flex items-center gap-[clamp(22px,3.8vw,68px)]">
+                {navItems.map((item) => (
+                  <button
+                    key={item.key}
+                    onClick={() => navigate(item.key)}
+                    className={`font-display text-[clamp(24px,2.5vw,42px)] tracking-[-0.04em] transition-colors ${
+                      route === item.key ? "text-[#8f9bff]" : "text-white"
+                    }`}
+                  >
+                    <RollingText text={item.label} />
+                  </button>
+                ))}
+              </nav>
+
+              <button onClick={() => setMobileOpen(!mobileOpen)} className="md:hidden px-3.5 py-2 rounded-full border border-[#1d2560] bg-[#141a45]/70 font-display text-lg tracking-wider text-white">
+                {mobileOpen ? "CLOSE" : "MENU"}
+              </button>
+            </div>
+          </header>
+        );
+
         return (
-          <div className="min-h-screen bg-[#05071a] text-[#f4f2ee] relative">
+          <div className="min-h-screen bg-[#05071a] text-[#f4f2ee] relative" style={{ overflowX: "clip" }}>
             {phase === "loading" && <Preloader onDone={() => setPhase("idle")} />}
 
             <CustomCursor cursorLabel={cursorLabel} />
@@ -2961,6 +3011,7 @@
             <Floating3DLogo
               phase={phase}
               route={route}
+              heroLight={heroLight}
               scrolledPastHero={scrolledPastHero}
               inFooter={inFooter}
               quickMenuOpen={quickMenuOpen}
@@ -2976,7 +3027,7 @@
             />
 
             {/* DYNAMIC SCROLL-DRIVEN HORIZON CURVE OVERLAY */}
-            <DynamicBendRim mainRef={mainRef} />
+            <DynamicBendRim mainRef={mainRef} contentRef={homeContentRef} route={route} />
 
             {/* ROUTE TRANSITION PANEL & ROUNDED INSET FRAME */}
             <div className="page-panel" style={{ opacity: isCovered ? 1 : 0, transition: panelTransition }} />
@@ -2984,28 +3035,7 @@
               <i className="page-frame__bezel" style={{ inset: bezelInset, borderRadius: bezelRadius, transition: bezelTransition }} />
             </div>
 
-            {/* TOP NAVBAR */}
-            <header className="absolute top-0 left-0 right-0 z-30 px-6 md:px-10 lg:px-[75px] pt-[36px] sm:pt-[52px]">
-              <div className="max-w-[1440px] mx-auto flex items-center justify-end">
-                <nav className="hidden md:flex items-center gap-[clamp(22px,3.8vw,68px)]">
-                  {navItems.map((item) => (
-                    <button
-                      key={item.key}
-                      onClick={() => navigate(item.key)}
-                      className={`font-display text-[clamp(24px,2.5vw,42px)] tracking-[-0.04em] transition-colors ${
-                        route === item.key ? "text-[#8f9bff]" : "text-white"
-                      }`}
-                    >
-                      <RollingText text={item.label} />
-                    </button>
-                  ))}
-                </nav>
-
-                <button onClick={() => setMobileOpen(!mobileOpen)} className="md:hidden px-3.5 py-2 rounded-full border border-[#1d2560] bg-[#141a45]/70 font-display text-lg tracking-wider text-white">
-                  {mobileOpen ? "CLOSE" : "MENU"}
-                </button>
-              </div>
-            </header>
+            {route !== "home" && headerBar}
 
             {mobileOpen && (
               <div className="fixed inset-0 z-[9995] bg-[#1f30ff] flex flex-col justify-center px-8 gap-5">
@@ -3025,7 +3055,14 @@
                 waitingContent ? "opacity-0" : enteringContent ? "page-entering" : "opacity-100"
               }`}
             >
-              {route === "home" && <HomeView onNavigate={navigate} setCursorLabel={setCursorLabel} />}
+              {route === "home" && (
+                <HomeView
+                  onNavigate={navigate}
+                  setCursorLabel={setCursorLabel}
+                  contentRef={homeContentRef}
+                  headerNode={headerBar}
+                />
+              )}
               {route === "work" && <WorkView onNavigate={navigate} setCursorLabel={setCursorLabel} />}
               {route === "about" && <AboutView />}
               {route === "playground" && <PlaygroundView />}
