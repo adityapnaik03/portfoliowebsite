@@ -981,20 +981,24 @@
           logoGroup.add(mesh);
           scene.add(logoGroup);
 
+          let lastScrollY = window.scrollY;
+          const onScroll = () => {
+            const dy = window.scrollY - lastScrollY;
+            lastScrollY = window.scrollY;
+            if (!st.hovering && !st.spinTurnActive) {
+              st.spinVel += dy * 0.004;
+            }
+          };
           const onPointerMove = (e) => {
             if (st.dragging) {
               const dx = e.clientX - st.lastX;
               st.lastX = e.clientX;
               st.dragDist += Math.abs(dx);
-              st.rotY += dx * 0.025;
+              st.rotY += dx * 0.02;
               st.spinVel = dx * 0.5;
             }
-            if (st.hovering) {
-              const dyNorm = (e.clientY - st.curY) / Math.max(1, window.innerHeight);
-              st.targetRotX = Math.max(-0.22, Math.min(0.22, dyNorm * 0.4));
-            } else {
-              st.targetRotX = 0;
-            }
+            const dyNorm = (e.clientY - st.curY) / Math.max(1, window.innerHeight);
+            st.targetRotX = Math.max(-0.45, Math.min(0.45, dyNorm * 0.8));
           };
           const onPointerUp = () => {
             st.dragging = false;
@@ -1011,6 +1015,7 @@
             }
           };
 
+          window.addEventListener("scroll", onScroll, { passive: true });
           window.addEventListener("pointermove", onPointerMove, { passive: true });
           window.addEventListener("pointerup", onPointerUp);
           window.addEventListener("resize", onResize);
@@ -1073,6 +1078,11 @@
               containerRef.current.style.transform = `translate3d(${st.curX - 190}px, ${st.curY - 65}px, 0) scale(${st.curScale})`;
             }
 
+            // Exact divithchhajed.com LogoScene-CJ7hOVh1.js rotation:
+            // - Loading/Cover: -9 rad/s center spin
+            // - Leaving center: 3 full turns (1200ms)
+            // - Hovering: pauses spin & smoothly faces forward (0° / nearest 2π multiple)
+            // - Idle (not hovering): continuous smooth 0.6 rad/s Y-axis rotation + scroll coupling
             if (!st.dragging) {
               if (st.phase === "loading" || st.phase === "cover") {
                 st.spinVel += (-9.0 - st.spinVel) * Math.min(1, dt * 4);
@@ -1085,23 +1095,23 @@
                 if (st.spinTurnT >= 1) {
                   st.spinTurnActive = false;
                   st.rotY = st.spinToY;
+                  st.spinVel = 0;
                 }
               } else if (st.hovering) {
-                // Smooth crisp self-rotation around Y-axis when cursor is on it!
-                st.spinVel += (2.15 - st.spinVel) * Math.min(1, dt * 6);
-                st.rotY += st.spinVel * dt;
-              } else {
-                st.spinVel *= Math.pow(0.05, dt);
+                st.spinVel = 0;
                 const nearestForward = Math.round(st.rotY / (Math.PI * 2)) * (Math.PI * 2);
-                st.rotY += (nearestForward - st.rotY) * Math.min(1, dt * 6);
+                st.rotY += (nearestForward - st.rotY) * Math.min(1, dt * 7);
+              } else {
+                st.spinVel += (0.6 - st.spinVel) * dt * 1.2;
+                st.rotY += st.spinVel * dt;
               }
             }
 
-            st.rotX += (st.targetRotX - st.rotX) * Math.min(1, dt * 5);
+            st.rotX += (st.targetRotX - st.rotX) * Math.min(1, dt * 4);
             logoGroup.rotation.y = st.rotY;
             logoGroup.rotation.x = st.rotX;
             logoGroup.rotation.z = 0;
-            logoGroup.position.y = Math.sin(elapsed * 1.4) * 0.18;
+            logoGroup.position.y = Math.sin(elapsed * 1.4) * 0.14;
 
             st.lightProgress += (st.targetLight - st.lightProgress) * Math.min(1, dt * 5);
             material.color.copy(blueColor).lerp(whiteColor, st.lightProgress);
@@ -1117,6 +1127,7 @@
 
           return () => {
             cancelAnimationFrame(rafId);
+            window.removeEventListener("scroll", onScroll);
             window.removeEventListener("pointermove", onPointerMove);
             window.removeEventListener("pointerup", onPointerUp);
             window.removeEventListener("resize", onResize);
@@ -1192,7 +1203,6 @@
               }}
               onMouseLeave={() => {
                 sceneStateRef.current.hovering = false;
-                sceneStateRef.current.targetRotX = 0;
                 setHovered(false);
               }}
               data-cursor-hover="true"
