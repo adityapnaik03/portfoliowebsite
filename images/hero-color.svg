@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <linearGradient id="skinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2b895" />
+      <stop offset="100%" stop-color="#d48964" />
+    </linearGradient>
+    <linearGradient id="hoodieGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1f30ff" />
+      <stop offset="50%" stop-color="#1824b8" />
+      <stop offset="100%" stop-color="#0e145c" />
+    </linearGradient>
+    <linearGradient id="hairGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#283059" />
+      <stop offset="100%" stop-color="#0c1026" />
+    </linearGradient>
+  </defs>
+
+  <!-- Stylized Side-Profile Tech Developer Illustration (Color Reveal Layer) -->
+  <!-- Torso / Electric Blue Tech Jacket -->
+  <path d="M165,600 C175,495 215,435 280,415 L360,408 C425,420 475,485 495,600 Z" fill="url(#hoodieGrad)" />
+  <!-- Accent Stripe on Jacket -->
+  <path d="M258,425 C285,455 345,458 380,420 C362,400 288,398 258,425 Z" fill="#8f9bff" opacity="0.85" />
+  <path d="M245,470 L282,600" stroke="#00e5ff" stroke-width="4" opacity="0.6" stroke-linecap="round" />
+  <!-- Neck -->
+  <path d="M286,348 L290,422 C315,434 345,430 356,412 L348,342 Z" fill="#c97d5a" />
+  <!-- Face -->
+  <path d="M254,195 C242,218 238,242 242,256 L224,282 C221,288 224,294 233,296 L239,297 L237,310 C237,315 241,318 244,321 L241,329 C241,337 249,346 266,350 C286,354 316,354 342,340 C376,322 396,274 392,226 C388,168 345,134 294,142 C270,146 260,174 254,195 Z" fill="url(#skinGrad)" />
+  <!-- Subtle Blush & Ear Shadow -->
+  <ellipse cx="332" cy="272" rx="11" ry="17" fill="#d48964" />
+  <path d="M332,262 C336,264 336,278 331,281" fill="none" stroke="#9e5a3b" stroke-width="2.5" stroke-linecap="round" />
+  <!-- Eye -->
+  <ellipse cx="255" cy="264" rx="4.5" ry="6" fill="#0a0e2a" />
+  <circle cx="254" cy="262" r="1.5" fill="#ffffff" />
+  <!-- Hair -->
+  <path d="M242,214 C232,188 244,142 280,122 C295,113 316,108 342,115 C364,120 388,136 404,162 C416,182 418,214 408,244 C416,250 422,262 414,274 C404,286 385,286 376,278 C365,296 355,298 348,284 C346,254 342,232 325,218 C318,212 315,228 308,232 C296,238 280,222 268,214 C258,208 248,210 242,214 Z" fill="url(#hairGrad)" />
+  <!-- Hair Highlight Strand -->
+  <path d="M270,152 C298,136 338,138 368,162" fill="none" stroke="#8f9bff" stroke-width="4" stroke-linecap="round" opacity="0.45" />
+  <!-- Glasses with Cyan/Blue Reflection -->
+  <g fill="rgba(143, 155, 255, 0.22)" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round">
+    <ellipse cx="256" cy="264" rx="18" ry="15" />
+    <line x1="274" y1="262" x2="328" y2="254" />
+  </g>
+</svg>

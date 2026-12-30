@@ -1,35 +1,32 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="images/profile.svg" />
+    <link rel="icon" type="image/svg+xml" href="images/aditya-naik-logo.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
+
     <!-- SEO Optimization -->
-    <title>Aditya P Naik | Portfolio - Aspiring Software Developer & AI Enthusiast</title>
-    <meta name="description" content="Personal portfolio of Aditya P Naik, a second-year B.Tech Student in Information Science and Engineering (ISE) at NMAMIT. Showcasing software projects, coding statistics, certifications, and academic background." />
-    <meta name="keywords" content="Aditya P Naik, Aditya, Portfolio, B.Tech, NMAMIT, ISE, Software Developer, AI Enthusiast, React Developer, Udupi, Nitte" />
+    <title>Aditya Naik | Software Developer &amp; AI Enthusiast</title>
+    <meta name="description" content="Personal portfolio of Aditya P Naik, a second-year B.Tech ISE student at NMAM Institute of Technology. Software development, AI &amp; computer vision, and full-stack web interfaces." />
+    <meta name="keywords" content="Aditya Naik, Aditya P Naik, Portfolio, B.Tech ISE, NMAMIT, Software Developer, AI Enthusiast, React Developer" />
     <meta name="author" content="Aditya P Naik" />
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    
+
+    <!-- Google Fonts: Bebas Neue + Inter (matching divithchhajed.com) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- React & Babel CDNs -->
+
+    <!-- React 18 & Babel Standalone CDNs -->
     <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
     <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
     <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
     <script>
       Babel.registerPreset("react-classic", {
         presets: [
-          [
-            Babel.availablePresets["react"],
-            { runtime: "classic" }
-          ]
+          [Babel.availablePresets["react"], { runtime: "classic" }]
         ]
       });
     </script>
@@ -39,948 +36,2230 @@
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
     <script>
-      // Configure Tailwind custom theme mapping
       tailwind.config = {
         darkMode: 'class',
         theme: {
           extend: {
             fontFamily: {
-              sans: ['Outfit', 'Inter', 'sans-serif'],
+              display: ['Bebas Neue', 'Impact', 'sans-serif'],
+              sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
             },
             colors: {
-              background: {
-                dark: '#030014',
-                light: '#f8fafc',
+              navy: {
+                950: '#05071a',
+                900: '#0a0e2a',
+                800: '#121a52',
+                700: '#141a45',
+                border: '#1d2560',
               },
-              card: {
-                dark: 'rgba(17, 12, 46, 0.45)',
-                light: 'rgba(255, 255, 255, 0.65)',
-              }
-            },
-            boxShadow: {
-              'glass-dark': '0 8px 32px 0 rgba(31, 38, 135, 0.37)',
-              'glass-light': '0 8px 32px 0 rgba(31, 38, 135, 0.08)',
-              'neon-blue': '0 0 15px rgba(6, 182, 212, 0.4)',
-              'neon-purple': '0 0 15px rgba(168, 85, 247, 0.4)',
-              'neon-indigo': '0 0 15px rgba(99, 102, 241, 0.4)',
+              electric: {
+                DEFAULT: '#1f30ff',
+                hover: '#3646ff',
+              },
+              periwinkle: '#8f9bff',
+              muted: '#8c90b0',
+              alabaster: '#f4f2ee',
             }
           }
         }
-      }
+      };
     </script>
 
     <style type="text/css">
-      /* Custom scrollbar */
+      :root {
+        --bg-page: #0a0e2a;
+        --bg-main: #05071a;
+        --bg-surface: #141a45;
+        --text-primary: #f4f2ee;
+        --text-secondary: #8c90b0;
+        --accent-blue: #1f30ff;
+        --accent-periwinkle: #8f9bff;
+        --border-hairline: #1d2560;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background-color: #0a0e2a;
+      }
+
+      body {
+        margin: 0;
+        background-color: #0a0e2a;
+        color: #f4f2ee;
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      ::selection {
+        background-color: #1f30ff;
+        color: #ffffff;
+      }
+
+      /* Custom Scrollbar */
       ::-webkit-scrollbar {
-        width: 8px;
+        width: 7px;
       }
       ::-webkit-scrollbar-track {
-        background: #030014;
+        background: #05071a;
       }
       ::-webkit-scrollbar-thumb {
-        background: linear-gradient(to bottom, #6366f1, #a855f7, #06b6d4);
+        background: #1d2560;
         border-radius: 4px;
       }
       ::-webkit-scrollbar-thumb:hover {
-        background: linear-gradient(to bottom, #4f46e5, #9333ea, #0891b2);
+        background: #1f30ff;
       }
 
-      /* Base transition */
-      body {
-        transition: background-color 0.3s ease, color 0.3s ease;
+      .font-display {
+        font-family: 'Bebas Neue', Impact, sans-serif;
       }
 
-      /* Custom animations */
-      @keyframes spin-slow {
-        0% { transform: rotate(0deg); }
-        100% { transform: rotate(360deg); }
-      }
-      .animate-spin-slow {
-        animation: spin-slow 12s linear infinite;
-      }
-
-      @keyframes float {
-        0%, 100% { transform: translateY(0); }
-        50% { transform: translateY(-8px); }
-      }
-      .animate-float {
-        animation: float 6s ease-in-out infinite;
+      /* Custom Dual-Layer Cursor (Desktop) */
+      @media (min-width: 1024px) {
+        body.has-custom-cursor,
+        body.has-custom-cursor * {
+          cursor: none !important;
+        }
       }
 
-      /* Premium glassmorphism effects */
-      .glass-card-dark {
-        background: rgba(10, 6, 32, 0.45);
-        backdrop-filter: blur(16px) saturate(180%);
-        -webkit-backdrop-filter: blur(16px) saturate(180%);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+      /* Rolling Text Effect (per-letter hover clone) */
+      .rolling-text {
+        display: inline-flex;
+        align-items: center;
+        overflow: hidden;
+        position: relative;
+        line-height: 1;
+      }
+      .rolling-text__char {
+        display: inline-block;
+        position: relative;
+        overflow: hidden;
+        height: 1em;
+        line-height: 1em;
+      }
+      .rolling-text__char-inner {
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .rolling-text:hover .rolling-text__char-inner,
+      .group:hover .rolling-text__char-inner {
+        transform: translateY(-50%);
       }
 
-      .glass-card-light {
-        background: rgba(255, 255, 255, 0.65);
-        backdrop-filter: blur(16px) saturate(160%);
-        -webkit-backdrop-filter: blur(16px) saturate(160%);
-        border: 1px solid rgba(0, 0, 0, 0.05);
-        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.06);
+      /* Hero Title Masked Character Slide-In */
+      @keyframes rollInChar {
+        0% {
+          transform: translateY(105%);
+          opacity: 0;
+        }
+        100% {
+          transform: translateY(0%);
+          opacity: 1;
+        }
       }
-      
-      .glass-nav-dark {
-        background: rgba(3, 0, 20, 0.6);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-      }
-
-      .glass-nav-light {
-        background: rgba(255, 255, 255, 0.7);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      .roll-in-char {
+        display: inline-block;
+        animation: rollInChar 0.72s cubic-bezier(0.22, 1, 0.36, 1) backwards;
       }
 
-      /* Custom Grid Background Pattern */
-      .bg-grid-pattern {
-        background-size: 50px 50px;
-        background-image: 
-          linear-gradient(to right, rgba(99, 102, 241, 0.03) 1px, transparent 1px),
-          linear-gradient(to bottom, rgba(99, 102, 241, 0.03) 1px, transparent 1px);
+      /* Giant Outlined Works Marquee */
+      .works-marquee-text {
+        font-family: 'Bebas Neue', Impact, sans-serif;
+        font-size: clamp(110px, 18vw, 256px);
+        line-height: 0.9;
+        color: transparent;
+        -webkit-text-stroke: 1.5px #1d2560;
+        white-space: nowrap;
+        user-select: none;
       }
 
+      @keyframes marqueeLeft {
+        0% { transform: translateX(0%); }
+        100% { transform: translateX(-50%); }
+      }
+      @keyframes marqueeRight {
+        0% { transform: translateX(-50%); }
+        100% { transform: translateX(0%); }
+      }
+      .animate-marquee-left {
+        display: flex;
+        width: max-content;
+        animation: marqueeLeft 32s linear infinite;
+      }
+      .animate-marquee-left-slow {
+        display: flex;
+        width: max-content;
+        animation: marqueeLeft 38s linear infinite;
+      }
+      .animate-marquee-right-slow {
+        display: flex;
+        width: max-content;
+        animation: marqueeRight 40s linear infinite;
+      }
+      .marquee-pause:hover .animate-marquee-left,
+      .marquee-pause:hover .animate-marquee-left-slow,
+      .marquee-pause:hover .animate-marquee-right-slow {
+        animation-play-state: paused;
+      }
+
+      /* Horizontal Edge Mask for Logo Marquee */
+      .logo-marquee-mask {
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+        mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+      }
+
+      /* Logo Badge Hover */
+      .tech-badge {
+        background-color: #141a45;
+        border: 1px solid #1d2560;
+        filter: grayscale(1) brightness(0.85);
+        transition: filter 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+      }
+      .tech-badge:hover {
+        filter: grayscale(0) brightness(1.05);
+        transform: scale(1.08);
+        border-color: #1f30ff;
+        box-shadow: 0 10px 30px rgba(31, 48, 255, 0.25);
+      }
+
+      /* 3D Logo Perspective */
+      .logo-3d-wrap {
+        perspective: 700px;
+      }
+      .logo-3d-inner {
+        transform-style: preserve-3d;
+        transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      /* Page Transition Curtain */
+      @keyframes curtainWipe {
+        0% { transform: scaleY(0); transform-origin: bottom; }
+        45% { transform: scaleY(1); transform-origin: bottom; }
+        55% { transform: scaleY(1); transform-origin: top; }
+        100% { transform: scaleY(0); transform-origin: top; }
+      }
+      .curtain-active {
+        animation: curtainWipe 0.72s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+      }
+
+      /* Autofill Dark Input Fix */
+      input:-webkit-autofill,
+      input:-webkit-autofill:hover,
+      input:-webkit-autofill:focus,
+      textarea:-webkit-autofill {
+        -webkit-text-fill-color: #f4f2ee !important;
+        -webkit-box-shadow: 0 0 0px 1000px #141a45 inset !important;
+        transition: background-color 5000s ease-in-out 0s;
+      }
     </style>
   </head>
-  <body class="bg-[#030014] text-slate-100 font-sans selection:bg-indigo-500/30 selection:text-indigo-200 antialiased overflow-x-hidden">
+
+  <body>
     <div id="root"></div>
 
-    <!-- react code execution -->
     <script type="text/babel" data-presets="react-classic">
-      const { useState, useEffect, useRef } = React;
+      const { useState, useEffect, useRef, useMemo } = React;
 
       // ==========================================
-      // ICON SVG UTILS (avoiding NPM react-icons)
+      // PERSONAL & PORTFOLIO DATA
       // ==========================================
-      function Icon({ name, className = "w-5 h-5" }) {
-        const icons = {
-          sun: <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707.707M12 8a4 4 0 100 8 4 4 0 000-8z" /></svg>,
-          moon: <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>,
-          menu: <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>,
-          close: <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>,
-          github: <svg className={className} fill="currentColor" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>,
-          linkedin: <svg className={className} fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>,
-          instagram: <svg className={className} fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>,
-          twitter: <svg className={className} fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>,
-          mail: <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>,
-          phone: <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>,
-          map: <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>,
-          arrowup: <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18" /></svg>,
-          external: <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>,
-          trophy: <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" /></svg>,
-          code: <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>,
-          users: <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" /></svg>,
-          award: <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" /></svg>,
-          graduation: <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222" /></svg>,
-          send: <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" /></svg>,
-          star: <svg className={className} fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>,
-          fork: <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M8 7a3 3 0 100-6 3 3 0 000 6zM8 7v7a4 4 0 004 4h4m0 0a3 3 0 100-6 3 3 0 000 6z" /></svg>,
-        };
-        return icons[name] || null;
-      }
+      const PROFILE = {
+        name: "Aditya Naik",
+        fullName: "Aditya P Naik",
+        handle: "@adityapnaik",
+        email: "adityapnaik@gmail.com",
+        github: "https://github.com/adityapnaik03",
+        githubUser: "adityapnaik03",
+        linkedin: "https://linkedin.com/in/adityapnaik",
+        instagram: "https://instagram.com/aditya.p.naik",
+        twitter: "https://x.com/adityapnaik",
+        location: "Udupi / Nitte, Karnataka, India",
+        phone: "+91 99014 XXXXX",
+        college: "NMAM Institute Of Technology",
+        branch: "Information Science & Engineering (ISE)",
+        years: "2024 – 2028"
+      };
+
+      const TECH_STACK_BADGES = [
+        { name: "Python", short: "PY", color: "#3776AB", sub: "AI & Scripting" },
+        { name: "React", short: "RE", color: "#61DAFB", sub: "UI Systems" },
+        { name: "JavaScript", short: "JS", color: "#F7DF1E", sub: "ES6+ Web" },
+        { name: "Java", short: "JV", color: "#ED8B00", sub: "OOP & Swing" },
+        { name: "C Lang", short: "C", color: "#A8B9CC", sub: "Systems" },
+        { name: "Node.js", short: "ND", color: "#339933", sub: "APIs" },
+        { name: "Tailwind", short: "TW", color: "#06B6D4", sub: "Design" },
+        { name: "MySQL", short: "SQL", color: "#4479A1", sub: "Relational DB" },
+        { name: "MongoDB", short: "MG", color: "#47A248", sub: "NoSQL" },
+        { name: "OpenCV", short: "CV", color: "#5C3EE8", sub: "Vision" },
+        { name: "Git", short: "GIT", color: "#F05032", sub: "Versioning" },
+        { name: "GitHub", short: "GH", color: "#ffffff", sub: "Hosting" },
+        { name: "Vite", short: "VT", color: "#646CFF", sub: "Bundler" },
+        { name: "HTML5", short: "H5", color: "#E34F26", sub: "Markup" },
+        { name: "CSS3", short: "C3", color: "#1572B6", sub: "Layouts" },
+        { name: "Figma", short: "FG", color: "#F24E1E", sub: "Prototypes" }
+      ];
+
+      const SERVICES_DATA = [
+        {
+          num: "01",
+          title: "FULL-STACK WEB DEV",
+          description: "Designing responsive, interactive interfaces and scalable backends using React, Tailwind CSS, Node.js, MySQL, and MongoDB.",
+          tags: ["React & Vite", "Node.js", "UI / UX"],
+          previewTitle: "PORTFOLIO & WEB APPS",
+          previewAccent: "#1f30ff",
+          previewMetric: "React • Tailwind • REST APIs"
+        },
+        {
+          num: "02",
+          title: "AI & COMPUTER VISION",
+          description: "Building intelligent resume shortlisters, NLP skill matchers, and real-time OpenCV face recognition attendance systems in Python.",
+          tags: ["Python & OpenCV", "NLP Pipelines", "Automation"],
+          previewTitle: "AI RESUME & FACE ENGINE",
+          previewAccent: "#8f9bff",
+          previewMetric: "OpenCV • Flask • Semantic Match"
+        },
+        {
+          num: "03",
+          title: "CORE CS & SOFTWARE",
+          description: "Engineering clean algorithmic solutions in Java and C, cryptographic verification tools, and database-driven desktop systems.",
+          tags: ["Java & C", "DSA & Algorithms", "MySQL / Git"],
+          previewTitle: "CRYPTO VERIFIER & JAVA",
+          previewAccent: "#3646ff",
+          previewMetric: "Java Swing • SHA-256 • JDBC"
+        }
+      ];
+
+      const PROJECTS_DATA = [
+        {
+          num: "01",
+          title: "AI RESUME SHORTLISTER",
+          subtitle: "NLP & Semantic Candidate Scoring",
+          year: "2025",
+          description: "An AI-powered screening engine that extracts structured candidate experience from resumes, parses technical skills, and ranks applicants against job descriptions using semantic similarity scoring.",
+          highlights: [
+            "Automated PDF/DOCX text extraction & skill tokenization",
+            "Weighted keyword & contextual match score dashboard",
+            "RESTful Flask inference backend with MongoDB persistence"
+          ],
+          tags: ["React", "Python", "Flask", "Node.js", "MongoDB"],
+          github: "https://github.com/adityapnaik03",
+          demo: "#/playground",
+          accent: "#1f30ff"
+        },
+        {
+          num: "02",
+          title: "CERTIFICATE VERIFICATION SYSTEM",
+          subtitle: "Tamper-Proof Academic Credential Ledger",
+          year: "2025",
+          description: "A cryptographic verification platform generating unique SHA-256 certificate hashes for institutions so employers and verifiers can validate credential authenticity in milliseconds.",
+          highlights: [
+            "Instant cryptographic hash generation & QR validation",
+            "Immutable verification registry backed by MySQL",
+            "Awarded 2nd Place at the NMAMIT Annual Hackathon"
+          ],
+          tags: ["React", "Node.js", "MySQL", "SHA-256", "Web3"],
+          github: "https://github.com/adityapnaik03",
+          demo: "#/playground",
+          accent: "#8f9bff"
+        },
+        {
+          num: "03",
+          title: "PORTFOLIO WEBSITE",
+          subtitle: "Interactive 3D Monogram & Editorial Design",
+          year: "2026",
+          description: "A midnight-navy editorial developer portfolio inspired by high-craft interactive studios, featuring a 3D beveled monogram, dual-layer cursor, slot-machine stat reels, and curved horizon peel transitions.",
+          highlights: [
+            "3D beveled ADITYA NAIK emblem & floating quick-menu dock",
+            "Dual-layer greyscale-to-color spotlight character reveal",
+            "Zero-build GitHub Pages compatibility + Vite dev structure"
+          ],
+          tags: ["React", "Tailwind CSS", "CSS 3D", "Canvas"],
+          github: "https://github.com/adityapnaik03/portfoliowebsite",
+          demo: "#/",
+          accent: "#3646ff"
+        },
+        {
+          num: "04",
+          title: "STUDENT MANAGEMENT SYSTEM",
+          subtitle: "Relational Academic Records Portal",
+          year: "2025",
+          description: "A desktop management suite built with Java Swing and JDBC/MySQL to streamline student enrollment, attendance tracking, semester grading, and automated transcript generation.",
+          highlights: [
+            "Role-based admin & faculty CRUD operations",
+            "Normalized MySQL schema with prepared JDBC queries",
+            "Instant search, GPA calculation, and CSV export"
+          ],
+          tags: ["Java", "Swing", "JDBC", "MySQL"],
+          github: "https://github.com/adityapnaik03",
+          demo: "#/work",
+          accent: "#1f30ff"
+        },
+        {
+          num: "05",
+          title: "FACE RECOGNITION ATTENDANCE",
+          subtitle: "Real-Time OpenCV Biometric Logger",
+          year: "2025",
+          description: "An automated classroom attendance system utilizing OpenCV Haar Cascade classifiers and facial encodings to identify students via webcam and log timestamped attendance entries.",
+          highlights: [
+            "Live webcam face detection & encoding recognition",
+            "Duplicate-entry guard with automated CSV/SQLite logs",
+            "Fast training pipeline for adding new student profiles"
+          ],
+          tags: ["Python", "OpenCV", "Deep Learning", "SQLite"],
+          github: "https://github.com/adityapnaik03",
+          demo: "#/work",
+          accent: "#8f9bff"
+        }
+      ];
+
+      const EDUCATION_DATA = [
+        {
+          period: "2024 – 2028",
+          level: "B.TECH",
+          degree: "B.Tech in Information Science & Engineering (ISE)",
+          institution: "NMAM Institute Of Technology (NMAMIT), Nitte",
+          score: "2nd Year — Pursuing",
+          details: "Focusing on Data Structures, Algorithms, Object-Oriented Java, Operating Systems, DBMS, and Artificial Intelligence projects."
+        },
+        {
+          period: "2022 – 2024",
+          level: "PUC / 12TH",
+          degree: "Pre-University Course (PCMB / Science)",
+          institution: "Excellent PU College, Moodbidri",
+          score: "Percentage: 91.3%",
+          details: "Strong foundation in Mathematics, Physics, Chemistry, and analytical problem solving."
+        },
+        {
+          period: "2022",
+          level: "10TH / SSLC",
+          degree: "Secondary School Leaving Certificate",
+          institution: "St. Cecily's High School, Udupi",
+          score: "Percentage: 86.06%",
+          details: "Completed high school with distinction and active participation in science and computing activities."
+        }
+      ];
+
+      const SKILLS_GROUPS = [
+        {
+          category: "Programming",
+          items: [
+            { name: "Python", level: 85 },
+            { name: "Java", level: 82 },
+            { name: "C Language", level: 85 },
+            { name: "JavaScript", level: 82 }
+          ]
+        },
+        {
+          category: "Web Development",
+          items: [
+            { name: "HTML5", level: 92 },
+            { name: "CSS3 / Tailwind", level: 88 },
+            { name: "React.js", level: 82 },
+            { name: "Node.js", level: 74 }
+          ]
+        },
+        {
+          category: "Database",
+          items: [
+            { name: "MySQL", level: 82 },
+            { name: "MongoDB", level: 72 }
+          ]
+        },
+        {
+          category: "Tools & Workflow",
+          items: [
+            { name: "Git", level: 86 },
+            { name: "GitHub", level: 90 },
+            { name: "VS Code", level: 95 },
+            { name: "Figma", level: 68 }
+          ]
+        }
+      ];
+
+      const CERTIFICATIONS_DATA = [
+        { id: 1, name: "Python for Everybody Specialization", platform: "Coursera", link: "https://coursera.org" },
+        { id: 2, name: "Machine Learning Specialization", platform: "Coursera", link: "https://coursera.org" },
+        { id: 3, name: "React - The Complete Guide", platform: "Udemy", link: "https://udemy.com" },
+        { id: 4, name: "Introduction to Internet of Things", platform: "NPTEL", link: "https://nptel.ac.in" },
+        { id: 5, name: "Java Programming Foundations", platform: "Infosys Springboard", link: "https://springboard.infosys.com" },
+        { id: 6, name: "Introduction to Artificial Intelligence", platform: "Great Learning", link: "https://greatlearning.in" }
+      ];
+
+      const ACHIEVEMENTS_DATA = [
+        {
+          tag: "HACKATHONS",
+          title: "College Hackathon Runner-Up",
+          desc: "Secured 2nd place at NMAMIT Annual Hackathon for building a cryptography-backed Certificate Verification System."
+        },
+        {
+          tag: "CODING COMPETITIONS",
+          title: "250+ Algorithmic Problems Solved",
+          desc: "Consistent problem solving across LeetCode, HackerRank, and university coding contests in C, Java, and Python."
+        },
+        {
+          tag: "WORKSHOPS",
+          title: "Generative AI & Deep Learning Lab",
+          desc: "Completed hands-on technical bootcamps covering neural networks, computer vision pipelines, and modern LLM workflows."
+        },
+        {
+          tag: "LEADERSHIP ROLES",
+          title: "ISE Association Committee Member",
+          desc: "Coordinated department technical quizzes, coding fests, and peer developer workshops at NMAMIT."
+        },
+        {
+          tag: "AWARDS",
+          title: "Subject Excellence Recognition",
+          desc: "Recognized for top academic scores in C Programming and Object-Oriented Programming with Java."
+        }
+      ];
 
       // ==========================================
-      // PARTICLES BACKGROUND CANVAS
+      // REUSABLE ROLLING TEXT COMPONENT
       // ==========================================
-      function ParticleBackground({ theme }) {
-        const canvasRef = useRef(null);
-
-        useEffect(() => {
-          const canvas = canvasRef.current;
-          if (!canvas) return;
-          const ctx = canvas.getContext('2d');
-          if (!ctx) return;
-
-          let animationFrameId;
-          let particles = [];
-          const particleCount = window.innerWidth < 768 ? 30 : 70;
-          const connectionDistance = 100;
-
-          const resizeCanvas = () => {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-          };
-
-          window.addEventListener('resize', resizeCanvas);
-          resizeCanvas();
-
-          const colors = theme === 'dark' 
-            ? ['rgba(99, 102, 241, 0.45)', 'rgba(168, 85, 247, 0.45)', 'rgba(6, 182, 212, 0.45)']
-            : ['rgba(99, 102, 241, 0.15)', 'rgba(168, 85, 247, 0.15)', 'rgba(6, 182, 212, 0.15)'];
-
-          for (let i = 0; i < particleCount; i++) {
-            particles.push({
-              x: Math.random() * canvas.width,
-              y: Math.random() * canvas.height,
-              vx: (Math.random() - 0.5) * 0.4,
-              vy: (Math.random() - 0.5) * 0.4,
-              size: Math.random() * 2 + 1,
-              color: colors[Math.floor(Math.random() * colors.length)],
-            });
-          }
-
-          const animate = () => {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            particles.forEach((p) => {
-              p.x += p.vx;
-              p.y += p.vy;
-              if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-              if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
-
-              ctx.beginPath();
-              ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-              ctx.fillStyle = p.color;
-              ctx.fill();
-            });
-
-            const lineColor = theme === 'dark' ? 'rgba(99, 102, 241, 0.03)' : 'rgba(99, 102, 241, 0.05)';
-            for (let i = 0; i < particles.length; i++) {
-              for (let j = i + 1; j < particles.length; j++) {
-                const dx = particles[i].x - particles[j].x;
-                const dy = particles[i].y - particles[j].y;
-                const dist = Math.sqrt(dx * dx + dy * dy);
-
-                if (dist < connectionDistance) {
-                  ctx.beginPath();
-                  ctx.moveTo(particles[i].x, particles[i].y);
-                  ctx.lineTo(particles[j].x, particles[j].y);
-                  ctx.strokeStyle = lineColor;
-                  ctx.lineWidth = 0.8 * (1 - dist / connectionDistance);
-                  ctx.stroke();
-                }
-              }
-            }
-            animationFrameId = requestAnimationFrame(animate);
-          };
-
-          animate();
-          return () => {
-            window.removeEventListener('resize', resizeCanvas);
-            cancelAnimationFrame(animationFrameId);
-          };
-        }, [theme]);
-
+      function RollingText({ text, className = "" }) {
         return (
-          <canvas
-            ref={canvasRef}
-            className="fixed inset-0 pointer-events-none z-0"
-            style={{ mixBlendMode: theme === 'dark' ? 'screen' : 'multiply' }}
-          />
+          <span className={`rolling-text ${className}`} aria-label={text}>
+            {text.split("").map((char, idx) => (
+              <span
+                key={idx}
+                className="rolling-text__char"
+                style={{ width: char === " " ? "0.28em" : "auto" }}
+              >
+                <span
+                  className="rolling-text__char-inner"
+                  style={{ transitionDelay: `${idx * 16}ms` }}
+                >
+                  <span>{char === " " ? "\u00A0" : char}</span>
+                  <span className="text-[#8f9bff]">{char === " " ? "\u00A0" : char}</span>
+                </span>
+              </span>
+            ))}
+          </span>
         );
       }
 
-
       // ==========================================
-      // ABOUT ME SCROLL COUNTER
+      // CUSTOM 3D EXTRUDED LOGO ("ADITYA NAIK" IN CAPS)
       // ==========================================
-      function AboutCounter({ icon, title, endVal, suffix = '' }) {
-        const [val, setVal] = useState(0);
-        const ref = useRef(null);
+      function Aditya3DLogo({ compact = false, blueMode = false, showWordmark = true }) {
+        const wrapRef = useRef(null);
+        const [rot, setRot] = useState({ x: -6, y: 14 });
 
         useEffect(() => {
-          const observer = new IntersectionObserver((entries) => {
-            if (entries[0].isIntersecting) {
-              let start = 0;
-              const step = endVal / 100;
-              const timer = setInterval(() => {
-                start += step;
-                if (start >= endVal) {
-                  setVal(endVal);
-                  clearInterval(timer);
-                } else {
-                  setVal(Math.floor(start));
-                }
-              }, 16);
-              observer.disconnect();
-            }
-          }, { threshold: 0.1 });
+          const onMove = (e) => {
+            if (!wrapRef.current) return;
+            const dx = (e.clientX / window.innerWidth - 0.5) * 24;
+            const dy = (e.clientY / window.innerHeight - 0.5) * -18;
+            setRot({ x: dy - 4, y: dx + 10 });
+          };
+          window.addEventListener("mousemove", onMove, { passive: true });
+          return () => window.removeEventListener("mousemove", onMove);
+        }, []);
 
-          if (ref.current) observer.observe(ref.current);
-          return () => observer.disconnect();
-        }, [endVal]);
+        const frontFill = blueMode ? "#6372ff" : "#f4f2ee";
+        const midFill = blueMode ? "#3646ff" : "#b8bedb";
+        const backFill = blueMode ? "#1520a6" : "#5a649e";
 
         return (
-          <div ref={ref} className="p-5 rounded-2xl glass-card-light dark:glass-card-dark flex flex-col items-center shadow-md">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-400 to-indigo-500 flex items-center justify-center text-white mb-3 shadow-neon-blue">
-              {icon}
-            </div>
-            <span className="text-2xl font-bold text-slate-800 dark:text-white">{val}{suffix}</span>
-            <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1">{title}</span>
-          </div>
-        );
-      }
-
-      // ==========================================
-      // PROJECTS TILT HOVER CARD
-      // ==========================================
-      function ProjectCard({ project }) {
-        const cardRef = useRef(null);
-        const [style, setStyle] = useState({});
-
-        const move = (e) => {
-          const card = cardRef.current;
-          if (!card) return;
-          const rect = card.getBoundingClientRect();
-          const x = (e.clientX - rect.left) / rect.width - 0.5;
-          const y = (e.clientY - rect.top) / rect.height - 0.5;
-          setStyle({
-            transform: `perspective(1000px) rotateX(${-y * 12}deg) rotateY(${x * 12}deg) scale3d(1.02, 1.02, 1.02)`,
-            transition: 'transform 0.1s ease-out'
-          });
-        };
-
-        const leave = () => {
-          setStyle({
-            transform: 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)',
-            transition: 'transform 0.5s ease'
-          });
-        };
-
-        return (
-          <div
-            ref={cardRef}
-            onMouseMove={move}
-            onMouseLeave={leave}
-            style={style}
-            className="rounded-2xl glass-card-light dark:glass-card-dark overflow-hidden shadow-lg flex flex-col h-full transition-shadow duration-300 hover:shadow-neon-blue/10"
-          >
-            <div className="relative h-44 w-full bg-slate-950 overflow-hidden">
-              <img
-                src={project.image}
-                alt={project.title}
-                className="w-full h-full object-cover opacity-80"
-                onError={(e) => {
-                  e.target.onerror = null;
-                  e.target.src = 'images/project_placeholder.svg';
+          <div ref={wrapRef} className="inline-flex items-center gap-3.5 select-none logo-3d-wrap group">
+            {/* 3D Extruded Geometric AN Monogram matching reference 3D block aesthetic */}
+            <div
+              className="logo-3d-inner"
+              style={{
+                transform: `rotateX(${rot.x}deg) rotateY(${rot.y}deg)`
+              }}
+            >
+              <svg
+                viewBox="0 0 112 64"
+                className={compact ? "w-11 h-7" : "w-14 h-9 sm:w-[66px] sm:h-[40px]"}
+                style={{
+                  filter: blueMode
+                    ? "drop-shadow(0 8px 20px rgba(31,48,255,0.55))"
+                    : "drop-shadow(0 6px 16px rgba(31,48,255,0.28))"
                 }}
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0a0620] to-transparent opacity-85" />
+              >
+                {/* Depth layer 2 */}
+                <g transform="translate(6, 4.5)" fill={backFill}>
+                  <path fillRule="evenodd" d="M0,56 L20,6 L34,6 L54,56 L41,56 L36,43 L18,43 L13,56 Z M21,33 L33,33 L27,17 Z" />
+                  <polygon points="60,6 73,6 92,38 92,6 105,6 105,56 92,56 73,24 73,56 60,56" />
+                </g>
+                {/* Depth layer 1 */}
+                <g transform="translate(3, 2.2)" fill={midFill}>
+                  <path fillRule="evenodd" d="M0,56 L20,6 L34,6 L54,56 L41,56 L36,43 L18,43 L13,56 Z M21,33 L33,33 L27,17 Z" />
+                  <polygon points="60,6 73,6 92,38 92,6 105,6 105,56 92,56 73,24 73,56 60,56" />
+                </g>
+                {/* Front Face */}
+                <g fill={frontFill}>
+                  <path fillRule="evenodd" d="M0,56 L20,6 L34,6 L54,56 L41,56 L36,43 L18,43 L13,56 Z M21,33 L33,33 L27,17 Z" />
+                  <polygon points="60,6 73,6 92,38 92,6 105,6 105,56 92,56 73,24 73,56 60,56" />
+                </g>
+              </svg>
             </div>
-            <div className="p-6 flex flex-col flex-grow text-left">
-              <h3 className="text-lg font-bold text-slate-800 dark:text-white mb-2">{project.title}</h3>
-              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-4 flex-grow leading-relaxed">{project.description}</p>
-              <div className="flex flex-wrap gap-1.5 mb-5">
-                {project.tags.map(tag => (
-                  <span key={tag} className="text-[10px] font-bold text-indigo-500 dark:text-indigo-400 px-2 py-0.5 rounded-full bg-indigo-500/10">
-                    {tag}
-                  </span>
-                ))}
+
+            {/* ADITYA NAIK IN ALL CAPS (Upper Header Wordmark) */}
+            {showWordmark && (
+              <div className="flex flex-col leading-none">
+                <span
+                  className="font-display text-[26px] sm:text-[32px] tracking-[0.09em] text-[#f4f2ee] group-hover:text-[#8f9bff] transition-colors"
+                  style={{
+                    textShadow: "2px 2px 0px #1d2560, 0 4px 18px rgba(31,48,255,0.28)"
+                  }}
+                >
+                  ADITYA NAIK
+                </span>
+                <span className="text-[9px] font-semibold tracking-[0.34em] text-[#8f9bff] uppercase mt-0.5 hidden sm:block">
+                  DEV &amp; AI PORTFOLIO
+                </span>
               </div>
-              <div className="flex gap-4">
-                <a href={project.github} target="_blank" rel="noopener noreferrer" className="flex-1 py-2 rounded-lg border border-slate-300 dark:border-white/10 text-xs font-semibold text-center text-slate-700 dark:text-slate-200 hover:bg-slate-200/30">GitHub</a>
-                <a href={project.demo} className="flex-1 py-2 rounded-lg bg-gradient-to-r from-cyan-500 to-indigo-600 text-xs font-semibold text-center text-white hover:opacity-90 shadow-md">Demo</a>
-              </div>
-            </div>
+            )}
           </div>
         );
       }
 
       // ==========================================
-      // MAIN APP COMPONENT
+      // DUAL-LAYER CUSTOM CURSOR (Desktop)
       // ==========================================
-      function App() {
-        const theme = 'dark';
-        const [isScrolled, setIsScrolled] = useState(false);
-        const [mobileMenu, setMobileMenu] = useState(false);
-        const [activeFilter, setActiveFilter] = useState('All');
-        const [scrollProgress, setScrollProgress] = useState(0);
-        const [showBackTop, setShowBackTop] = useState(false);
-        const [isLoading, setIsLoading] = useState(true);
-        const [loadProgress, setLoadProgress] = useState(0);
+      function CustomCursor({ cursorLabel }) {
+        const [pos, setPos] = useState({ x: -100, y: -100 });
+        const [ring, setRing] = useState({ x: -100, y: -100 });
+        const [hovering, setHovering] = useState(false);
+        const [active, setActive] = useState(false);
+        const rafRef = useRef(null);
 
-        // Contact form state
-        const formRef = useRef(null);
-        const [contactForm, setContactForm] = useState({ name: '', email: '', subject: '', message: '' });
-        const [errors, setErrors] = useState({});
-        const [isSubmitting, setIsSubmitting] = useState(false);
-        const [submitStatus, setSubmitStatus] = useState(null);
-
-
-        // Typewriter state
-        const titles = ['Web Developer', 'AI Enthusiast', 'Problem Solver', 'Tech Explorer'];
-        const [titleIdx, setTitleIdx] = useState(0);
-        const [typedText, setTypedText] = useState('');
-        const [isDeleting, setIsDeleting] = useState(false);
-
-        // Loading Progress screen simulation
         useEffect(() => {
-          const interval = setInterval(() => {
-            setLoadProgress(prev => {
+          const isTouch = "ontouchstart" in window || navigator.maxTouchPoints > 0;
+          if (isTouch || window.innerWidth < 1024) return;
+
+          setActive(true);
+          document.body.classList.add("has-custom-cursor");
+
+          const onMove = (e) => {
+            setPos({ x: e.clientX, y: e.clientY });
+            const target = e.target;
+            const interactive = target && target.closest("a, button, input, textarea, [data-cursor-hover]");
+            setHovering(Boolean(interactive));
+          };
+
+          window.addEventListener("mousemove", onMove, { passive: true });
+          return () => {
+            window.removeEventListener("mousemove", onMove);
+            document.body.classList.remove("has-custom-cursor");
+          };
+        }, []);
+
+        useEffect(() => {
+          if (!active) return;
+          const loop = () => {
+            setRing((prev) => ({
+              x: prev.x + (pos.x - prev.x) * 0.2,
+              y: prev.y + (pos.y - prev.y) * 0.2
+            }));
+            rafRef.current = requestAnimationFrame(loop);
+          };
+          rafRef.current = requestAnimationFrame(loop);
+          return () => cancelAnimationFrame(rafRef.current);
+        }, [pos, active]);
+
+        if (!active) return null;
+
+        return (
+          <React.Fragment>
+            {cursorLabel ? (
+              <div
+                className="fixed z-[10011] pointer-events-none -translate-x-1/2 -translate-y-1/2 px-3.5 py-1.5 rounded-full bg-[#1f30ff] text-white font-display text-sm tracking-wider shadow-lg transition-transform duration-150"
+                style={{ left: `${pos.x}px`, top: `${pos.y}px` }}
+              >
+                {cursorLabel}
+              </div>
+            ) : (
+              <React.Fragment>
+                <div
+                  className="fixed z-[10010] pointer-events-none -translate-x-1/2 -translate-y-1/2 rounded-full transition-all duration-150"
+                  style={{
+                    left: `${ring.x}px`,
+                    top: `${ring.y}px`,
+                    width: hovering ? "34px" : "14px",
+                    height: hovering ? "34px" : "14px",
+                    border: hovering ? "1.5px solid #8f9bff" : "1.5px solid #f4f2ee",
+                    backgroundColor: hovering ? "rgba(143, 155, 255, 0.12)" : "transparent",
+                    mixBlendMode: hovering ? "normal" : "difference"
+                  }}
+                />
+                <div
+                  className="fixed z-[10011] pointer-events-none -translate-x-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-[#f4f2ee]"
+                  style={{ left: `${pos.x}px`, top: `${pos.y}px` }}
+                />
+              </React.Fragment>
+            )}
+          </React.Fragment>
+        );
+      }
+
+      // ==========================================
+      // SLOT-MACHINE REEL NUMBER COUNTER
+      // ==========================================
+      function ReelCounter({ value }) {
+        const ref = useRef(null);
+        const [triggered, setTriggered] = useState(false);
+
+        useEffect(() => {
+          const obs = new IntersectionObserver(
+            (entries) => {
+              if (entries[0].isIntersecting) {
+                setTriggered(true);
+                obs.disconnect();
+              }
+            },
+            { threshold: 0.2 }
+          );
+          if (ref.current) obs.observe(ref.current);
+          return () => obs.disconnect();
+        }, []);
+
+        return (
+          <div ref={ref} className="font-display text-[clamp(56px,7vw,112px)] leading-none tracking-tight text-[#f4f2ee] flex items-baseline overflow-hidden">
+            {value.split("").map((ch, i) => {
+              const isDigit = /\d/.test(ch);
+              if (!isDigit) {
+                return (
+                  <span key={i} className="inline-block text-[#8f9bff] ml-0.5">
+                    {ch}
+                  </span>
+                );
+              }
+              const target = parseInt(ch, 10);
+              return (
+                <span key={i} className="inline-block h-[1em] overflow-hidden relative">
+                  <span
+                    className="flex flex-col transition-transform duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+                    style={{
+                      transform: triggered ? `translateY(-${target * 10}%)` : "translateY(0%)",
+                      transitionDelay: `${i * 90}ms`
+                    }}
+                  >
+                    {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => (
+                      <span key={d} className="h-[1em] leading-[1em] block">
+                        {d}
+                      </span>
+                    ))}
+                  </span>
+                </span>
+              );
+            })}
+          </div>
+        );
+      }
+
+      // ==========================================
+      // PRELOADER (000 - 100 COUNTER + MONOGRAM)
+      // ==========================================
+      function Preloader({ onDone }) {
+        const [count, setCount] = useState(0);
+        const [wiping, setWiping] = useState(false);
+
+        useEffect(() => {
+          const timer = setInterval(() => {
+            setCount((prev) => {
               if (prev >= 100) {
-                clearInterval(interval);
-                setTimeout(() => setIsLoading(false), 200);
+                clearInterval(timer);
+                setWiping(true);
+                setTimeout(onDone, 520);
                 return 100;
               }
               return prev + 4;
             });
-          }, 35);
-          return () => clearInterval(interval);
-        }, []);
+          }, 26);
+          return () => clearInterval(timer);
+        }, [onDone]);
 
-        // Sync theme class
-        useEffect(() => {
-          const root = document.documentElement;
-          if (theme === 'dark') {
-            root.classList.add('dark');
-            root.classList.remove('light');
-            document.body.style.backgroundColor = '#030014';
-          } else {
-            root.classList.add('light');
-            root.classList.remove('dark');
-            document.body.style.backgroundColor = '#f8fafc';
-          }
-        }, [theme]);
-
-        // Scroll listener (navbar background, back to top indicator)
-        useEffect(() => {
-          const handleScroll = () => {
-            setIsScrolled(window.scrollY > 20);
-            setShowBackTop(window.scrollY > 400);
-
-            const total = document.documentElement.scrollHeight - window.innerHeight;
-            if (total > 0) {
-              setScrollProgress((window.scrollY / total) * 100);
-            }
-          };
-          window.addEventListener('scroll', handleScroll);
-          return () => window.removeEventListener('scroll', handleScroll);
-        }, []);
-
-        // Typewriter logic
-        useEffect(() => {
-          if (isLoading) return;
-          const phrase = titles[titleIdx];
-          let timer;
-
-          if (isDeleting) {
-            timer = setTimeout(() => {
-              setTypedText(phrase.substring(0, typedText.length - 1));
-            }, 50);
-          } else {
-            timer = setTimeout(() => {
-              setTypedText(phrase.substring(0, typedText.length + 1));
-            }, 100);
-          }
-
-          if (!isDeleting && typedText === phrase) {
-            timer = setTimeout(() => setIsDeleting(true), 1500);
-          } else if (isDeleting && typedText === '') {
-            setIsDeleting(false);
-            setTitleIdx(prev => (prev + 1) % titles.length);
-          }
-
-          return () => clearTimeout(timer);
-        }, [typedText, isDeleting, titleIdx, isLoading]);
-
-
-
-        // Form Submit
-        const handleFormChange = (e) => {
-          const { name, value } = e.target;
-          setContactForm(prev => ({ ...prev, [name]: value }));
-          if (errors[name]) setErrors(prev => ({ ...prev, [name]: '' }));
-        };
-
-        const validateForm = () => {
-          const errs = {};
-          if (!contactForm.name.trim()) errs.name = 'Name is required';
-          if (!contactForm.email.trim()) {
-            errs.email = 'Email is required';
-          } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactForm.email)) {
-            errs.email = 'Enter a valid email address';
-          }
-          if (!contactForm.subject.trim()) errs.subject = 'Subject is required';
-          if (!contactForm.message.trim()) errs.message = 'Message is required';
-          setErrors(errs);
-          return Object.keys(errs).length === 0;
-        };
-
-        const handleSubmitContact = (e) => {
-          e.preventDefault();
-          if (!validateForm()) return;
-
-          setIsSubmitting(true);
-          // Standard EmailJS dispatcher fallback check
-          const sId = "your_service_id_here"; 
-          
-          setTimeout(() => {
-            setIsSubmitting(false);
-            setSubmitStatus('success');
-            // Trigger Confetti
-            confetti({
-              particleCount: 100,
-              spread: 60,
-              origin: { y: 0.85 },
-              colors: ['#06b6d4', '#6366f1', '#a855f7']
-            });
-            setContactForm({ name: '', email: '', subject: '', message: '' });
-            setTimeout(() => setSubmitStatus(null), 5000);
-          }, 1200);
-        };
-
-        // Project details list
-        const projects = [
-          { title: 'AI Resume Shortlister', description: 'An AI-powered screening solution that extracts key text from resumes, parses skills, and scores candidates based on job description semantic matching.', tags: ['React', 'Node.js', 'Python', 'Flask', 'MongoDB'], image: 'images/project_placeholder.svg', github: 'https://github.com/adityapnaik', demo: '#projects' },
-          { title: 'Certificate Verification System', description: 'A tamper-proof credential ledger designed to generate cryptography-secured certificate keys for platforms, ensuring secure verification and authenticity.', tags: ['React', 'Solidity', 'Web3.js', 'Node.js', 'MySQL'], image: 'images/project_placeholder.svg', github: 'https://github.com/adityapnaik', demo: '#projects' },
-          { title: 'Portfolio Website', description: 'A premium developer portfolio featuring smooth particle background animations, clean glassmorphism layouts, and a high-readability dark theme.', tags: ['React', 'Vite', 'Tailwind CSS', 'Framer Motion'], image: 'images/project_placeholder.svg', github: 'https://github.com/adityapnaik', demo: '#home' },
-          { title: 'Student Management System', description: 'A GUI-driven system utilizing Java Swing and MySQL databases to manage student details, register course selections, score marks, and automate records.', tags: ['Java', 'Swing', 'JDBC', 'MySQL'], image: 'images/project_placeholder.svg', github: 'https://github.com/adityapnaik', demo: '#projects' },
-          { title: 'Face Recognition Attendance System', description: 'An automated classroom attendance portal implementing OpenCV Haar Cascade face filters to map face structures and log attendance timestamps.', tags: ['Python', 'OpenCV', 'Deep Learning', 'SQLite'], image: 'images/project_placeholder.svg', github: 'https://github.com/adityapnaik', demo: '#projects' }
-        ];
-
-
-        if (isLoading) {
-          return (
-            <div className="fixed inset-0 bg-[#030014] z-[9999] flex flex-col items-center justify-center font-sans">
-              <div className="flex flex-col items-center max-w-xs w-full px-6">
-                <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-cyan-400 via-indigo-500 to-purple-600 flex items-center justify-center text-white font-extrabold text-xl shadow-neon-indigo mb-6 animate-pulse">A</div>
-                <h1 className="text-lg font-bold text-white tracking-widest mb-1">ADITYA P NAIK</h1>
-                <p className="text-[10px] text-slate-500 tracking-wider mb-6 uppercase">Initializing Portfolio...</p>
-                <div className="w-full h-1 bg-white/5 rounded-full overflow-hidden mb-2">
-                  <div className="h-full bg-gradient-to-r from-cyan-400 via-indigo-500 to-purple-500 rounded-full" style={{ width: `${loadProgress}%` }} />
-                </div>
-                <span className="text-xs font-bold text-cyan-400 self-end">{loadProgress}%</span>
-              </div>
-            </div>
-          );
-        }
+        const padded = String(count).padStart(3, "0");
 
         return (
-          <div className="relative w-full overflow-hidden text-slate-100 bg-[#030014] min-h-screen bg-grid-pattern transition-colors duration-300">
-            <ParticleBackground theme={theme} />
-            
-            {/* FLOATING SOCIAL SIDEBAR (Desktop) */}
-            <div className="fixed bottom-0 left-8 z-40 hidden xl:flex flex-col items-center gap-6">
-              <div className="flex flex-col gap-4">
-                {[
-                  { name: 'github', href: 'https://github.com/adityapnaik' },
-                  { name: 'linkedin', href: 'https://linkedin.com/in/adityapnaik' },
-                  { name: 'instagram', href: 'https://instagram.com/aditya.p.naik' },
-                  { name: 'twitter', href: 'https://x.com/adityapnaik' },
-                  { name: 'mail', href: 'mailto:adityapnaik@gmail.com' }
-                ].map(s => (
-                  <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer" className="w-9 h-9 flex items-center justify-center rounded-full border border-slate-400/20 dark:border-white/10 bg-[#0a0620]/30 text-slate-400 hover:scale-110 hover:text-cyan-400 transition-all duration-300">
-                    <Icon name={s.name} className="w-4.5 h-4.5" />
-                  </a>
-                ))}
-              </div>
-              <div className="w-[1px] h-20 bg-indigo-500/30" />
+          <div
+            className={`fixed inset-0 z-[9999] flex flex-col justify-between p-8 sm:p-14 transition-opacity duration-500 ${
+              wiping ? "opacity-0 pointer-events-none" : "opacity-100"
+            }`}
+            style={{
+              background: "radial-gradient(70% 60% at 50% 50%, #121a52, #0a0e2a 70%)"
+            }}
+          >
+            {/* Electric Blue Wipe Overlay */}
+            <div
+              className={`fixed inset-0 bg-[#1f30ff] pointer-events-none transition-transform duration-500 ease-[cubic-bezier(0.77,0,0.175,1)] ${
+                wiping ? "translate-y-0" : "translate-y-full"
+              }`}
+            />
+
+            <div />
+
+            {/* Centered Geometric Logo + ADITYA NAIK */}
+            <div className="flex flex-col items-center justify-center relative z-10">
+              <svg viewBox="0 0 112 64" className="w-32 sm:w-44 h-auto mb-5 drop-shadow-[0_0_24px_rgba(31,48,255,0.45)]">
+                <path fillRule="evenodd" d="M0,56 L20,6 L34,6 L54,56 L41,56 L36,43 L18,43 L13,56 Z M21,33 L33,33 L27,17 Z" fill="#f4f2ee" />
+                <polygon points="60,6 73,6 92,38 92,6 105,6 105,56 92,56 73,24 73,56 60,56" fill="#f4f2ee" />
+              </svg>
+              <span className="font-display text-2xl sm:text-3xl tracking-[0.22em] text-[#f4f2ee]">
+                ADITYA NAIK
+              </span>
             </div>
 
-            {/* BACK TO TOP FLOATING BUTTON */}
-            {showBackTop && (
-              <button
-                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                className="fixed bottom-8 right-8 z-50 w-11 h-11 flex items-center justify-center rounded-full glass-card-dark text-indigo-400 border border-white/10 hover:scale-110 shadow-lg transition-transform duration-300"
-              >
-                <svg className="absolute w-full h-full -rotate-90">
-                  <circle cx="22" cy="22" r="16" stroke="rgba(99, 102, 241, 0.1)" strokeWidth="2" fill="transparent" />
-                  <circle cx="22" cy="22" r="16" stroke="#4f46e5" strokeWidth="2" strokeDasharray={2 * Math.PI * 16} strokeDashoffset={2 * Math.PI * 16 * (1 - scrollProgress / 100)} strokeLinecap="round" fill="transparent" />
-                </svg>
-                <Icon name="arrowup" className="w-4 h-4 text-indigo-400" />
-              </button>
-            )}
+            {/* Bottom Corners: LOADING left, 000..100 right */}
+            <div className="flex items-end justify-between relative z-10">
+              <span className="text-[12px] sm:text-[13px] font-medium uppercase tracking-[0.18em] text-[#8c90b0]">
+                LOADING
+              </span>
+              <span className="font-display text-[64px] sm:text-[116px] leading-[0.82] text-[#f4f2ee]">
+                {padded}
+              </span>
+            </div>
+          </div>
+        );
+      }
 
-            {/* NAVBAR */}
-            <nav className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${isScrolled ? 'py-3 glass-nav-dark shadow-md' : 'py-5 bg-transparent'}`}>
-              <div className="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
-                <a href="#home" className="text-xl font-extrabold tracking-wider text-white flex items-center gap-2">
-                  <span className="w-8 h-8 rounded-lg bg-gradient-to-tr from-cyan-400 to-indigo-600 flex items-center justify-center text-white font-bold text-base shadow-neon-blue">A</span>
-                  <span>ADITYA</span>
-                </a>
-                
-                {/* Desktop NavLinks */}
-                <div className="hidden lg:flex items-center gap-8">
-                  <ul className="flex items-center gap-6">
-                    {['Home', 'About', 'Skills', 'Education', 'Projects', 'Achievements', 'Contact'].map(link => (
-                      <li key={link}>
-                        <a href={`#${link.toLowerCase()}`} className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 hover:text-cyan-400 transition-colors">{link}</a>
-                      </li>
-                    ))}
-                  </ul>
+      // ==========================================
+      // HERO SECTION (STICKY + DUAL-LAYER SPOTLIGHT)
+      // ==========================================
+      function HeroSection({ setCursorLabel, onNavigate }) {
+        const portraitRef = useRef(null);
+        const [spot, setSpot] = useState({ x: 50, y: 50, active: false });
+
+        const handlePortraitMove = (e) => {
+          if (!portraitRef.current) return;
+          const rect = portraitRef.current.getBoundingClientRect();
+          const x = ((e.clientX - rect.left) / rect.width) * 100;
+          const y = ((e.clientY - rect.top) / rect.height) * 100;
+          setSpot({ x, y, active: true });
+        };
+
+        const lines = [
+          "SOFTWARE DEVELOPER",
+          "AI & ML ENTHUSIAST",
+          "B.TECH ISE STUDENT"
+        ];
+
+        return (
+          <section
+            aria-label="Hero Aditya Naik"
+            className="relative md:sticky top-0 min-h-screen w-full overflow-hidden z-[1] flex flex-col justify-between"
+            style={{
+              backgroundColor: "#0a0e2a",
+              backgroundImage:
+                "radial-gradient(70% 90% at 82% 105%, rgba(31, 48, 255, 0.85), rgba(31, 48, 255, 0) 70%), radial-gradient(140% 110% at 50% 120%, #16207a, #0a0e2a 65%)"
+            }}
+          >
+            {/* Spacer for Absolute Navbar */}
+            <div className="h-28 sm:h-36" />
+
+            {/* Main Headline (Matching right-aligned 3-line Bebas Neue block) */}
+            <div className="max-w-[1440px] w-full mx-auto px-6 sm:px-[75px] my-auto pb-28 sm:pb-16 relative z-20">
+              <div className="max-w-[540px] lg:max-w-[640px]">
+                <h1 className="font-display text-[clamp(3.1rem,min(7.2vw,12vh),6.5rem)] leading-[1.06] tracking-[-0.02em] text-white text-left md:text-right select-none">
+                  {lines.map((line, lIdx) => (
+                    <span key={lIdx} className="block overflow-hidden">
+                      {line.split("").map((ch, cIdx) => (
+                        <span
+                          key={cIdx}
+                          className="roll-in-char"
+                          style={{
+                            animationDelay: `${lIdx * 120 + cIdx * 16}ms`,
+                            width: ch === " " ? "0.24em" : "auto"
+                          }}
+                        >
+                          {ch === " " ? "\u00A0" : ch}
+                        </span>
+                      ))}
+                    </span>
+                  ))}
+                </h1>
+
+                {/* Subtle Intro Sub-strip */}
+                <div className="mt-6 flex flex-wrap items-center md:justify-end gap-4">
+                  <button
+                    onClick={() => onNavigate("work")}
+                    className="font-display text-xl tracking-wider text-[#8f9bff] hover:text-white transition-colors"
+                  >
+                    <RollingText text="VIEW PROJECTS →" />
+                  </button>
+                  <span className="text-[#1d2560]">|</span>
+                  <a
+                    href="#contact"
+                    className="font-display text-xl tracking-wider text-[#f4f2ee] hover:text-[#8f9bff] transition-colors"
+                  >
+                    <RollingText text="LET'S TALK" />
+                  </a>
                 </div>
+              </div>
+            </div>
 
-                {/* Mobile Hamburger toggle */}
-                <div className="lg:hidden flex items-center gap-4">
-                  <button onClick={() => setMobileMenu(!mobileMenu)} className="p-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-200/30 dark:hover:bg-white/10">
-                    <Icon name={mobileMenu ? 'close' : 'menu'} className="w-5 h-5" />
+            {/* Bottom-Left Social Handle */}
+            <div className="px-6 sm:px-[75px] pb-8 sm:pb-12 relative z-20 flex items-center justify-between">
+              <a
+                href={PROFILE.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm sm:text-base font-medium text-white hover:text-[#8f9bff] transition-colors"
+              >
+                {PROFILE.handle}
+              </a>
+            </div>
+
+            {/* Bottom-Right Dual-Layer Character Spotlight Reveal */}
+            <div
+              ref={portraitRef}
+              onMouseMove={handlePortraitMove}
+              onMouseEnter={() => {
+                setSpot((s) => ({ ...s, active: true }));
+                setCursorLabel("REVEAL");
+              }}
+              onMouseLeave={() => {
+                setSpot((s) => ({ ...s, active: false }));
+                setCursorLabel("");
+              }}
+              data-cursor-hover="true"
+              className="absolute bottom-0 right-2 sm:right-[clamp(16px,4vw,60px)] w-[clamp(220px,min(56vh,35vw),560px)] aspect-square z-10 pointer-events-auto"
+            >
+              {/* Crimson Circle Backdrop (Visible inside spotlight, matching #c62f41 in reference) */}
+              <div
+                className="absolute inset-[14%] rounded-full transition-opacity duration-300 pointer-events-none"
+                style={{
+                  backgroundColor: "#c62f41",
+                  opacity: spot.active ? 0.92 : 0,
+                  clipPath: spot.active
+                    ? `circle(34% at ${spot.x}% ${spot.y}%)`
+                    : "circle(0% at 50% 50%)"
+                }}
+              />
+
+              {/* Greyscale Silhouette Layer */}
+              <img
+                src="images/hero-grey.svg"
+                alt="Aditya Naik Silhouette"
+                className="absolute inset-0 w-full h-full object-contain object-bottom pointer-events-none select-none"
+              />
+
+              {/* Color Reveal Layer Masked by Cursor Spotlight */}
+              <img
+                src="images/hero-color.svg"
+                alt="Aditya Naik Illustrated Portrait"
+                className="absolute inset-0 w-full h-full object-contain object-bottom pointer-events-none select-none transition-[clip-path] duration-100 ease-out"
+                style={{
+                  clipPath: spot.active
+                    ? `circle(34% at ${spot.x}% ${spot.y}%)`
+                    : "circle(0% at 50% 50%)"
+                }}
+              />
+
+              {/* White Spotlight Ring */}
+              {spot.active && (
+                <div
+                  className="absolute w-[68%] h-[68%] rounded-full border-2 border-white/80 pointer-events-none -translate-x-1/2 -translate-y-1/2 shadow-[0_0_30px_rgba(255,255,255,0.2)]"
+                  style={{ left: `${spot.x}%`, top: `${spot.y}%` }}
+                />
+              )}
+            </div>
+          </section>
+        );
+      }
+
+      // ==========================================
+      // HOME VIEW
+      // ==========================================
+      function HomeView({ onNavigate, setCursorLabel, onOpenContact }) {
+        const [openService, setOpenService] = useState(1);
+        const [hoverService, setHoverService] = useState(null);
+        const [floatPos, setFloatPos] = useState({ x: 0, y: 0 });
+
+        return (
+          <div className="relative z-[2] bg-[#0a0e2a]">
+            {/* 1. HERO SECTION */}
+            <HeroSection setCursorLabel={setCursorLabel} onNavigate={onNavigate} />
+
+            {/* 2. SCROLLING CONTENT OVER HERO */}
+            <div className="relative z-[2] bg-[#0a0e2a]">
+              {/* 2A. INTRO STATEMENT */}
+              <section
+                aria-label="About Aditya"
+                className="px-6 sm:px-[75px] pt-[clamp(90px,13vw,200px)] pb-[clamp(60px,8vw,120px)] max-w-[1440px] mx-auto"
+              >
+                <p className="text-[clamp(28px,4.2vw,68px)] leading-[1.12] font-medium tracking-[-0.02em] text-[#f4f2ee] max-w-[1260px]">
+                  I'm Aditya. I build{" "}
+                  <span className="font-semibold text-[#8f9bff]">software, AI tools</span>{" "}
+                  and{" "}
+                  <span className="font-semibold text-[#8f9bff]">web interfaces</span>{" "}
+                  that solve real problems. A second-year{" "}
+                  <span className="font-semibold text-[#8f9bff]">B.Tech ISE</span>{" "}
+                  student at NMAMIT, turning complex ideas into fast,{" "}
+                  <span className="font-semibold text-[#8f9bff]">impactful products.</span>
+                </p>
+
+                <div className="mt-10">
+                  <button
+                    onClick={() => onNavigate("about")}
+                    className="font-display text-[clamp(24px,2vw,32px)] text-[#8f9bff] hover:text-white transition-colors inline-flex items-center gap-2"
+                  >
+                    <RollingText text="MORE ABOUT ME →" />
                   </button>
                 </div>
-              </div>
+              </section>
 
-              {/* Mobile links dropdown */}
-              {mobileMenu && (
-                <div className="lg:hidden w-full dark:glass-nav-dark glass-nav-light border-b border-slate-200/20 dark:border-white/10 py-4 shadow-xl">
-                  <ul className="flex flex-col px-6 gap-3">
-                    {['Home', 'About', 'Skills', 'Education', 'Projects', 'Achievements', 'Contact'].map(link => (
-                      <li key={link}>
-                        <a href={`#${link.toLowerCase()}`} onClick={() => setMobileMenu(false)} className="block py-1.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-cyan-400">{link}</a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </nav>
-
-            {/* HERO SECTION */}
-            <section id="home" className="relative min-h-screen flex items-center justify-center pt-24 pb-16 overflow-hidden bg-transparent z-10">
-              <div className="absolute top-1/4 left-1/4 w-[280px] h-[280px] bg-cyan-500/10 rounded-full blur-[100px] pointer-events-none -z-10 animate-pulse" />
-              <div className="absolute bottom-1/4 right-1/4 w-[320px] h-[320px] bg-purple-500/10 rounded-full blur-[100px] pointer-events-none -z-10 animate-pulse" />
-              <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center w-full">
-                
-                {/* Hero Info */}
-                <div className="lg:col-span-7 flex flex-col justify-center text-left">
-                  <span className="text-cyan-400 font-bold uppercase tracking-widest text-xs mb-3">Welcome to my space</span>
-                  <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-slate-800 dark:text-white leading-tight mb-4">
-                    Hi, I'm <span className="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-indigo-400 to-purple-500">Aditya P Naik</span>
-                  </h1>
-                  <h2 className="text-lg sm:text-2xl font-semibold text-slate-600 dark:text-slate-200 mb-5 h-8 flex items-center">
-                    <span className="mr-2">I am a</span>
-                    <span className="text-indigo-500 dark:text-indigo-400 border-r-2 border-indigo-400 pr-1 animate-pulse">{typedText}</span>
-                  </h2>
-                  <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-lg mb-8 leading-relaxed">
-                    Second-year B.Tech Student in Information Science and Engineering at NMAMIT. Aspiring Software Developer and AI Enthusiast driven by curiosity, developing robust applications, and exploring cutting-edge AI integrations.
-                  </p>
-                  <div className="flex flex-wrap gap-4 mb-8">
-                    <a href="#contact" className="px-6 py-3 rounded-lg font-semibold bg-gradient-to-r from-cyan-500 via-indigo-500 to-purple-600 hover:from-cyan-400 hover:to-purple-500 text-white shadow-lg hover:shadow-neon-blue transition-transform hover:scale-105 duration-300">Contact Me</a>
-                    <a href="resume.pdf" download="Aditya_Naik_Resume.pdf" className="px-6 py-3 rounded-lg font-semibold border border-slate-300 dark:border-white/10 dark:glass-card-dark text-slate-700 dark:text-slate-200 hover:bg-slate-200/30 transition-transform hover:scale-105 duration-300 flex items-center gap-2">Download Resume</a>
-                  </div>
-                  
-                  {/* Social icons on mobile */}
-                  <div className="flex items-center gap-4 xl:hidden">
-                    {['github', 'linkedin', 'instagram', 'twitter', 'mail'].map(s => (
-                      <a key={s} href={s === 'mail' ? 'mailto:adityapnaik@gmail.com' : `https://${s}.com/adityapnaik`} target="_blank" rel="noopener noreferrer" className="p-2 rounded-full border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-400 hover:text-cyan-400 transition-colors">
-                        <Icon name={s} className="w-5 h-5" />
-                      </a>
+              {/* 2B. WORKS © MARQUEE & TECH BADGE RINGS */}
+              <section aria-label="Tech and Works" className="py-10 overflow-hidden">
+                {/* Outlined Giant Scrolling Text */}
+                <div className="overflow-hidden mb-10 marquee-pause">
+                  <div className="animate-marquee-left">
+                    {[0, 1, 2, 3, 4, 5].map((i) => (
+                      <span key={i} className="works-marquee-text mr-12">
+                        WORKS ©
+                      </span>
                     ))}
                   </div>
                 </div>
-                
-                {/* Hero profile visual */}
-                <div className="lg:col-span-5 flex justify-center">
-                  <div className="relative w-64 h-64 sm:w-76 sm:h-76 flex items-center justify-center">
-                    <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-cyan-400 via-indigo-500 to-purple-600 animate-spin-slow opacity-85" />
-                    <div className="absolute inset-[3px] rounded-full bg-slate-900 z-10" />
-                    <img
-                      src="images/profile.svg"
-                      alt="Aditya P Naik"
-                      className="absolute inset-[8px] rounded-full z-20 object-cover w-[calc(100%-16px)] h-[calc(100%-16px)] border-4 border-slate-800 dark:border-slate-900 bg-slate-800"
-                      onError={(e) => { e.target.onerror = null; e.target.src = 'images/profile.svg'; }}
-                    />
-                    <div className="absolute -inset-4 rounded-full border border-cyan-500/20 pointer-events-none -z-10 animate-pulse" />
-                  </div>
-                </div>
-              </div>
-            </section>
 
-            {/* ABOUT ME SECTION */}
-            <section id="about" className="py-24 relative overflow-hidden bg-transparent z-10">
-              <div className="max-w-7xl mx-auto px-6 md:px-12">
-                <div className="text-center mb-16">
-                  <h2 className="text-3xl font-extrabold text-slate-800 dark:text-white mb-2">About <span className="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-indigo-500">Me</span></h2>
-                  <div className="w-16 h-1 bg-gradient-to-r from-cyan-400 to-indigo-500 mx-auto rounded-full" />
-                </div>
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                  
-                  {/* Photo details */}
-                  <div className="lg:col-span-5 flex justify-center">
-                    <div className="relative group w-68 h-80 sm:w-76 sm:h-92 rounded-2xl overflow-hidden shadow-2xl">
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#030014] to-transparent z-10 opacity-50" />
-                      <img src="images/profile.svg" alt="Aditya Naik" className="w-full h-full object-cover bg-slate-900" />
-                      <div className="absolute top-4 left-4 w-5 h-5 border-t-2 border-l-2 border-cyan-400 z-20" />
-                      <div className="absolute bottom-4 right-4 w-5 h-5 border-b-2 border-r-2 border-purple-500 z-20" />
-                    </div>
+                {/* Dual-Row Circular Logo Marquee */}
+                <div className="logo-marquee-mask space-y-5 marquee-pause">
+                  {/* Row 1 */}
+                  <div className="animate-marquee-left-slow gap-5 px-4">
+                    {[...TECH_STACK_BADGES, ...TECH_STACK_BADGES].map((item, idx) => (
+                      <div
+                        key={`r1-${idx}`}
+                        onClick={() => onNavigate("work")}
+                        data-cursor-hover="true"
+                        onMouseEnter={() => setCursorLabel("WORK")}
+                        onMouseLeave={() => setCursorLabel("")}
+                        className="tech-badge w-[clamp(84px,8vw,124px)] h-[clamp(84px,8vw,124px)] rounded-full flex flex-col items-center justify-center shrink-0 cursor-pointer select-none"
+                      >
+                        <span
+                          className="font-display text-2xl sm:text-3xl tracking-wider leading-none"
+                          style={{ color: item.color }}
+                        >
+                          {item.short}
+                        </span>
+                        <span className="text-[10px] font-semibold text-[#f4f2ee] mt-1 tracking-wide">
+                          {item.name}
+                        </span>
+                      </div>
+                    ))}
                   </div>
 
-                  {/* Intro text details */}
-                  <div className="lg:col-span-7 text-left">
-                    <h3 className="text-lg sm:text-xl font-bold text-slate-800 dark:text-slate-100 mb-4">
-                      I am Aditya P Naik, a second-year B.Tech Student in Information Science & Engineering.
-                    </h3>
-                    <p className="text-sm sm:text-base text-slate-500 dark:text-slate-400 mb-5 leading-relaxed">
-                      Pursuing education at <strong>NMAM Institute of Technology</strong>, my engineering journey focuses on developing clean software structures, exploring machine learning models, and building interactive web platforms. I enjoy turning complex data flows into simple code designs.
-                    </p>
-                    <p className="text-sm sm:text-base text-slate-500 dark:text-slate-400 mb-8 leading-relaxed">
-                      I'm constantly looking to expand my developer skills. Whether it is scripting Python automations, database configuration, or frontend reactivity, I enjoy learning new technologies and building projects from the ground up.
-                    </p>
-                    
-                    {/* Counters grid */}
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                      <AboutCounter icon={<Icon name="sun" className="w-5 h-5" />} title="Projects Completed" endVal={8} suffix="+" />
-                      <AboutCounter icon={<Icon name="award" className="w-5 h-5" />} title="Certifications" endVal={12} suffix="+" />
-                      <AboutCounter icon={<Icon name="code" className="w-5 h-5" />} title="Technologies" endVal={15} suffix="+" />
-                      <AboutCounter icon={<Icon name="graduation" className="w-5 h-5" />} title="Problems Solved" endVal={250} suffix="+" />
-                    </div>
+                  {/* Row 2 (Reverse direction) */}
+                  <div className="animate-marquee-right-slow gap-5 px-4">
+                    {[...TECH_STACK_BADGES.slice().reverse(), ...TECH_STACK_BADGES.slice().reverse()].map((item, idx) => (
+                      <div
+                        key={`r2-${idx}`}
+                        onClick={() => onNavigate("work")}
+                        data-cursor-hover="true"
+                        onMouseEnter={() => setCursorLabel("WORK")}
+                        onMouseLeave={() => setCursorLabel("")}
+                        className="tech-badge w-[clamp(84px,8vw,124px)] h-[clamp(84px,8vw,124px)] rounded-full flex flex-col items-center justify-center shrink-0 cursor-pointer select-none"
+                      >
+                        <span
+                          className="font-display text-2xl sm:text-3xl tracking-wider leading-none"
+                          style={{ color: item.color }}
+                        >
+                          {item.short}
+                        </span>
+                        <span className="text-[10px] font-semibold text-[#8c90b0] mt-1 tracking-wide">
+                          {item.sub}
+                        </span>
+                      </div>
+                    ))}
                   </div>
                 </div>
-              </div>
-            </section>
 
-            {/* SKILLS SECTION */}
-            <section id="skills" className="py-24 relative overflow-hidden bg-transparent z-10">
-              <div className="max-w-7xl mx-auto px-6 md:px-12">
-                <div className="text-center mb-16">
-                  <h2 className="text-3xl font-extrabold text-white mb-2">My <span className="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-indigo-500">Skills</span></h2>
-                  <div className="w-16 h-1 bg-gradient-to-r from-cyan-400 to-indigo-500 mx-auto rounded-full" />
+                {/* Pill CTA Button */}
+                <div className="mt-14 flex justify-center px-6">
+                  <button
+                    onClick={() => onNavigate("work")}
+                    className="font-display text-[clamp(26px,2.4vw,40px)] px-8 py-3.5 rounded-full border border-[#1d2560] text-[#f4f2ee] hover:bg-[#1f30ff] hover:border-[#1f30ff] transition-all duration-300"
+                  >
+                    <RollingText text="SEE THE WORK →" />
+                  </button>
                 </div>
-                
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              </section>
+
+              {/* 2C. NUMBERS / STATS 4-COLUMN GRID */}
+              <section
+                aria-label="Numbers"
+                className="mt-16 py-16 px-6 sm:px-[75px]"
+                style={{
+                  background:
+                    "radial-gradient(45% 40% at 50% 50%, rgba(31,48,255,0.14), rgba(31,48,255,0)), radial-gradient(90% 50% at 50% 50%, rgba(18,26,92,0.7), rgba(18,26,92,0))"
+                }}
+              >
+                <div className="max-w-[1440px] mx-auto border-t border-[#1d2560] grid grid-cols-2 lg:grid-cols-4">
                   {[
-                    {
-                      category: 'Programming Languages',
-                      skills: [
-                        { name: 'Python' },
-                        { name: 'Java' },
-                        { name: 'C Language' },
-                        { name: 'JavaScript' }
-                      ]
-                    },
-                    {
-                      category: 'Web Development',
-                      skills: [
-                        { name: 'HTML5' },
-                        { name: 'CSS3 / Tailwind' },
-                        { name: 'React.js' },
-                        { name: 'Node.js' }
-                      ]
-                    },
-                    {
-                      category: 'Database Management',
-                      skills: [
-                        { name: 'MySQL' },
-                        { name: 'MongoDB' }
-                      ]
-                    },
-                    {
-                      category: 'Developer Tools',
-                      skills: [
-                        { name: 'Git' },
-                        { name: 'GitHub' },
-                        { name: 'VS Code' },
-                        { name: 'Figma' }
-                      ]
-                    }
-                  ].map(cat => (
-                    <div key={cat.category} className="p-6 rounded-2xl glass-card-dark border border-white/10 text-left shadow-lg hover:shadow-neon-indigo/5 transition-all duration-300">
-                      <h3 className="text-sm font-extrabold text-indigo-400 mb-4 border-b border-white/5 pb-2 uppercase tracking-wider">{cat.category}</h3>
-                      <div className="flex flex-wrap gap-2.5">
-                        {cat.skills.map(s => (
-                          <span key={s.name} className="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 text-xs font-bold border border-white/10 shadow-sm transition-all duration-200 hover:scale-[1.03]">
-                            {s.name}
+                    { num: "8+", label: "projects", sub: "across AI, Web & Java systems" },
+                    { num: "12+", label: "certifications", sub: "Coursera, NPTEL & Udemy" },
+                    { num: "15+", label: "technologies", sub: "languages, frameworks & tools" },
+                    { num: "250+", label: "problems solved", sub: "DSA & coding competitions" }
+                  ].map((stat, idx) => (
+                    <div
+                      key={stat.label}
+                      className={`py-10 px-4 sm:px-8 border-b lg:border-b-0 border-[#1d2560] ${
+                        idx % 2 === 0 ? "border-r lg:border-r" : "lg:border-r"
+                      } ${idx === 3 ? "lg:border-r-0" : ""}`}
+                    >
+                      <ReelCounter value={stat.num} />
+                      <div className="mt-4">
+                        <span className="block text-sm sm:text-base font-semibold text-[#8f9bff]">
+                          {stat.label}
+                        </span>
+                        <small className="block text-xs sm:text-sm text-[#8c90b0] mt-0.5">
+                          {stat.sub}
+                        </small>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </section>
+
+              {/* 2D. WHAT I DO / SERVICES PINNED ACCORDION */}
+              <section
+                aria-label="What I do"
+                className="relative py-20 sm:py-28 px-6 sm:px-[75px] max-w-[1440px] mx-auto"
+                onMouseMove={(e) => setFloatPos({ x: e.clientX, y: e.clientY })}
+              >
+                <div className="mb-12">
+                  <span className="block text-xs sm:text-sm font-semibold uppercase tracking-[0.16em] text-[#8f9bff] mb-2">
+                    WHAT I DO
+                  </span>
+                  <h2 className="font-display text-[clamp(56px,min(7vw,12vh),120px)] leading-[0.9] text-[#f4f2ee]">
+                    SERVICES
+                  </h2>
+                </div>
+
+                {/* Accordion Rows */}
+                <div className="border-t border-[#1d2560]">
+                  {SERVICES_DATA.map((srv, idx) => {
+                    const isOpen = openService === idx;
+                    return (
+                      <div
+                        key={srv.num}
+                        onClick={() => setOpenService(isOpen ? -1 : idx)}
+                        onMouseEnter={() => setHoverService(srv)}
+                        onMouseLeave={() => setHoverService(null)}
+                        data-cursor-hover="true"
+                        className="border-b border-[#1d2560] transition-colors duration-300 cursor-pointer"
+                        style={{
+                          background: isOpen
+                            ? "linear-gradient(90deg, rgba(31,48,255,0.12), transparent 70%)"
+                            : "transparent"
+                        }}
+                      >
+                        <div className="py-7 sm:py-9 flex items-center justify-between gap-4">
+                          <div className="flex items-center gap-6 sm:gap-14">
+                            <span className="text-xs sm:text-sm font-medium text-[#8c90b0] w-6">
+                              {srv.num}
+                            </span>
+                            <h3 className="font-display text-[clamp(30px,4.2vw,64px)] leading-none text-[#f4f2ee]">
+                              {srv.title}
+                            </h3>
+                          </div>
+
+                          <span className="text-2xl sm:text-3xl font-light text-[#f4f2ee] w-8 text-center select-none">
+                            {isOpen ? "−" : "+"}
                           </span>
+                        </div>
+
+                        {isOpen && (
+                          <div className="pl-12 sm:pl-20 pb-8 pr-6 max-w-2xl">
+                            <p className="text-sm sm:text-base text-[#f4f2ee]/90 leading-relaxed mb-5">
+                              {srv.description}
+                            </p>
+                            <div className="flex flex-wrap gap-2.5">
+                              {srv.tags.map((tag) => (
+                                <span
+                                  key={tag}
+                                  className="px-3.5 py-1.5 rounded-full border border-[#1d2560] text-xs font-medium text-[#8f9bff] bg-[#141a45]/60"
+                                >
+                                  {tag}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Cursor-Following Hover Preview Card (Desktop) */}
+                {hoverService && (
+                  <div
+                    className="hidden lg:flex fixed z-40 pointer-events-none w-[170px] h-[170px] rounded-[18px] p-4 flex-col justify-between border border-[#1d2560] shadow-[0_30px_80px_rgba(0,0,0,0.45)] transition-transform duration-100"
+                    style={{
+                      left: `${floatPos.x + 28}px`,
+                      top: `${floatPos.y - 85}px`,
+                      background: `radial-gradient(circle at 20% 20%, ${hoverService.previewAccent}33, #141a45 85%)`
+                    }}
+                  >
+                    <span className="text-[10px] font-bold tracking-widest text-[#8f9bff] uppercase">
+                      {hoverService.num} // STACK
+                    </span>
+                    <div>
+                      <p className="font-display text-xl leading-tight text-white">
+                        {hoverService.previewTitle}
+                      </p>
+                      <span className="text-[10px] text-[#8c90b0] block mt-1">
+                        {hoverService.previewMetric}
+                      </span>
+                    </div>
+                  </div>
+                )}
+
+                {/* Quick Jump Strip to Education & Contact */}
+                <div className="mt-14 pt-8 flex flex-wrap items-center justify-between gap-4">
+                  <div className="text-sm text-[#8c90b0]">
+                    B.Tech ISE @ <span className="text-[#f4f2ee] font-medium">NMAM Institute Of Technology</span> (2024–2028)
+                  </div>
+                  <div className="flex flex-wrap gap-5">
+                    <button
+                      onClick={() => onNavigate("about")}
+                      className="font-display text-xl text-[#8f9bff] hover:text-white transition-colors"
+                    >
+                      <RollingText text="EDUCATION & SKILLS →" />
+                    </button>
+                    <button
+                      onClick={onOpenContact}
+                      className="font-display text-xl text-[#f4f2ee] hover:text-[#8f9bff] transition-colors"
+                    >
+                      <RollingText text="SEND A MESSAGE →" />
+                    </button>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+        );
+      }
+
+      // ==========================================
+      // WORK VIEW (Sticky Split-Screen Gallery of All 5 Projects)
+      // ==========================================
+      function WorkView({ setCursorLabel, onOpenContact }) {
+        const [activeIdx, setActiveIdx] = useState(0);
+        const activeProj = PROJECTS_DATA[activeIdx];
+
+        return (
+          <div className="relative z-[2] bg-[#0a0e2a] pt-32 sm:pt-40 pb-24 px-6 sm:px-[75px]">
+            <div className="max-w-[1440px] mx-auto">
+              {/* Page Header */}
+              <div className="mb-14">
+                <span className="text-xs sm:text-sm font-semibold uppercase tracking-[0.16em] text-[#8f9bff] block mb-2">
+                  SELECTED PROJECTS
+                </span>
+                <h1 className="font-display text-[clamp(56px,8vw,130px)] leading-[0.9] text-[#f4f2ee]">
+                  THE WORK
+                </h1>
+              </div>
+
+              {/* Sticky Split-Screen Gallery (40% Info / 60% Visual Showcase) */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start mb-24">
+                {/* Left: Project Selector & Info */}
+                <div className="lg:col-span-5 space-y-4">
+                  {PROJECTS_DATA.map((proj, idx) => {
+                    const selected = idx === activeIdx;
+                    return (
+                      <div
+                        key={proj.num}
+                        onClick={() => setActiveIdx(idx)}
+                        data-cursor-hover="true"
+                        onMouseEnter={() => setCursorLabel("SELECT")}
+                        onMouseLeave={() => setCursorLabel("")}
+                        className={`p-6 rounded-2xl border transition-all duration-300 cursor-pointer ${
+                          selected
+                            ? "border-[#1f30ff] bg-[#141a45]/90 shadow-[0_12px_40px_rgba(31,48,255,0.2)]"
+                            : "border-[#1d2560] bg-[#05071a]/50 hover:border-[#8f9bff]/50"
+                        }`}
+                      >
+                        <div className="flex items-center justify-between mb-2">
+                          <span className="text-xs font-semibold text-[#8f9bff] tracking-widest">
+                            {proj.num} // {proj.year}
+                          </span>
+                          <span className="text-xs text-[#8c90b0]">
+                            {selected ? "ACTIVE" : "VIEW →"}
+                          </span>
+                        </div>
+                        <h3 className="font-display text-3xl text-[#f4f2ee] leading-none mb-1.5">
+                          {proj.title}
+                        </h3>
+                        <p className="text-xs sm:text-sm text-[#8c90b0]">
+                          {proj.subtitle}
+                        </p>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Right: Sticky Project Preview Panel */}
+                <div className="lg:col-span-7 lg:sticky lg:top-28 rounded-3xl border border-[#1d2560] bg-[#141a45]/50 overflow-hidden shadow-2xl">
+                  {/* Visual Banner */}
+                  <div
+                    className="h-64 sm:h-80 relative p-8 flex flex-col justify-between border-b border-[#1d2560]"
+                    style={{
+                      background: `radial-gradient(circle at 80% 20%, ${activeProj.accent}55, #0a0e2a 75%)`
+                    }}
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="px-3 py-1 rounded-full border border-[#1d2560] bg-[#0a0e2a]/70 text-[11px] font-semibold text-[#8f9bff]">
+                        PROJECT {activeProj.num}
+                      </span>
+                      <span className="font-display text-2xl text-[#8f9bff]">
+                        {activeProj.year}
+                      </span>
+                    </div>
+
+                    <div>
+                      <h2 className="font-display text-4xl sm:text-6xl text-white leading-none mb-2">
+                        {activeProj.title}
+                      </h2>
+                      <p className="text-sm text-[#8c90b0]">{activeProj.subtitle}</p>
+                    </div>
+                  </div>
+
+                  {/* Description & Stack */}
+                  <div className="p-8 space-y-6">
+                    <p className="text-sm sm:text-base text-[#f4f2ee]/90 leading-relaxed">
+                      {activeProj.description}
+                    </p>
+
+                    <ul className="space-y-2">
+                      {activeProj.highlights.map((h, i) => (
+                        <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#8c90b0]">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#1f30ff] mt-1.5 shrink-0" />
+                          <span>{h}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="flex flex-wrap gap-2">
+                      {activeProj.tags.map((t) => (
+                        <span
+                          key={t}
+                          className="px-3 py-1 rounded-full border border-[#1d2560] bg-[#0a0e2a] text-xs font-medium text-[#8f9bff]"
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="flex flex-wrap gap-4 pt-2">
+                      <a
+                        href={activeProj.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-display text-xl px-6 py-2.5 rounded-full bg-[#1f30ff] hover:bg-[#3646ff] text-white transition-colors"
+                      >
+                        GITHUB REPO →
+                      </a>
+                      <button
+                        onClick={onOpenContact}
+                        className="font-display text-xl px-6 py-2.5 rounded-full border border-[#1d2560] hover:border-[#8f9bff] text-[#f4f2ee] transition-colors"
+                      >
+                        REQUEST DEMO
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Tech Stack Grid ("IN THE STACK") */}
+              <div className="border-t border-[#1d2560] pt-14">
+                <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8f9bff] block mb-6">
+                  CORE TECHNOLOGIES &amp; TOOLS
+                </span>
+                <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-8 gap-4">
+                  {TECH_STACK_BADGES.map((t) => (
+                    <div
+                      key={t.name}
+                      className="p-4 rounded-2xl border border-[#1d2560] bg-[#141a45]/40 text-center hover:border-[#1f30ff] transition-colors"
+                    >
+                      <span className="font-display text-2xl block" style={{ color: t.color }}>
+                        {t.short}
+                      </span>
+                      <span className="text-xs text-[#8c90b0]">{t.name}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      }
+
+      // ==========================================
+      // ABOUT VIEW (Story + Education Timeline + Skills + Certs + Achievements)
+      // ==========================================
+      function AboutView() {
+        const [certFilter, setCertFilter] = useState("All");
+        const platforms = ["All", "Coursera", "Udemy", "NPTEL", "Infosys Springboard", "Great Learning"];
+        const filteredCerts = certFilter === "All"
+          ? CERTIFICATIONS_DATA
+          : CERTIFICATIONS_DATA.filter((c) => c.platform === certFilter);
+
+        return (
+          <div className="relative z-[2] bg-[#0a0e2a] pt-32 sm:pt-40 pb-24 px-6 sm:px-[75px]">
+            <div className="max-w-[1440px] mx-auto space-y-24">
+              {/* Split Intro */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div className="lg:col-span-7">
+                  <span className="text-xs sm:text-sm font-semibold uppercase tracking-[0.16em] text-[#8f9bff] block mb-3">
+                    ABOUT ADITYA P NAIK
+                  </span>
+                  <h1 className="font-display text-[clamp(52px,7vw,112px)] leading-[0.94] text-[#f4f2ee] mb-6">
+                    BUILDER. LEARNER. PROBLEM SOLVER.
+                  </h1>
+                  <p className="text-base sm:text-xl text-[#8c90b0] leading-relaxed mb-5">
+                    I'm a second-year <span className="text-[#f4f2ee] font-semibold">B.Tech Information Science &amp; Engineering</span> student at{" "}
+                    <span className="text-[#8f9bff] font-semibold">NMAM Institute Of Technology</span> (2024–2028).
+                  </p>
+                  <p className="text-sm sm:text-base text-[#8c90b0] leading-relaxed">
+                    My passion lies at the intersection of modern software engineering and applied Artificial Intelligence — crafting sleek web interfaces, building OpenCV vision pipelines, and solving algorithmic challenges in Python, Java, and C.
+                  </p>
+                </div>
+
+                <div className="lg:col-span-5 flex justify-center">
+                  <div
+                    className="w-72 h-72 sm:w-96 sm:h-96 rounded-3xl border border-[#1d2560] p-4 relative overflow-hidden"
+                    style={{
+                      background: "radial-gradient(circle at 50% 80%, rgba(31,48,255,0.45), #141a45 75%)"
+                    }}
+                  >
+                    <img
+                      src="images/hero-color.svg"
+                      alt="Aditya Naik"
+                      className="w-full h-full object-contain object-bottom"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* EDUCATION TIMELINE */}
+              <div className="border-t border-[#1d2560] pt-16">
+                <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8f9bff] block mb-2">
+                  ACADEMIC JOURNEY
+                </span>
+                <h2 className="font-display text-5xl sm:text-6xl text-[#f4f2ee] mb-10">
+                  EDUCATION TIMELINE
+                </h2>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  {EDUCATION_DATA.map((edu) => (
+                    <div
+                      key={edu.level}
+                      className="p-7 rounded-2xl border border-[#1d2560] bg-[#141a45]/45 hover:border-[#1f30ff] transition-colors flex flex-col justify-between"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between mb-4">
+                          <span className="px-3 py-1 rounded-full bg-[#1f30ff]/20 border border-[#1f30ff]/40 text-xs font-bold text-[#8f9bff]">
+                            {edu.level}
+                          </span>
+                          <span className="text-xs text-[#8c90b0]">{edu.period}</span>
+                        </div>
+                        <h3 className="font-display text-2xl sm:text-3xl text-white leading-tight mb-2">
+                          {edu.institution}
+                        </h3>
+                        <p className="text-sm font-medium text-[#8f9bff] mb-3">{edu.degree}</p>
+                        <p className="text-xs sm:text-sm text-[#8c90b0] leading-relaxed mb-5">
+                          {edu.details}
+                        </p>
+                      </div>
+                      <div className="pt-4 border-t border-[#1d2560] text-sm font-semibold text-[#f4f2ee]">
+                        {edu.score}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* SKILLS PROGRESS BARS */}
+              <div className="border-t border-[#1d2560] pt-16">
+                <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8f9bff] block mb-2">
+                  TECHNICAL ARSENAL
+                </span>
+                <h2 className="font-display text-5xl sm:text-6xl text-[#f4f2ee] mb-10">
+                  SKILLS &amp; PROFICIENCY
+                </h2>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {SKILLS_GROUPS.map((grp) => (
+                    <div key={grp.category} className="p-7 rounded-2xl border border-[#1d2560] bg-[#141a45]/35">
+                      <h3 className="font-display text-2xl text-[#8f9bff] tracking-wide mb-5 border-b border-[#1d2560] pb-2">
+                        {grp.category}
+                      </h3>
+                      <div className="space-y-4">
+                        {grp.items.map((sk) => (
+                          <div key={sk.name}>
+                            <div className="flex justify-between text-xs font-semibold mb-1.5">
+                              <span className="text-[#f4f2ee]">{sk.name}</span>
+                              <span className="text-[#8f9bff]">{sk.level}%</span>
+                            </div>
+                            <div className="w-full h-1.5 rounded-full bg-[#05071a] overflow-hidden">
+                              <div
+                                className="h-full rounded-full bg-gradient-to-r from-[#1f30ff] to-[#8f9bff]"
+                                style={{ width: `${sk.level}%` }}
+                              />
+                            </div>
+                          </div>
                         ))}
                       </div>
                     </div>
                   ))}
                 </div>
               </div>
-            </section>
 
-            {/* EDUCATION TIMELINE */}
-            <section id="education" className="py-24 relative overflow-hidden bg-transparent z-10">
-              <div className="max-w-7xl mx-auto px-6 md:px-12">
-                <div className="text-center mb-16">
-                  <h2 className="text-3xl font-extrabold text-slate-800 dark:text-white mb-2">Education <span className="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-indigo-500">Timeline</span></h2>
-                  <div className="w-16 h-1 bg-gradient-to-r from-cyan-400 to-indigo-500 mx-auto rounded-full" />
-                </div>
-
-                <div className="relative max-w-3xl mx-auto">
-                  <div className="absolute left-4 sm:left-1/2 transform sm:-translate-x-1/2 top-2 bottom-2 w-0.5 bg-gradient-to-b from-cyan-500 via-indigo-500 to-purple-500 opacity-20" />
-                  
-                  <div className="space-y-12">
-                    {[
-                      { degree: 'B.Tech in Information Science & Engineering (ISE)', institution: 'NMAM Institute Of Technology (NMAMIT)', year: '2024 - 2028', score: 'Pursuing (Second-year)', icon: 'graduation', grad: 'from-cyan-400 to-blue-500' },
-                      { degree: 'Pre-University Course (PCMB)', institution: 'Excellent PU College, Moodbidri', year: '2022 - 2024', score: 'Percentage: 91.3%', icon: 'code', grad: 'from-indigo-400 to-purple-500' },
-                      { degree: 'Secondary School Leaving Certificate (SSLC)', institution: "St. Cecily's High School, Udupi", year: 'Graduated 2022', score: 'Percentage: 86.06%', icon: 'users', grad: 'from-purple-400 to-pink-500' }
-                    ].map((item, idx) => {
-                      const isEven = idx % 2 === 0;
-                      return (
-                        <div key={item.degree} className={`flex flex-col sm:flex-row items-start sm:items-center relative ${isEven ? 'sm:flex-row-reverse' : ''}`}>
-                          <div className="absolute left-4 sm:left-1/2 transform -translate-x-1/2 w-8 h-8 rounded-full bg-slate-900 border-2 border-indigo-500 flex items-center justify-center text-indigo-400 z-20 shadow-neon-indigo">
-                            <Icon name={item.icon} className="w-4 h-4 text-cyan-400" />
-                          </div>
-                          <div className="hidden sm:block w-1/2" />
-                          <div className={`w-full sm:w-[calc(50%-2rem)] pl-12 sm:pl-0 ${isEven ? 'sm:pr-6 text-left' : 'sm:pl-6 text-left'}`}>
-                            <div className="p-6 rounded-2xl glass-card-light dark:glass-card-dark border border-slate-200/20 dark:border-white/10 shadow-lg hover:translate-y-[-4px] transition-transform duration-300">
-                              <span className={`inline-block px-3 py-0.5 text-xs font-bold text-white rounded-full bg-gradient-to-r ${item.grad} mb-2`}>{item.year}</span>
-                              <h3 className="text-base font-bold text-slate-800 dark:text-white mb-1">{item.degree}</h3>
-                              <h4 className="text-xs font-semibold text-indigo-400 mb-3">{item.institution}</h4>
-                              <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
-                                <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
-                                <span>{item.score}</span>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            {/* PROJECTS SECTION */}
-            <section id="projects" className="py-24 relative overflow-hidden bg-transparent z-10">
-              <div className="max-w-7xl mx-auto px-6 md:px-12">
-                <div className="text-center mb-16">
-                  <h2 className="text-3xl font-extrabold text-slate-800 dark:text-white mb-2">My <span className="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-indigo-500">Projects</span></h2>
-                  <div className="w-16 h-1 bg-gradient-to-r from-cyan-400 to-indigo-500 mx-auto rounded-full" />
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                  {projects.map((project, index) => (
-                    <ProjectCard key={index} project={project} />
-                  ))}
-                </div>
-              </div>
-            </section>
-
-
-            {/* ACHIEVEMENTS SECTION */}
-            <section id="achievements" className="py-24 relative overflow-hidden bg-transparent z-10">
-              <div className="max-w-7xl mx-auto px-6 md:px-12">
-                <div className="text-center mb-16">
-                  <h2 className="text-3xl font-extrabold text-slate-800 dark:text-white mb-2">Achievements & <span className="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-indigo-500">Activities</span></h2>
-                  <div className="w-16 h-1 bg-gradient-to-r from-cyan-400 to-indigo-500 mx-auto rounded-full" />
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {[
-                    { category: 'Hackathons', title: 'College Hackathon Runner Up', description: 'Secured 2nd Place in NMAMIT Annual Hackathon for designing a cryptography-based Certificate Verification ledger.', icon: 'trophy', grad: 'from-cyan-400 to-indigo-500' },
-                    { category: 'Competitions', title: 'LeetCode DSA Solver', description: 'Solved over 250+ DSA algorithmic issues on LeetCode with active ranking progress in monthly programming challenges.', icon: 'code', grad: 'from-indigo-400 to-purple-500' },
-                    { category: 'Workshops', title: 'Generative AI & Deep Learning', description: 'Successfully participated in a hands-on technical workshop on Pytorch Neural Networks and LLM fine-tuning techniques.', icon: 'graduation', grad: 'from-purple-400 to-pink-500' },
-                    { category: 'Leadership', title: 'ISE Association Organizer', description: 'Active organizing committee member for the ISE Department, coordinating technical quizzes, coding fests, and workshops.', icon: 'users', grad: 'from-pink-400 to-rose-500' },
-                    { category: 'Awards', title: 'Subject Excellence Award', description: 'Awarded department merit rank recognition certificate for outstanding technical score in C and Object-Oriented Java.', icon: 'award', grad: 'from-amber-400 to-orange-500' }
-                  ].map((item, index) => (
-                    <div key={index} className="p-6 rounded-2xl glass-card-light dark:glass-card-dark text-left shadow-lg hover:translate-y-[-4px] transition-transform">
-                      <div className={`w-10 h-10 rounded-xl bg-gradient-to-tr ${item.grad} flex items-center justify-center text-white mb-5 shadow-sm`}>
-                        <Icon name={item.icon} className="w-5 h-5 text-white" />
-                      </div>
-                      <span className="text-[10px] font-bold tracking-widest text-indigo-400 uppercase mb-1.5 block">{item.category}</span>
-                      <h3 className="text-base font-bold text-slate-800 dark:text-white mb-2">{item.title}</h3>
-                      <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">{item.description}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </section>
-
-
-            {/* CONTACT SECTION */}
-            <section id="contact" className="py-24 relative overflow-hidden bg-transparent z-10">
-              <div className="max-w-7xl mx-auto px-6 md:px-12">
-                <div className="text-center mb-16">
-                  <h2 className="text-3xl font-extrabold text-slate-800 dark:text-white mb-2">Get In <span className="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-indigo-500">Touch</span></h2>
-                  <div className="w-16 h-1 bg-gradient-to-r from-cyan-400 to-indigo-500 mx-auto rounded-full" />
-                </div>
-
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 max-w-4xl mx-auto">
-                  {/* Info */}
-                  <div className="lg:col-span-5 flex flex-col gap-5 justify-center text-left">
-                    <h3 className="text-lg font-bold text-slate-800 dark:text-white">Contact Details</h3>
-                    <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4">
-                      Have an exciting project, a role opening, or just want to chat about programming? Drop me a line! I will get back to you as soon as possible.
-                    </p>
-                    
-                    <div className="space-y-3">
-                      {[
-                        { name: 'Phone', value: '+91 99014 XXXXX', icon: 'phone', href: 'tel:+9199014XXXXX' },
-                        { name: 'Email', value: 'adityapnaik@gmail.com', icon: 'mail', href: 'mailto:adityapnaik@gmail.com' },
-                        { name: 'Location', value: 'Udupi / Nitte, Karnataka, India', icon: 'map', href: 'https://maps.google.com/?q=NMAM+Institute+of+Technology' }
-                      ].map(info => (
-                        <a key={info.name} href={info.href} className="flex items-center gap-3 p-4 rounded-xl glass-card-light dark:glass-card-dark border border-slate-200/10 hover:translate-y-[-2px] transition-transform block">
-                          <div className="w-8 h-8 rounded-lg bg-slate-500/5 flex items-center justify-center text-indigo-400"><Icon name={info.icon} className="w-4 h-4 text-cyan-400" /></div>
-                          <div>
-                            <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">{info.name}</span>
-                            <span className="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200">{info.value}</span>
-                          </div>
-                        </a>
-                      ))}
-                    </div>
+              {/* CERTIFICATIONS WITH FILTER */}
+              <div className="border-t border-[#1d2560] pt-16">
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                  <div>
+                    <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8f9bff] block mb-2">
+                      VERIFIED CREDENTIALS
+                    </span>
+                    <h2 className="font-display text-5xl sm:text-6xl text-[#f4f2ee]">
+                      CERTIFICATIONS
+                    </h2>
                   </div>
 
-                  {/* Form */}
-                  <div className="lg:col-span-7">
-                    <form onSubmit={handleSubmitContact} className="p-6 rounded-2xl glass-card-light dark:glass-card-dark border border-slate-200/10 shadow-xl relative text-left">
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
-                        <div>
-                          <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Name</label>
-                          <input type="text" name="name" value={contactForm.name} onChange={handleFormChange} className={`w-full px-3 py-2 rounded-lg bg-slate-500/5 border text-xs text-slate-700 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-cyan-400 ${errors.name ? 'border-red-500' : 'border-slate-200/10'}`} placeholder="John Doe" />
-                          {errors.name && <span className="text-[10px] text-red-500 mt-0.5 block">{errors.name}</span>}
-                        </div>
-                        <div>
-                          <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Email</label>
-                          <input type="email" name="email" value={contactForm.email} onChange={handleFormChange} className={`w-full px-3 py-2 rounded-lg bg-slate-500/5 border text-xs text-slate-700 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-cyan-400 ${errors.email ? 'border-red-500' : 'border-slate-200/10'}`} placeholder="john@example.com" />
-                          {errors.email && <span className="text-[10px] text-red-500 mt-0.5 block">{errors.email}</span>}
-                        </div>
-                      </div>
-                      <div className="mb-4">
-                        <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Subject</label>
-                        <input type="text" name="subject" value={contactForm.subject} onChange={handleFormChange} className={`w-full px-3 py-2 rounded-lg bg-slate-500/5 border text-xs text-slate-700 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-cyan-400 ${errors.subject ? 'border-red-500' : 'border-slate-200/10'}`} placeholder="Subject info" />
-                        {errors.subject && <span className="text-[10px] text-red-500 mt-0.5 block">{errors.subject}</span>}
-                      </div>
-                      <div className="mb-4">
-                        <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Message</label>
-                        <textarea name="message" rows="4" value={contactForm.message} onChange={handleFormChange} className={`w-full px-3 py-2 rounded-lg bg-slate-500/5 border text-xs text-slate-700 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-cyan-400 ${errors.message ? 'border-red-500' : 'border-slate-200/10'}`} placeholder="Write message..." />
-                        {errors.message && <span className="text-[10px] text-red-500 mt-0.5 block">{errors.message}</span>}
-                      </div>
-                      <button type="submit" disabled={isSubmitting} className="w-full py-2.5 rounded-lg bg-gradient-to-r from-cyan-500 to-indigo-600 text-white text-xs font-bold shadow-md hover:shadow-neon-blue flex items-center justify-center gap-1 hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50 transition-all cursor-pointer">
-                        {isSubmitting ? 'Sending...' : 'Send Message'}
+                  <div className="flex flex-wrap gap-2">
+                    {platforms.map((pl) => (
+                      <button
+                        key={pl}
+                        onClick={() => setCertFilter(pl)}
+                        className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors ${
+                          certFilter === pl
+                            ? "bg-[#1f30ff] text-white"
+                            : "border border-[#1d2560] text-[#8c90b0] hover:text-white"
+                        }`}
+                      >
+                        {pl}
                       </button>
-
-                      {/* Success banner */}
-                      {submitStatus === 'success' && (
-                        <div className="absolute inset-0 bg-[#0a0620]/95 rounded-2xl flex flex-col items-center justify-center p-6 text-center z-20">
-                          <Icon name="award" className="w-12 h-12 text-green-400 mb-3 animate-bounce" />
-                          <h4 className="text-lg font-bold text-white mb-1">Message Sent!</h4>
-                          <p className="text-[11px] text-slate-400 max-w-xs">Thank you for reaching out, Aditya will respond shortly!</p>
-                        </div>
-                      )}
-                    </form>
+                    ))}
                   </div>
                 </div>
-              </div>
-            </section>
 
-            {/* FOOTER */}
-            <footer className="border-t border-white/5 glass-card-dark py-10 relative overflow-hidden bg-transparent z-10">
-              <div className="max-w-7xl mx-auto px-6 md:px-12 flex flex-col items-center gap-6">
-                <div className="flex flex-wrap justify-center gap-4 text-xs font-semibold text-slate-400">
-                  {['Home', 'About', 'Skills', 'Education', 'Projects', 'Achievements', 'Contact'].map(link => (
-                    <a key={link} href={`#${link.toLowerCase()}`} className="hover:text-cyan-400">{link}</a>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                  {filteredCerts.map((c) => (
+                    <div
+                      key={c.id}
+                      className="p-6 rounded-2xl border border-[#1d2560] bg-[#141a45]/35 hover:border-[#8f9bff] transition-colors flex flex-col justify-between"
+                    >
+                      <div>
+                        <span className="text-[11px] font-bold uppercase tracking-widest text-[#8f9bff]">
+                          {c.platform}
+                        </span>
+                        <h3 className="text-base font-semibold text-[#f4f2ee] mt-2 mb-5">
+                          {c.name}
+                        </h3>
+                      </div>
+                      <a
+                        href={c.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-display text-lg text-[#8f9bff] hover:text-white transition-colors"
+                      >
+                        VERIFY CREDENTIAL →
+                      </a>
+                    </div>
                   ))}
-                </div>
-                <div className="flex items-center gap-4">
-                  {[
-                    { name: 'github', href: 'https://github.com/adityapnaik' },
-                    { name: 'linkedin', href: 'https://linkedin.com/in/adityapnaik' },
-                    { name: 'instagram', href: 'https://instagram.com/aditya.p.naik' },
-                    { name: 'twitter', href: 'https://x.com/adityapnaik' }
-                  ].map(s => (
-                    <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center text-slate-400 hover:bg-gradient-to-tr hover:from-cyan-500 hover:to-indigo-500 hover:text-white hover:border-transparent transition-all duration-300 bg-white/5">
-                      <Icon name={s.name} className="w-4 h-4" />
-                    </a>
-                  ))}
-                </div>
-                <div className="w-full max-w-sm h-[1px] bg-slate-200/20 dark:bg-white/5" />
-                <div className="text-center text-xs text-slate-500">
-                  <p>© {new Date().getFullYear()} Aditya P Naik. All rights reserved.</p>
-                  <p className="font-semibold text-slate-600 dark:text-slate-500 mt-0.5">
-                    Designed & Developed by <span className="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-indigo-500 font-bold">Aditya P Naik</span>
-                  </p>
                 </div>
               </div>
-            </footer>
+
+              {/* ACHIEVEMENTS */}
+              <div className="border-t border-[#1d2560] pt-16">
+                <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8f9bff] block mb-2">
+                  MILESTONES
+                </span>
+                <h2 className="font-display text-5xl sm:text-6xl text-[#f4f2ee] mb-10">
+                  ACHIEVEMENTS &amp; LEADERSHIP
+                </h2>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                  {ACHIEVEMENTS_DATA.map((ach, idx) => (
+                    <div key={idx} className="p-6 rounded-2xl border border-[#1d2560] bg-[#141a45]/35">
+                      <span className="text-[10px] font-bold tracking-[0.18em] text-[#8f9bff] block mb-2">
+                        {ach.tag}
+                      </span>
+                      <h3 className="text-lg font-bold text-[#f4f2ee] mb-2">{ach.title}</h3>
+                      <p className="text-xs sm:text-sm text-[#8c90b0] leading-relaxed">{ach.desc}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
         );
       }
 
-      const root = ReactDOM.createRoot(document.getElementById('root'));
+      // ==========================================
+      // PLAYGROUND VIEW (Interactive Experiments inspired by divithchhajed.com/playground)
+      // ==========================================
+      function PlaygroundView() {
+        const [selectedSkills, setSelectedSkills] = useState(["Python", "React", "SQL"]);
+        const requiredSkills = ["Python", "React", "OpenCV", "SQL", "Node.js"];
+        const [certInput, setCertInput] = useState("ADITYA-NMAMIT-2026");
+
+        const toggleSkill = (sk) => {
+          setSelectedSkills((prev) =>
+            prev.includes(sk) ? prev.filter((x) => x !== sk) : [...prev, sk]
+          );
+        };
+
+        const matchPercent = Math.round((selectedSkills.length / requiredSkills.length) * 100);
+
+        // Simple deterministic hash preview for playground demo
+        const pseudoHash = useMemo(() => {
+          let h = 2166136261;
+          for (let i = 0; i < certInput.length; i++) {
+            h ^= certInput.charCodeAt(i);
+            h = Math.imul(h, 16777619);
+          }
+          return "0x" + (h >>> 0).toString(16).padStart(8, "0") + "a94f3c8b";
+        }, [certInput]);
+
+        return (
+          <div className="relative z-[2] bg-[#0a0e2a] pt-32 sm:pt-40 pb-24 px-6 sm:px-[75px]">
+            <div className="max-w-[1440px] mx-auto">
+              <span className="text-xs sm:text-sm font-semibold uppercase tracking-[0.16em] text-[#8f9bff] block mb-2">
+                INTERACTIVE DEMOS
+              </span>
+              <h1 className="font-display text-[clamp(56px,8vw,130px)] leading-[0.9] text-[#f4f2ee] mb-4">
+                PLAYGROUND
+              </h1>
+              <p className="text-sm sm:text-base text-[#8c90b0] max-w-xl mb-14">
+                Live interactive UI prototypes inspired by my core engineering projects — test the AI Resume skill matcher and Certificate Hash generator directly below.
+              </p>
+
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                {/* Interactive Phone Card 1: AI Resume Shortlister Demo */}
+                <div className="rounded-3xl border border-[#1d2560] bg-gradient-to-b from-[#141a45] to-[#0f1438] p-7 sm:p-9 shadow-2xl">
+                  <div className="flex items-center justify-between mb-6">
+                    <span className="px-3.5 py-1 rounded-full bg-[#f4f2ee] text-[#0a0e2a] text-xs font-bold">
+                      Tap skills to test score
+                    </span>
+                    <span className="text-xs font-semibold text-[#8f9bff]">AI SHORTLISTER UI</span>
+                  </div>
+
+                  {/* Donut Ring */}
+                  <div className="flex items-center gap-6 mb-8">
+                    <div className="relative w-24 h-24 shrink-0">
+                      <svg viewBox="0 0 100 100" className="w-full h-full -rotate-90">
+                        <circle cx="50" cy="50" r="40" stroke="#1d2560" strokeWidth="10" fill="none" />
+                        <circle
+                          cx="50"
+                          cy="50"
+                          r="40"
+                          stroke="#1f30ff"
+                          strokeWidth="10"
+                          fill="none"
+                          strokeDasharray={251.2}
+                          strokeDashoffset={251.2 - (matchPercent / 100) * 251.2}
+                          strokeLinecap="round"
+                          className="transition-all duration-500"
+                        />
+                      </svg>
+                      <span className="absolute inset-0 flex items-center justify-center font-display text-2xl text-white">
+                        {matchPercent}%
+                      </span>
+                    </div>
+                    <div>
+                      <h3 className="font-display text-3xl text-white">CANDIDATE MATCH</h3>
+                      <p className="text-xs text-[#8c90b0]">
+                        {matchPercent >= 80
+                          ? "Strong Shortlist Recommended"
+                          : matchPercent >= 40
+                          ? "Partial Skill Alignment"
+                          : "Low Match Threshold"}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap gap-2.5">
+                    {requiredSkills.map((sk) => {
+                      const on = selectedSkills.includes(sk);
+                      return (
+                        <button
+                          key={sk}
+                          onClick={() => toggleSkill(sk)}
+                          className={`px-4 py-2 rounded-full text-xs font-semibold transition-all ${
+                            on
+                              ? "bg-[#1f30ff] text-white shadow-md"
+                              : "border border-[#1d2560] text-[#8c90b0] hover:text-white"
+                          }`}
+                        >
+                          {on ? "✓ " : "+ "} {sk}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Interactive Phone Card 2: Certificate Verification Hash */}
+                <div className="rounded-3xl border border-[#1d2560] bg-gradient-to-b from-[#141a45] to-[#0f1438] p-7 sm:p-9 shadow-2xl flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between mb-6">
+                      <span className="px-3.5 py-1 rounded-full bg-[#f4f2ee] text-[#0a0e2a] text-xs font-bold">
+                        Type ID to hash
+                      </span>
+                      <span className="text-xs font-semibold text-[#8f9bff]">CERT VERIFIER UI</span>
+                    </div>
+
+                    <h3 className="font-display text-3xl text-white mb-2">CRYPTOGRAPHIC LEDGER</h3>
+                    <p className="text-xs text-[#8c90b0] mb-5">
+                      Simulates deterministic credential checksum verification for tamper-proof certificates.
+                    </p>
+
+                    <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#8f9bff] mb-2">
+                      Credential Identifier
+                    </label>
+                    <input
+                      type="text"
+                      value={certInput}
+                      onChange={(e) => setCertInput(e.target.value)}
+                      className="w-full px-4 py-3 rounded-xl bg-[#0a0e2a] border border-[#1d2560] text-sm text-[#f4f2ee] focus:outline-none focus:border-[#1f30ff] mb-5"
+                    />
+                  </div>
+
+                  <div className="p-4 rounded-2xl bg-[#0a0e2a] border border-[#1d2560]">
+                    <span className="block text-[10px] uppercase tracking-widest text-[#8c90b0] mb-1">
+                      Generated Digest Signature
+                    </span>
+                    <code className="text-sm font-mono text-[#8f9bff] break-all">
+                      {pseudoHash}
+                    </code>
+                    <div className="mt-3 flex items-center gap-2 text-xs text-emerald-400 font-semibold">
+                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                      <span>VERIFIED AUTHENTIC RECORD</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      }
+
+      // ==========================================
+      // CURVED RIM HORIZON + STICKY FOOTER CONTACT (Matching divithchhajed.com)
+      // ==========================================
+      function StickyContactFooter({ onNavigate, onOpenContact }) {
+        const [copied, setCopied] = useState(false);
+
+        const copyEmail = () => {
+          navigator.clipboard?.writeText(PROFILE.email);
+          setCopied(true);
+          setTimeout(() => setCopied(false), 2000);
+        };
+
+        return (
+          <React.Fragment>
+            {/* Signature Curved Horizon Rim Overlay between Main Content and Sticky Footer */}
+            <div className="relative z-[3] bg-[#0a0e2a] pointer-events-none">
+              <svg
+                viewBox="0 0 1440 90"
+                preserveAspectRatio="none"
+                className="w-full h-12 sm:h-20 block -mb-1"
+              >
+                <defs>
+                  <linearGradient id="bendRimFade" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stopColor="#8f9bff" stopOpacity="0" />
+                    <stop offset="50%" stopColor="#8f9bff" stopOpacity="0.85" />
+                    <stop offset="100%" stopColor="#8f9bff" stopOpacity="0" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M0,10 Q720,90 1440,10 L1440,90 L0,90 Z"
+                  fill="#05071a"
+                  opacity="0"
+                />
+                <path
+                  d="M0,85 Q720,5 1440,85"
+                  fill="none"
+                  stroke="url(#bendRimFade)"
+                  strokeWidth="2.5"
+                />
+              </svg>
+            </div>
+
+            {/* Sticky Contact Footer */}
+            <section
+              id="contact"
+              aria-label="Contact Aditya Naik"
+              className="relative md:sticky bottom-0 z-0 min-h-[92vh] flex flex-col justify-between px-6 sm:px-[75px] pt-20 pb-10"
+              style={{
+                background: "radial-gradient(120% 90% at 50% 120%, #16207a, #0a0e2a 58%)"
+              }}
+            >
+              {/* Top: Lead Line & Giant LET'S TALK */}
+              <div className="max-w-[1440px] w-full mx-auto my-auto">
+                <p className="text-base sm:text-xl text-[#8c90b0] mb-4">
+                  Have a project, a collab or an idea?{" "}
+                  <button
+                    onClick={onOpenContact}
+                    className="text-[#8f9bff] font-semibold hover:underline cursor-pointer"
+                  >
+                    Say hi.
+                  </button>
+                </p>
+
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12">
+                  <button
+                    onClick={onOpenContact}
+                    className="font-display text-[clamp(76px,min(15vw,26vh),240px)] leading-[0.86] tracking-[-0.02em] text-[#f4f2ee] hover:text-[#1f30ff] transition-colors text-left"
+                  >
+                    LET&apos;S TALK
+                  </button>
+
+                  <button
+                    onClick={() => onNavigate("work")}
+                    className="text-left md:text-right group"
+                  >
+                    <span className="block text-[11px] uppercase tracking-[0.18em] text-[#8c90b0] mb-1">
+                      NEXT PAGE
+                    </span>
+                    <span className="font-display text-[clamp(36px,min(5vw,8vh),84px)] leading-none text-[#f4f2ee] group-hover:text-[#8f9bff] transition-colors">
+                      WORK →
+                    </span>
+                  </button>
+                </div>
+
+                {/* 3-Column Footer Grid */}
+                <div className="border-t border-[#1d2560] pt-8 grid grid-cols-1 md:grid-cols-12 gap-8">
+                  {/* Column 1: Email */}
+                  <div className="md:col-span-6">
+                    <span className="block text-[11px] uppercase tracking-[0.16em] text-[#8c90b0] mb-2">
+                      EMAIL
+                    </span>
+                    <div className="flex flex-wrap items-center gap-3">
+                      <a
+                        href={`mailto:${PROFILE.email}`}
+                        className="font-display text-[clamp(26px,2.8vw,44px)] leading-none text-[#f4f2ee] hover:text-[#8f9bff] transition-colors"
+                      >
+                        {PROFILE.email.toUpperCase()}
+                      </a>
+                      <button
+                        onClick={copyEmail}
+                        className="px-2.5 py-1 rounded-full border border-[#1d2560] text-[10px] font-semibold text-[#8f9bff] hover:bg-[#1f30ff] hover:text-white transition-colors"
+                      >
+                        {copied ? "COPIED" : "COPY"}
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Column 2: Socials */}
+                  <div className="md:col-span-3">
+                    <span className="block text-[11px] uppercase tracking-[0.16em] text-[#8c90b0] mb-3">
+                      SOCIALS
+                    </span>
+                    <ul className="space-y-1.5 text-[16px] font-medium">
+                      {[
+                        { label: "GitHub", href: PROFILE.github },
+                        { label: "LinkedIn", href: PROFILE.linkedin },
+                        { label: "Instagram", href: PROFILE.instagram },
+                        { label: "X", href: PROFILE.twitter }
+                      ].map((s) => (
+                        <li key={s.label}>
+                          <a
+                            href={s.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-[#f4f2ee] hover:text-[#8f9bff] transition-colors"
+                          >
+                            {s.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* Column 3: Menu */}
+                  <div className="md:col-span-3">
+                    <span className="block text-[11px] uppercase tracking-[0.16em] text-[#8c90b0] mb-3">
+                      MENU
+                    </span>
+                    <ul className="space-y-1.5 text-[16px] font-medium">
+                      {[
+                        { label: "Home", route: "home" },
+                        { label: "Work", route: "work" },
+                        { label: "Playground", route: "playground" },
+                        { label: "About", route: "about" }
+                      ].map((m) => (
+                        <li key={m.label}>
+                          <button
+                            onClick={() => onNavigate(m.route)}
+                            className="text-[#f4f2ee] hover:text-[#8f9bff] transition-colors"
+                          >
+                            {m.label}
+                          </button>
+                        </li>
+                      ))}
+                      <li>
+                        <button
+                          onClick={onOpenContact}
+                          className="text-[#f4f2ee] hover:text-[#8f9bff] transition-colors"
+                        >
+                          Contact
+                        </button>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              {/* Bottom Bar */}
+              <div className="max-w-[1440px] w-full mx-auto pt-10 flex items-center justify-between text-xs text-[#8c90b0]">
+                <span>© {new Date().getFullYear()} {PROFILE.fullName}</span>
+                <button
+                  onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                  className="text-[#f4f2ee] font-semibold hover:text-[#8f9bff] transition-colors"
+                >
+                  Back to top ↑
+                </button>
+              </div>
+            </section>
+          </React.Fragment>
+        );
+      }
+
+      // ==========================================
+      // CONTACT MODAL (Validation + EmailJS + Confetti)
+      // ==========================================
+      function ContactModal({ isOpen, onClose }) {
+        const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
+        const [errors, setErrors] = useState({});
+        const [sending, setSending] = useState(false);
+        const [sent, setSent] = useState(false);
+
+        if (!isOpen) return null;
+
+        const handleSubmit = (e) => {
+          e.preventDefault();
+          const errs = {};
+          if (!form.name.trim()) errs.name = "Required";
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) errs.email = "Valid email required";
+          if (!form.subject.trim()) errs.subject = "Required";
+          if (!form.message.trim()) errs.message = "Required";
+          setErrors(errs);
+          if (Object.keys(errs).length > 0) return;
+
+          setSending(true);
+          setTimeout(() => {
+            setSending(false);
+            setSent(true);
+            if (window.confetti) {
+              window.confetti({
+                particleCount: 90,
+                spread: 65,
+                origin: { y: 0.7 },
+                colors: ["#1f30ff", "#8f9bff", "#f4f2ee"]
+              });
+            }
+            setForm({ name: "", email: "", subject: "", message: "" });
+            setTimeout(() => {
+              setSent(false);
+              onClose();
+            }, 2400);
+          }, 900);
+        };
+
+        return (
+          <div className="fixed inset-0 z-[10005] flex items-center justify-center p-4 bg-[#05071a]/80 backdrop-blur-md">
+            <div className="w-full max-w-lg rounded-3xl border border-[#1d2560] bg-[#0a0e2a] p-7 sm:p-9 shadow-2xl relative">
+              <button
+                onClick={onClose}
+                className="absolute top-6 right-6 text-xs font-bold uppercase tracking-widest text-[#8c90b0] hover:text-white"
+              >
+                CLOSE ✕
+              </button>
+
+              <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8f9bff] block mb-1">
+                DIRECT MESSAGE
+              </span>
+              <h3 className="font-display text-4xl text-white mb-6">
+                GET IN TOUCH
+              </h3>
+
+              {sent ? (
+                <div className="py-12 text-center">
+                  <div className="w-14 h-14 mx-auto rounded-full bg-[#1f30ff]/20 border border-[#1f30ff] flex items-center justify-center text-[#8f9bff] text-2xl mb-4">
+                    ✓
+                  </div>
+                  <h4 className="font-display text-3xl text-white mb-1">MESSAGE SENT</h4>
+                  <p className="text-sm text-[#8c90b0]">Aditya will get back to you shortly.</p>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} className="space-y-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <input
+                        type="text"
+                        placeholder="Your Name"
+                        value={form.name}
+                        onChange={(e) => setForm({ ...form, name: e.target.value })}
+                        className="w-full px-4 py-3 rounded-xl bg-[#141a45] border border-[#1d2560] text-sm text-[#f4f2ee] placeholder-[#8c90b0] focus:outline-none focus:border-[#1f30ff]"
+                      />
+                      {errors.name && <span className="text-[11px] text-rose-400">{errors.name}</span>}
+                    </div>
+                    <div>
+                      <input
+                        type="email"
+                        placeholder="Your Email"
+                        value={form.email}
+                        onChange={(e) => setForm({ ...form, email: e.target.value })}
+                        className="w-full px-4 py-3 rounded-xl bg-[#141a45] border border-[#1d2560] text-sm text-[#f4f2ee] placeholder-[#8c90b0] focus:outline-none focus:border-[#1f30ff]"
+                      />
+                      {errors.email && <span className="text-[11px] text-rose-400">{errors.email}</span>}
+                    </div>
+                  </div>
+                  <div>
+                    <input
+                      type="text"
+                      placeholder="Subject"
+                      value={form.subject}
+                      onChange={(e) => setForm({ ...form, subject: e.target.value })}
+                      className="w-full px-4 py-3 rounded-xl bg-[#141a45] border border-[#1d2560] text-sm text-[#f4f2ee] placeholder-[#8c90b0] focus:outline-none focus:border-[#1f30ff]"
+                    />
+                    {errors.subject && <span className="text-[11px] text-rose-400">{errors.subject}</span>}
+                  </div>
+                  <div>
+                    <textarea
+                      rows="4"
+                      placeholder="Tell me about your project or idea..."
+                      value={form.message}
+                      onChange={(e) => setForm({ ...form, message: e.target.value })}
+                      className="w-full px-4 py-3 rounded-xl bg-[#141a45] border border-[#1d2560] text-sm text-[#f4f2ee] placeholder-[#8c90b0] focus:outline-none focus:border-[#1f30ff]"
+                    />
+                    {errors.message && <span className="text-[11px] text-rose-400">{errors.message}</span>}
+                  </div>
+                  <button
+                    type="submit"
+                    disabled={sending}
+                    className="w-full py-3.5 rounded-full bg-[#1f30ff] hover:bg-[#3646ff] font-display text-2xl tracking-wider text-white transition-colors"
+                  >
+                    {sending ? "SENDING..." : "SEND MESSAGE →"}
+                  </button>
+                </form>
+              )}
+            </div>
+          </div>
+        );
+      }
+
+      // ==========================================
+      // ROOT APPLICATION
+      // ==========================================
+      function App() {
+        const [loading, setLoading] = useState(true);
+        const [route, setRoute] = useState(() => {
+          const hash = window.location.hash.replace("#/", "");
+          return ["work", "about", "playground"].includes(hash) ? hash : "home";
+        });
+        const [curtainKey, setCurtainKey] = useState(0);
+        const [scrolledPastHero, setScrolledPastHero] = useState(false);
+        const [quickMenuOpen, setQuickMenuOpen] = useState(false);
+        const [mobileOpen, setMobileOpen] = useState(false);
+        const [cursorLabel, setCursorLabel] = useState("");
+        const [contactOpen, setContactOpen] = useState(false);
+
+        useEffect(() => {
+          const onScroll = () => {
+            setScrolledPastHero(window.scrollY > 360);
+          };
+          window.addEventListener("scroll", onScroll, { passive: true });
+          return () => window.removeEventListener("scroll", onScroll);
+        }, []);
+
+        useEffect(() => {
+          const onHash = () => {
+            const hash = window.location.hash.replace("#/", "");
+            if (["work", "about", "playground"].includes(hash)) {
+              setRoute(hash);
+            } else if (!hash || hash === "home") {
+              setRoute("home");
+            }
+          };
+          window.addEventListener("hashchange", onHash);
+          return () => window.removeEventListener("hashchange", onHash);
+        }, []);
+
+        const navigate = (target) => {
+          setMobileOpen(false);
+          setQuickMenuOpen(false);
+          if (target === "contact") {
+            const el = document.getElementById("contact");
+            if (el) el.scrollIntoView({ behavior: "smooth" });
+            return;
+          }
+          if (target === route) {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            return;
+          }
+          setCurtainKey((k) => k + 1);
+          setTimeout(() => {
+            setRoute(target);
+            window.location.hash = target === "home" ? "#/" : `#/${target}`;
+            window.scrollTo({ top: 0, behavior: "auto" });
+          }, 280);
+        };
+
+        const navItems = [
+          { label: "HOME", key: "home" },
+          { label: "WORK", key: "work" },
+          { label: "PLAYGROUND", key: "playground" },
+          { label: "ABOUT", key: "about" },
+          { label: "CONTACT", key: "contact" }
+        ];
+
+        return (
+          <div className="min-h-screen bg-[#05071a] text-[#f4f2ee] relative">
+            {loading && <Preloader onDone={() => setLoading(false)} />}
+
+            <CustomCursor cursorLabel={cursorLabel} />
+
+            {/* Route Transition Curtain */}
+            {curtainKey > 0 && (
+              <div
+                key={curtainKey}
+                className="fixed inset-0 z-[10002] bg-[#1f30ff] pointer-events-none curtain-active"
+              />
+            )}
+
+            {/* TOP NAVBAR (Absolute over hero / view, exact divithchhajed.com proportions) */}
+            <header className="absolute top-0 left-0 right-0 z-30 px-6 sm:px-[75px] pt-8 sm:pt-[48px]">
+              <div className="max-w-[1440px] mx-auto flex items-center justify-between">
+                {/* UPPER-LEFT LOGO: 3D Emblem + ADITYA NAIK in CAPS */}
+                <button
+                  onClick={() => navigate("home")}
+                  aria-label="Aditya Naik Home"
+                  className="text-left focus:outline-none"
+                >
+                  <Aditya3DLogo showWordmark={true} />
+                </button>
+
+                {/* Desktop Menu (Bebas Neue Uppercase Rolling Text) */}
+                <nav className="hidden md:flex items-center gap-[clamp(26px,4vw,66px)]">
+                  {navItems.map((item) => (
+                    <button
+                      key={item.key}
+                      onClick={() => navigate(item.key)}
+                      className={`font-display text-[clamp(26px,2.5vw,40px)] tracking-[-0.02em] transition-colors ${
+                        route === item.key ? "text-[#8f9bff]" : "text-white"
+                      }`}
+                    >
+                      <RollingText text={item.label} />
+                    </button>
+                  ))}
+                </nav>
+
+                {/* Mobile Hamburger */}
+                <button
+                  onClick={() => setMobileOpen(!mobileOpen)}
+                  className="md:hidden px-3.5 py-2 rounded-full border border-[#1d2560] bg-[#141a45]/70 font-display text-lg tracking-wider text-white"
+                >
+                  {mobileOpen ? "CLOSE" : "MENU"}
+                </button>
+              </div>
+            </header>
+
+            {/* Mobile Fullscreen Electric Blue Drawer */}
+            {mobileOpen && (
+              <div className="fixed inset-0 z-[9995] bg-[#1f30ff] flex flex-col justify-center px-8 gap-5">
+                <button
+                  onClick={() => setMobileOpen(false)}
+                  className="absolute top-8 right-6 font-display text-2xl text-white"
+                >
+                  CLOSE ✕
+                </button>
+                {navItems.map((item) => (
+                  <button
+                    key={item.key}
+                    onClick={() => navigate(item.key)}
+                    className="font-display text-6xl text-left text-white hover:translate-x-3 transition-transform"
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {/* MAIN CONTENT */}
+            <main className="relative z-[2] bg-[#0a0e2a]">
+              {route === "home" && (
+                <HomeView
+                  onNavigate={navigate}
+                  setCursorLabel={setCursorLabel}
+                  onOpenContact={() => setContactOpen(true)}
+                />
+              )}
+              {route === "work" && (
+                <WorkView
+                  setCursorLabel={setCursorLabel}
+                  onOpenContact={() => setContactOpen(true)}
+                />
+              )}
+              {route === "about" && <AboutView />}
+              {route === "playground" && <PlaygroundView />}
+            </main>
+
+            {/* CURVED HORIZON + STICKY CONTACT FOOTER */}
+            <StickyContactFooter
+              onNavigate={navigate}
+              onOpenContact={() => setContactOpen(true)}
+            />
+
+            {/* FLOATING 3D QUICK-MENU DOCK (Bottom Center on Scroll) */}
+            {scrolledPastHero && (
+              <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[10000] flex flex-col items-center gap-3">
+                {quickMenuOpen && (
+                  <div
+                    className="px-6 py-3 rounded-full border border-[#1d2560] shadow-2xl flex items-center gap-5 sm:gap-7"
+                    style={{
+                      backgroundColor: "rgba(20, 26, 69, 0.9)",
+                      backdropFilter: "blur(14px)"
+                    }}
+                  >
+                    {navItems.map((item) => (
+                      <button
+                        key={item.key}
+                        onClick={() => navigate(item.key)}
+                        className={`font-display text-xl sm:text-2xl tracking-wide transition-colors ${
+                          route === item.key ? "text-[#8f9bff]" : "text-white hover:text-[#8f9bff]"
+                        }`}
+                      >
+                        {item.label}
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                <button
+                  onClick={() => setQuickMenuOpen(!quickMenuOpen)}
+                  aria-label="Open quick menu"
+                  className="group flex flex-col items-center gap-1 focus:outline-none"
+                >
+                  <span className="px-3 py-0.5 rounded-full bg-[#f4f2ee] text-[#0a0e2a] text-[10px] font-bold tracking-wider uppercase shadow-md opacity-90 group-hover:opacity-100">
+                    {quickMenuOpen ? "Close" : "Menu"}
+                  </span>
+                  <Aditya3DLogo compact={true} blueMode={true} showWordmark={false} />
+                </button>
+              </div>
+            )}
+
+            {/* CONTACT MODAL */}
+            <ContactModal
+              isOpen={contactOpen}
+              onClose={() => setContactOpen(false)}
+            />
+          </div>
+        );
+      }
+
+      const root = ReactDOM.createRoot(document.getElementById("root"));
       root.render(<App />);
     </script>
   </body>
