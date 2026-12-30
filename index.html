@@ -1269,7 +1269,8 @@
       }
 
       // ==========================================
-      // DYNAMIC SCROLL-DRIVEN CURVED HORIZON RIM (Hero Curtain & Footer Peel)
+      // DYNAMIC SCROLL-DRIVEN CURVED HORIZON RIM + EXACT MATCHING CLIP-PATH
+      // Ensures #0a0e2a curtain & footer peel curve pixel-for-pixel WITH the glowing rim!
       // ==========================================
       function DynamicBendRim({ mainRef, contentRef, route }) {
         const [footerRim, setFooterRim] = useState({ visible: false, y: 0, bend: 0, opacity: 0 });
@@ -1279,34 +1280,71 @@
           let rafId;
           const update = () => {
             const vh = window.innerHeight;
+
+            // 1. Footer Peel (Convex ∩ arc on bottom edge of <main>)
             if (mainRef.current) {
               const rect = mainRef.current.getBoundingClientRect();
               const y = rect.bottom;
               if (y <= vh + 20 && y >= -40) {
                 const progress = Math.max(0, Math.min(1, (vh - y) / vh));
-                const bend = Math.sin(progress * Math.PI) * 76 + 18;
-                setFooterRim({ visible: true, y, bend, opacity: Math.min(1, progress * 2.2 + 0.25) });
+                const bend = Math.sin(progress * Math.PI) * 72 + 12;
+                setFooterRim({ visible: true, y, bend, opacity: Math.min(1, progress * 2.2 + 0.35) });
+
+                // Clip bottom edge of <main> to exact convex arc so sticky Contact peeks cleanly below!
+                const pts = ["0% 0%", "100% 0%", "100% 100%"];
+                const steps = 24;
+                for (let i = steps - 1; i >= 1; i--) {
+                  const t = i / steps;
+                  const xPct = (t * 100).toFixed(2);
+                  // Quadratic Bezier midpoint lift: 4 * t * (1 - t) * bend
+                  const lift = (4 * t * (1 - t) * bend).toFixed(2);
+                  pts.push(`${xPct}% calc(100% - ${lift}px)`);
+                }
+                pts.push("0% 100%");
+                mainRef.current.style.clipPath = `polygon(${pts.join(", ")})`;
               } else {
+                if (mainRef.current.style.clipPath) mainRef.current.style.clipPath = "";
                 setFooterRim((prev) => (prev.visible ? { ...prev, visible: false } : prev));
               }
             }
+
+            // 2. Hero-to-Intro Rising Curtain (Concave ∪ arc on top edge of .home__content, matching media_1798629492825)
             if (route === "home" && contentRef.current) {
               const cRect = contentRef.current.getBoundingClientRect();
               const cy = cRect.top;
               if (cy <= vh + 10 && cy >= -20) {
                 const progress = Math.max(0, Math.min(1, (vh - cy) / vh));
-                const bend = Math.sin(progress * Math.PI) * 44 + 8;
-                setHeroRim({ visible: true, y: cy, bend, opacity: Math.sin(progress * Math.PI) * 0.85 + 0.1 });
+                const bend = Math.sin(progress * Math.PI) * 54 + 10;
+                setHeroRim({ visible: true, y: cy, bend, opacity: Math.min(1, Math.sin(progress * Math.PI) * 0.9 + 0.35) });
+
+                // Clip top edge of .home__content to exact concave dip (edges higher, center dips +bend px)
+                const pts = ["0% 0%"];
+                const steps = 24;
+                for (let i = 1; i < steps; i++) {
+                  const t = i / steps;
+                  const xPct = (t * 100).toFixed(2);
+                  const dip = (4 * t * (1 - t) * bend).toFixed(2);
+                  pts.push(`${xPct}% ${dip}px`);
+                }
+                pts.push("100% 0%", "100% 100%", "0% 100%");
+                contentRef.current.style.clipPath = `polygon(${pts.join(", ")})`;
               } else {
+                if (contentRef.current.style.clipPath) contentRef.current.style.clipPath = "";
                 setHeroRim((prev) => (prev.visible ? { ...prev, visible: false } : prev));
               }
             } else {
+              if (contentRef.current && contentRef.current.style.clipPath) contentRef.current.style.clipPath = "";
               setHeroRim((prev) => (prev.visible ? { ...prev, visible: false } : prev));
             }
+
             rafId = requestAnimationFrame(update);
           };
           rafId = requestAnimationFrame(update);
-          return () => cancelAnimationFrame(rafId);
+          return () => {
+            cancelAnimationFrame(rafId);
+            if (mainRef.current) mainRef.current.style.clipPath = "";
+            if (contentRef.current) contentRef.current.style.clipPath = "";
+          };
         }, [mainRef, contentRef, route]);
 
         if (!footerRim.visible && !heroRim.visible) return null;
@@ -1318,38 +1356,54 @@
             <defs>
               <linearGradient id="bendRimFade" x1="0%" y1="0%" x2="100%" y2="0%">
                 <stop offset="0%" stopColor="#8f9bff" stopOpacity="0" />
-                <stop offset="20%" stopColor="#8f9bff" stopOpacity="0.6" />
-                <stop offset="50%" stopColor="#8f9bff" stopOpacity="1" />
-                <stop offset="80%" stopColor="#8f9bff" stopOpacity="0.6" />
+                <stop offset="15%" stopColor="#8f9bff" stopOpacity="0.55" />
+                <stop offset="50%" stopColor="#aeb7ff" stopOpacity="1" />
+                <stop offset="85%" stopColor="#8f9bff" stopOpacity="0.55" />
                 <stop offset="100%" stopColor="#8f9bff" stopOpacity="0" />
               </linearGradient>
-              <filter id="bendRimBlur" x="-10%" y="-80%" width="120%" height="260%">
-                <feGaussianBlur stdDeviation="8" result="blur" />
-                <feMerge>
-                  <feMergeNode in="blur" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
+              <filter id="bendRimSoftGlow" x="-10%" y="-120%" width="120%" height="340%">
+                <feGaussianBlur stdDeviation="10" />
               </filter>
             </defs>
+
+            {/* Hero Curtain Top Rim (Concave: midpoint = cy + bend, ctrlY = cy + bend * 2) */}
             {heroRim.visible && (
-              <path
-                d={`M 0,${heroRim.y} Q ${vw / 2},${heroRim.y - heroRim.bend} ${vw},${heroRim.y}`}
-                fill="none"
-                stroke="url(#bendRimFade)"
-                strokeWidth="2"
-                filter="url(#bendRimBlur)"
-                style={{ opacity: heroRim.opacity }}
-              />
+              <g style={{ opacity: heroRim.opacity }}>
+                <path
+                  d={`M 0,${heroRim.y} Q ${vw / 2},${heroRim.y + heroRim.bend * 2} ${vw},${heroRim.y}`}
+                  fill="none"
+                  stroke="url(#bendRimFade)"
+                  strokeWidth="12"
+                  filter="url(#bendRimSoftGlow)"
+                  opacity="0.5"
+                />
+                <path
+                  d={`M 0,${heroRim.y} Q ${vw / 2},${heroRim.y + heroRim.bend * 2} ${vw},${heroRim.y}`}
+                  fill="none"
+                  stroke="url(#bendRimFade)"
+                  strokeWidth="1.75"
+                />
+              </g>
             )}
+
+            {/* Footer Peel Bottom Rim (Convex: midpoint = y - bend, ctrlY = y - bend * 2) */}
             {footerRim.visible && (
-              <path
-                d={`M 0,${footerRim.y} Q ${vw / 2},${footerRim.y - footerRim.bend} ${vw},${footerRim.y}`}
-                fill="none"
-                stroke="url(#bendRimFade)"
-                strokeWidth="2.5"
-                filter="url(#bendRimBlur)"
-                style={{ opacity: footerRim.opacity }}
-              />
+              <g style={{ opacity: footerRim.opacity }}>
+                <path
+                  d={`M 0,${footerRim.y} Q ${vw / 2},${footerRim.y - footerRim.bend * 2} ${vw},${footerRim.y}`}
+                  fill="none"
+                  stroke="url(#bendRimFade)"
+                  strokeWidth="14"
+                  filter="url(#bendRimSoftGlow)"
+                  opacity="0.55"
+                />
+                <path
+                  d={`M 0,${footerRim.y} Q ${vw / 2},${footerRim.y - footerRim.bend * 2} ${vw},${footerRim.y}`}
+                  fill="none"
+                  stroke="url(#bendRimFade)"
+                  strokeWidth="2"
+                />
+              </g>
             )}
           </svg>
         );
