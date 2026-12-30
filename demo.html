@@ -19,7 +19,8 @@
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Three.js r160 CDN for Real WebGL 3D Rotating ADITYA NAIK Logo -->
+    <!-- Lenis Smooth Scroll + Three.js r160 CDNs -->
+    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" crossorigin></script>
     <script src="https://unpkg.com/three@0.160.0/build/three.min.js" crossorigin></script>
 
     <!-- React 18 & Babel Standalone CDNs -->
@@ -74,8 +75,18 @@
       }
 
       html {
-        scroll-behavior: auto;
+        height: auto;
         background-color: #0a0e2a;
+      }
+
+      html.lenis, html.lenis body {
+        height: auto;
+      }
+      .lenis.lenis-smooth {
+        scroll-behavior: auto !important;
+      }
+      .lenis.lenis-smooth [data-lenis-prevent] {
+        overscroll-behavior: contain;
       }
 
       body {
@@ -140,7 +151,8 @@
         transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
       }
       .rolling-text:hover .rolling-text__char-inner,
-      .group:hover .rolling-text__char-inner {
+      button:hover .rolling-text__char-inner,
+      a:hover .rolling-text__char-inner {
         transform: translateY(-50%);
       }
 
@@ -157,10 +169,10 @@
       }
       .roll-in-char {
         display: inline-block;
+        pointer-events: none;
         animation: rollInChar 0.72s cubic-bezier(0.22, 1, 0.36, 1) backwards;
       }
 
-      /* Route Page Content Reveal */
       @keyframes pageContentIn {
         0% { opacity: 0; }
         100% { opacity: 1; }
@@ -269,7 +281,6 @@
         animation: toastDrop 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
       }
 
-      /* Autofill Fix */
       input:-webkit-autofill,
       input:-webkit-autofill:hover,
       input:-webkit-autofill:focus,
@@ -304,24 +315,119 @@
         years: "2024 – 2028"
       };
 
+      // Tech badges with real recognizable vector glyphs
       const TECH_STACK_BADGES = [
-        { name: "Python", short: "PY", color: "#3776AB", sub: "AI & Scripting" },
-        { name: "React", short: "RE", color: "#61DAFB", sub: "UI Systems" },
-        { name: "JavaScript", short: "JS", color: "#F7DF1E", sub: "ES6+ Web" },
-        { name: "Java", short: "JV", color: "#ED8B00", sub: "OOP & Swing" },
-        { name: "C Lang", short: "C", color: "#A8B9CC", sub: "Systems" },
-        { name: "Node.js", short: "ND", color: "#339933", sub: "APIs" },
-        { name: "Tailwind", short: "TW", color: "#06B6D4", sub: "Design" },
-        { name: "MySQL", short: "SQL", color: "#4479A1", sub: "Relational DB" },
-        { name: "MongoDB", short: "MG", color: "#47A248", sub: "NoSQL" },
-        { name: "OpenCV", short: "CV", color: "#5C3EE8", sub: "Vision" },
-        { name: "Git", short: "GIT", color: "#F05032", sub: "Versioning" },
-        { name: "GitHub", short: "GH", color: "#ffffff", sub: "Hosting" },
-        { name: "Vite", short: "VT", color: "#646CFF", sub: "Bundler" },
-        { name: "HTML5", short: "H5", color: "#E34F26", sub: "Markup" },
-        { name: "CSS3", short: "C3", color: "#1572B6", sub: "Layouts" },
-        { name: "Figma", short: "FG", color: "#F24E1E", sub: "Prototypes" }
+        { name: "Python", key: "python", color: "#3776AB", sub: "AI & Scripting" },
+        { name: "React", key: "react", color: "#61DAFB", sub: "UI Systems" },
+        { name: "JavaScript", key: "js", color: "#F7DF1E", sub: "ES6+ Web" },
+        { name: "Java", key: "java", color: "#ED8B00", sub: "OOP & Swing" },
+        { name: "C Lang", key: "c", color: "#A8B9CC", sub: "Systems" },
+        { name: "Node.js", key: "node", color: "#339933", sub: "APIs" },
+        { name: "Tailwind", key: "tailwind", color: "#06B6D4", sub: "Design" },
+        { name: "MySQL", key: "mysql", color: "#4479A1", sub: "Relational DB" },
+        { name: "MongoDB", key: "mongo", color: "#47A248", sub: "NoSQL" },
+        { name: "OpenCV", key: "opencv", color: "#5C3EE8", sub: "Vision" },
+        { name: "Git", key: "git", color: "#F05032", sub: "Versioning" },
+        { name: "GitHub", key: "github", color: "#ffffff", sub: "Hosting" },
+        { name: "Vite", key: "vite", color: "#646CFF", sub: "Bundler" },
+        { name: "HTML5", key: "html", color: "#E34F26", sub: "Markup" },
+        { name: "CSS3", key: "css", color: "#1572B6", sub: "Layouts" },
+        { name: "Figma", key: "figma", color: "#F24E1E", sub: "Prototypes" }
       ];
+
+      function TechVectorGlyph({ techKey, color, size = "w-8 h-8" }) {
+        switch (techKey) {
+          case "react":
+            return (
+              <svg viewBox="0 0 24 24" className={size} fill="none" stroke={color} strokeWidth="1.5">
+                <circle cx="12" cy="12" r="2.2" fill={color} />
+                <ellipse cx="12" cy="12" rx="10" ry="4" />
+                <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)" />
+                <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)" />
+              </svg>
+            );
+          case "python":
+            return (
+              <svg viewBox="0 0 24 24" className={size} fill="none">
+                <path d="M12 2C9 2 8.5 3.4 8.5 4.8V7.5H12.5V8.5H6.5C4.5 8.5 3 10 3 12.5C3 15 4.3 16.5 6.2 16.5H8V14C8 12 9.5 10.5 11.8 10.5H15.2C16.8 10.5 17.8 9.4 17.8 7.8V4.8C17.8 3.2 16 2 12 2Z" fill="#3776AB" />
+                <path d="M12 22C15 22 15.5 20.6 15.5 19.2V16.5H11.5V15.5H17.5C19.5 15.5 21 14 21 11.5C21 9 19.7 7.5 17.8 7.5H16V10C16 12 14.5 13.5 12.2 13.5H8.8C7.2 13.5 6.2 14.6 6.2 16.2V19.2C6.2 20.8 8 22 12 22Z" fill="#FFD43B" />
+              </svg>
+            );
+          case "github":
+            return (
+              <svg viewBox="0 0 24 24" className={size} fill={color}>
+                <path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3" />
+              </svg>
+            );
+          case "tailwind":
+            return (
+              <svg viewBox="0 0 24 24" className={size} fill={color}>
+                <path d="M12 6c-2.7 0-4.3 1.3-5 4 1-1.3 2.2-1.8 3.5-1.5.8.2 1.3.7 1.9 1.3 1 1 2.1 2.2 4.6 2.2 2.7 0 4.3-1.3 5-4-1 1.3-2.2 1.8-3.5 1.5-.8-.2-1.3-.7-1.9-1.3C15.6 7.2 14.5 6 12 6zM7 12c-2.7 0-4.3 1.3-5 4 1-1.3 2.2-1.8 3.5-1.5.8.2 1.3.7 1.9 1.3 1 1 2.1 2.2 4.6 2.2 2.7 0 4.3-1.3 5-4-1 1.3-2.2 1.8-3.5 1.5-.8-.2-1.3-.7-1.9-1.3-1-1-2.1-2.2-4.6-2.2z" />
+              </svg>
+            );
+          case "node":
+            return (
+              <svg viewBox="0 0 24 24" className={size} fill="none" stroke={color} strokeWidth="2">
+                <polygon points="12,2 21,7 21,17 12,22 3,17 3,7" fill="rgba(51,153,51,0.18)" />
+                <text x="12" y="15" textAnchor="middle" fill={color} stroke="none" fontSize="8" fontWeight="800">JS</text>
+              </svg>
+            );
+          case "opencv":
+            return (
+              <svg viewBox="0 0 24 24" className={size} fill="none" strokeWidth="3">
+                <circle cx="12" cy="7" r="3.5" stroke="#FF3B30" />
+                <circle cx="7" cy="16" r="3.5" stroke="#34C759" />
+                <circle cx="17" cy="16" r="3.5" stroke="#007AFF" />
+              </svg>
+            );
+          case "git":
+            return (
+              <svg viewBox="0 0 24 24" className={size} fill="none" stroke={color} strokeWidth="2">
+                <circle cx="6" cy="6" r="2.2" fill={color} />
+                <circle cx="6" cy="18" r="2.2" fill={color} />
+                <circle cx="18" cy="9" r="2.2" fill={color} />
+                <path d="M6 8.2V15.8M6 12C6 12 18 12 18 11.2" />
+              </svg>
+            );
+          case "figma":
+            return (
+              <svg viewBox="0 0 24 24" className={size} fill="none">
+                <circle cx="15" cy="12" r="3" fill="#1ABCFE" />
+                <path d="M9 3h3v6H9a3 3 0 0 1 0-6z" fill="#F24E1E" />
+                <path d="M12 3h3a3 3 0 0 1 0 6h-3V3z" fill="#FF7262" />
+                <path d="M9 9h3v6H9a3 3 0 0 1 0-6z" fill="#A259FF" />
+                <path d="M9 15h3v3a3 3 0 1 1-3-3z" fill="#0ACF83" />
+              </svg>
+            );
+          case "mongo":
+            return (
+              <svg viewBox="0 0 24 24" className={size} fill={color}>
+                <path d="M12 2C9.2 6.5 7 9.8 7 14c0 3.2 2 5.6 4.5 6.4V22h1v-1.6C15 19.6 17 17.2 17 14c0-4.2-2.2-7.5-5-12z" />
+              </svg>
+            );
+          case "mysql":
+            return (
+              <svg viewBox="0 0 24 24" className={size} fill="none" stroke={color} strokeWidth="1.8">
+                <ellipse cx="12" cy="6" rx="7" ry="2.8" fill="rgba(68,121,161,0.22)" />
+                <path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6" />
+                <path d="M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8" />
+              </svg>
+            );
+          case "vite":
+            return (
+              <svg viewBox="0 0 24 24" className={size} fill="none">
+                <polygon points="13,2 4,14 11,14 10,22 20,10 13,10" fill="#FFD62E" stroke="#646CFF" strokeWidth="1.2" />
+              </svg>
+            );
+          default:
+            const labels = { js: "JS", java: "JAVA", c: "C", html: "H5", css: "CSS" };
+            return (
+              <span className="font-display text-2xl sm:text-3xl tracking-wider leading-none" style={{ color }}>
+                {labels[techKey] || techKey.toUpperCase()}
+              </span>
+            );
+        }
+      }
 
       const SERVICES_DATA = [
         {
@@ -329,90 +435,104 @@
           title: "FULL-STACK WEB DEV",
           description: "Designing responsive, interactive interfaces and scalable backends using React, Tailwind CSS, Node.js, MySQL, and MongoDB.",
           tags: ["React & Vite", "Node.js", "UI / UX"],
-          previewTitle: "PORTFOLIO & WEB APPS",
-          previewAccent: "#1f30ff",
-          previewMetric: "React • Tailwind • REST APIs"
+          projIndex: 2
         },
         {
           num: "02",
           title: "AI & COMPUTER VISION",
           description: "Building intelligent resume shortlisters, NLP skill matchers, and real-time OpenCV face recognition attendance systems in Python.",
           tags: ["Python & OpenCV", "NLP Pipelines", "Automation"],
-          previewTitle: "AI RESUME & FACE ENGINE",
-          previewAccent: "#8f9bff",
-          previewMetric: "OpenCV • Flask • Semantic Match"
+          projIndex: 0
         },
         {
           num: "03",
           title: "CORE CS & SOFTWARE",
           description: "Engineering clean algorithmic solutions in Java and C, cryptographic verification tools, and database-driven desktop systems.",
           tags: ["Java & C", "DSA & Algorithms", "MySQL / Git"],
-          previewTitle: "CRYPTO VERIFIER & JAVA",
-          previewAccent: "#3646ff",
-          previewMetric: "Java Swing • SHA-256 • JDBC"
+          projIndex: 1
         }
       ];
 
       const PROJECTS_DATA = [
         {
           num: "01",
+          slug: "ai-resume-shortlister",
           title: "AI RESUME SHORTLISTER",
           role: "Python, NLP, Flask & React",
           description: "An AI-powered screening engine that extracts structured candidate experience from resumes, parses technical skills, and ranks applicants against job descriptions using semantic similarity scoring.",
+          challenge: "Recruiters spend hours manually filtering hundreds of differently formatted PDFs for role-specific keywords.",
+          solution: "Built an automated parsing & NLP vector-scoring pipeline in Python/Flask paired with an instant React ranking dashboard and MongoDB storage.",
+          metrics: ["92% Match Accuracy", "3.4s Parse Speed", "MongoDB + Flask"],
           tags: ["React", "Python", "Flask", "Node.js", "MongoDB"],
           github: "https://github.com/adityapnaik03",
           demo: "playground",
           bgGrad: "radial-gradient(circle at 65% 35%, #1f30ff66, #141a45 55%, #080b24 100%)",
           badgeText: "92% MATCH",
-          shape: "diamond"
+          shape: "ui-shortlister"
         },
         {
           num: "02",
+          slug: "certificate-verifier",
           title: "CERTIFICATE VERIFIER",
           role: "Cryptography, Node.js & MySQL",
           description: "A tamper-proof academic credential platform generating unique SHA-256 certificate hashes so institutions and recruiters can verify authenticity in milliseconds. Runner-up at NMAMIT Annual Hackathon.",
+          challenge: "Forged academic certificates are difficult for recruiters to spot without slow manual institutional verification.",
+          solution: "Implemented deterministic SHA-256 credential hashing with an instant ledger lookup API backed by MySQL.",
+          metrics: ["2nd Place Hackathon", "< 80ms Verification", "SHA-256 Integrity"],
           tags: ["React", "Node.js", "MySQL", "SHA-256"],
           github: "https://github.com/adityapnaik03",
           demo: "playground",
           bgGrad: "radial-gradient(circle at 40% 50%, #8f9bff55, #181f62 55%, #080b24 100%)",
           badgeText: "SHA-256 VERIFIED",
-          shape: "rings"
+          shape: "ui-verifier"
         },
         {
           num: "03",
+          slug: "portfolio-website",
           title: "PORTFOLIO WEBSITE",
           role: "Three.js WebGL & React Design",
-          description: "A midnight-navy editorial developer portfolio featuring a custom Three.js 3D rotating ADITYA NAIK emblem, inset rounded route transitions, slot-machine stat reels, and curved horizon footer peel.",
-          tags: ["React", "Three.js", "Tailwind", "WebGL"],
+          description: "A midnight-navy editorial developer portfolio featuring a custom Three.js 3D rotating small-caps emblem, inset rounded route transitions, slot-machine stat reels, and curved horizon footer peel.",
+          challenge: "Creating studio-grade WebGL 3D typography and smooth route transitions that deploy cleanly on static GitHub Pages.",
+          solution: "Engineered custom Three.js ExtrudeGeometry letterforms with studio softbox lighting, Lenis smooth scroll, and dynamic SVG bend-rim arcs.",
+          metrics: ["60 FPS WebGL", "Zero-Build Pages", "Lenis + Three.js"],
+          tags: ["React", "Three.js", "Lenis", "WebGL"],
           github: "https://github.com/adityapnaik03/portfoliowebsite",
           demo: "home",
           bgGrad: "radial-gradient(circle at 50% 45%, #3646ff70, #121a52 60%, #06091f 100%)",
           badgeText: "3D WEBGL",
-          shape: "monogram"
+          shape: "ui-portfolio"
         },
         {
           num: "04",
+          slug: "student-management",
           title: "STUDENT MANAGEMENT",
           role: "Java Swing, JDBC & MySQL",
           description: "A desktop management suite built with Java Swing and normalized MySQL schemas to handle student enrollment, course allocation, semester grading, and instant GPA transcript exports.",
+          challenge: "Spreadsheet-based student records often suffer from duplicate entries and slow grade aggregation.",
+          solution: "Designed a 3NF MySQL schema connected via prepared JDBC statements to an intuitive multi-tab Java Swing interface.",
+          metrics: ["3NF MySQL Schema", "Instant GPA Calc", "CSV Exports"],
           tags: ["Java", "Swing", "JDBC", "MySQL"],
           github: "https://github.com/adityapnaik03",
           demo: "work",
           bgGrad: "radial-gradient(circle at 60% 40%, #ff7b4744, #1b1f54 60%, #080b24 100%)",
           badgeText: "JDBC + SQL",
-          shape: "bars"
+          shape: "ui-student"
         },
         {
           num: "05",
+          slug: "face-attendance",
           title: "FACE ATTENDANCE",
           role: "Python, OpenCV & SQLite",
           description: "An automated classroom attendance portal utilizing OpenCV Haar Cascade filters and facial encodings to detect students via live webcam and log timestamped entries automatically.",
+          challenge: "Manual classroom roll-calls consume lecture time and remain prone to proxy entries.",
+          solution: "Built a real-time OpenCV webcam detection loop with duplicate-entry guards and automated SQLite/CSV daily sheets.",
+          metrics: ["Live Webcam HUD", "Auto CSV Logging", "OpenCV + SQLite"],
           tags: ["Python", "OpenCV", "Deep Learning", "SQLite"],
           github: "https://github.com/adityapnaik03",
           demo: "work",
           bgGrad: "radial-gradient(circle at 50% 50%, #00e5ff44, #141a45 60%, #080b24 100%)",
           badgeText: "LIVE VISION",
-          shape: "scanner"
+          shape: "ui-face"
         }
       ];
 
@@ -519,28 +639,23 @@
 
       // ==========================================
       // BUILD 3D SMALL-CAPS GEOMETRIC LETTER SHAPES FOR "ᴀᴅɪᴛʏᴀ ɴᴀɪᴋ"
-      // Clean uniform-stroke sans-serif small-caps with smooth curved 'D' bowl
       // ==========================================
       function createAdityaNaikShapes() {
         const letterGap = 1.65;
         const wordGap = 4.4;
         const text = "ADITYA NAIK";
-
         const widths = { A: 6.8, D: 6.4, I: 1.45, T: 5.8, Y: 6.4, N: 6.2, K: 6.0 };
 
         let totalW = 0;
         for (let i = 0; i < text.length; i++) {
           const ch = text[i];
-          if (ch === " ") {
-            totalW += wordGap;
-          } else {
-            totalW += widths[ch] + (i < text.length - 1 && text[i + 1] !== " " ? letterGap : 0);
-          }
+          if (ch === " ") totalW += wordGap;
+          else totalW += widths[ch] + (i < text.length - 1 && text[i + 1] !== " " ? letterGap : 0);
         }
 
         const shapes = [];
         let cx = -totalW / 2;
-        const oy = -3.8; // center 0..7.6 vertically
+        const oy = -3.8;
 
         const polyShape = (pts, holePts) => {
           const s = new THREE.Shape();
@@ -567,23 +682,16 @@
             cx += wordGap;
             continue;
           }
-
           if (ch === "A") {
-            shapes.push(
-              polyShape(
-                [[0,0],[1.45,0],[2.05,1.8],[4.75,1.8],[5.35,0],[6.8,0],[4.1,7.6],[2.7,7.6]],
-                [[2.45,3.05],[3.4,5.95],[4.35,3.05]]
-              )
-            );
+            shapes.push(polyShape([[0,0],[1.45,0],[2.05,1.8],[4.75,1.8],[5.35,0],[6.8,0],[4.1,7.6],[2.7,7.6]], [[2.45,3.05],[3.4,5.95],[4.35,3.05]]));
           } else if (ch === "D") {
             const s = new THREE.Shape();
-            s.moveTo(cx + 0, oy + 0);
-            s.lineTo(cx + 3.1, oy + 0);
-            s.bezierCurveTo(cx + 5.35, oy + 0, cx + 6.4, oy + 1.35, cx + 6.4, oy + 3.8);
+            s.moveTo(cx, oy);
+            s.lineTo(cx + 3.1, oy);
+            s.bezierCurveTo(cx + 5.35, oy, cx + 6.4, oy + 1.35, cx + 6.4, oy + 3.8);
             s.bezierCurveTo(cx + 6.4, oy + 6.25, cx + 5.35, oy + 7.6, cx + 3.1, oy + 7.6);
-            s.lineTo(cx + 0, oy + 7.6);
+            s.lineTo(cx, oy + 7.6);
             s.closePath();
-
             const h = new THREE.Path();
             h.moveTo(cx + 1.4, oy + 1.32);
             h.lineTo(cx + 1.4, oy + 6.28);
@@ -604,21 +712,16 @@
           } else if (ch === "K") {
             shapes.push(polyShape([[0,0],[1.42,0],[1.42,3.1],[2.25,3.95],[4.4,0],[6.05,0],[3.25,4.75],[5.85,7.6],[4.2,7.6],[1.42,4.55],[1.42,7.6],[0,7.6]]));
           }
-
           cx += widths[ch] + (i < text.length - 1 && text[i + 1] !== " " ? letterGap : 0);
         }
-
         return shapes;
       }
 
       // ==========================================
       // FLOATING THREE.JS 3D "ᴀᴅɪᴛʏᴀ ɴᴀɪᴋ" LOGO CONTROLLER
-      // - Rock-solid stable at rest (0° facing, level X/Z, gentle subtle float)
-      // - Rotates smoothly on Y-axis ONLY when cursor hovers on it (or dragged)
-      // - Exact divithchhajed.com 800ms center flight (-9 rad/s spin) + 1200ms 3-turn return!
       // ==========================================
       function Floating3DLogo({
-        phase,          // "loading" | "idle" | "cover" | "reveal"
+        phase,
         route,
         scrolledPastHero,
         inFooter,
@@ -641,9 +744,8 @@
           lastX: 0,
           dragDist: 0,
           phase: "loading",
-          // Flight interpolation
-          posMode: "center", // "center" | "nav" | "bottom" | "footer"
-          flightType: "cubic", // "elliptical" (to center) | "cubic" (from center / scroll)
+          posMode: "center",
+          flightType: "cubic",
           fromX: 0,
           fromY: 0,
           fromScale: 1,
@@ -655,7 +757,6 @@
           curScale: 1,
           flightT: 1,
           flightDur: 1200,
-          // Explicit 3-turn spin animation on leaving center
           spinTurnActive: false,
           spinTurnT: 0,
           spinTurnDur: 1200,
@@ -695,7 +796,13 @@
           if (mode === "bottom") {
             return { x: vw / 2, y: vh - 66, scale: 0.72 };
           }
-          return { x: vw / 2, y: vh - 58, scale: 0.72 };
+          // Exact divithchhajed.com footer anchor dock between EMAIL and SOCIALS!
+          const anchor = document.querySelector('[data-logo-anchor="footer"]');
+          if (anchor) {
+            const r = anchor.getBoundingClientRect();
+            return { x: r.left + r.width / 2, y: r.top + r.height / 2, scale: 0.66 };
+          }
+          return { x: vw * 0.42, y: vh - 58, scale: 0.66 };
         };
 
         useEffect(() => {
@@ -714,12 +821,10 @@
           st.flightT = 0;
 
           if (targetMode === "center") {
-            // Exact divithchhajed.com "cover" flight: 800ms elliptical arc + -9 rad/s center spin
             st.flightType = "elliptical";
             st.flightDur = 800;
             st.spinTurnActive = false;
           } else if (prev === "center") {
-            // Exact divithchhajed.com "reveal" flight: 1200ms cubic Bézier + 3 full (-2π) turns landing squarely at 0°!
             st.flightType = "cubic";
             st.flightDur = 1200;
             st.spinTurnActive = true;
@@ -730,7 +835,6 @@
             st.spinToY = nearestForward - Math.PI * 2 * 3;
             st.spinVel = 0;
           } else {
-            // nav <-> bottom <-> footer on scroll
             st.flightType = "cubic";
             st.flightDur = 1200;
             st.spinTurnActive = false;
@@ -789,7 +893,6 @@
           host.innerHTML = "";
           host.appendChild(renderer.domElement);
 
-          // Studio Softbox Environment Map
           const pmrem = new THREE.PMREMGenerator(renderer);
           const envScene = new THREE.Scene();
           envScene.background = new THREE.Color(0x101748);
@@ -809,7 +912,6 @@
           scene.environment = envRT.texture;
           pmrem.dispose();
 
-          // Studio Lighting
           const dirLight = new THREE.DirectionalLight(0xffffff, 2.8);
           dirLight.position.set(22, 26, 48);
           scene.add(dirLight);
@@ -865,7 +967,7 @@
             }
             if (st.hovering) {
               const dyNorm = (e.clientY - st.curY) / Math.max(1, window.innerHeight);
-              st.targetRotX = Math.max(-0.25, Math.min(0.25, dyNorm * 0.45));
+              st.targetRotX = Math.max(-0.22, Math.min(0.22, dyNorm * 0.4));
             } else {
               st.targetRotX = 0;
             }
@@ -897,13 +999,11 @@
             prevTime = now;
             const elapsed = now / 1000;
 
-            // 1. Elliptical / Cubic Flight Path
             if (st.flightT < 1) {
               st.flightT = Math.min(1, st.flightT + (dt * 1000) / st.flightDur);
               const t = st.flightT;
 
               if (st.flightType === "elliptical") {
-                // Sine ease-in-out + lateral bulge + 0.25 swell (matching divithchhajed.com cD)
                 const ease = -(Math.cos(Math.PI * t) - 1) / 2;
                 const dx = st.toX - st.fromX;
                 const dy = st.toY - st.fromY;
@@ -916,7 +1016,6 @@
                 const maxS = Math.max(st.fromScale, st.toScale);
                 st.curScale = st.fromScale + (st.toScale - st.fromScale) * ease + Math.sin(Math.PI * t) * 0.25 * maxS;
               } else {
-                // Cubic ease-in-out + cubic Bézier bow + 0.18 swell (matching divithchhajed.com uD)
                 const ease = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
                 const dx = st.toX - st.fromX;
                 const dy = st.toY - st.fromY;
@@ -933,20 +1032,23 @@
                 st.curScale = st.fromScale + (st.toScale - st.fromScale) * ease + Math.sin(Math.PI * t) * 0.18 * maxS;
               }
             } else {
-              st.curX = st.toX;
-              st.curY = st.toY;
-              st.curScale = st.toScale;
+              // Follow footer anchor if docked inside sticky footer
+              if (st.posMode === "footer") {
+                const fCoords = getModeCoords("footer");
+                st.curX = fCoords.x;
+                st.curY = fCoords.y;
+                st.curScale = fCoords.scale;
+              } else {
+                st.curX = st.toX;
+                st.curY = st.toY;
+                st.curScale = st.toScale;
+              }
             }
 
             if (containerRef.current) {
               containerRef.current.style.transform = `translate3d(${st.curX - 190}px, ${st.curY - 65}px, 0) scale(${st.curScale})`;
             }
 
-            // 2. Rotation Logic:
-            // - Loading or Cover at center: spins rapidly (-9 rad/s)
-            // - Leaving center / docking flight: executes smooth spinTurns (3 turns over 1200ms) landing at exact 0°
-            // - Hovering with cursor on logo: smoothly rotates by itself around Y-axis!
-            // - Idle at rest (cursor NOT on it): completely STABLE, forward-facing (0°)!
             if (!st.dragging) {
               if (st.phase === "loading" || st.phase === "cover") {
                 st.spinVel += (-9.0 - st.spinVel) * Math.min(1, dt * 4);
@@ -961,26 +1063,21 @@
                   st.rotY = st.spinToY;
                 }
               } else if (st.hovering) {
-                // Rotate cleanly around Y-axis by itself while cursor is on it!
                 st.spinVel += (1.65 - st.spinVel) * Math.min(1, dt * 5);
                 st.rotY += st.spinVel * dt;
               } else {
-                // Completely stable & forward-facing when cursor leaves!
                 st.spinVel *= Math.pow(0.05, dt);
                 const nearestForward = Math.round(st.rotY / (Math.PI * 2)) * (Math.PI * 2);
                 st.rotY += (nearestForward - st.rotY) * Math.min(1, dt * 6);
               }
             }
 
-            // Keep X and Z axes stable (zero nervous wobble!)
             st.rotX += (st.targetRotX - st.rotX) * Math.min(1, dt * 5);
             logoGroup.rotation.y = st.rotY;
             logoGroup.rotation.x = st.rotX;
             logoGroup.rotation.z = 0;
-            // Subtle calm vertical float matching LogoScene (0.12 -> ~0.25 in camera z=86 scale)
-            logoGroup.position.y = Math.sin(elapsed * 1.4) * 0.22;
+            logoGroup.position.y = Math.sin(elapsed * 1.4) * 0.2;
 
-            // Color & Metalness Transition (White <-> Electric Blue)
             st.lightProgress += (st.targetLight - st.lightProgress) * Math.min(1, dt * 5);
             material.color.copy(blueColor).lerp(whiteColor, st.lightProgress);
             material.metalness = 0.55 + st.lightProgress * 0.3;
@@ -1090,6 +1187,73 @@
       }
 
       // ==========================================
+      // DYNAMIC SCROLL-DRIVEN CURVED HORIZON RIM (svg.bend-rim)
+      // ==========================================
+      function DynamicBendRim({ mainRef }) {
+        const [rimState, setRimState] = useState({ visible: false, y: 0, bend: 0, opacity: 0 });
+
+        useEffect(() => {
+          let rafId;
+          const update = () => {
+            if (mainRef.current) {
+              const rect = mainRef.current.getBoundingClientRect();
+              const vh = window.innerHeight;
+              const y = rect.bottom;
+              if (y <= vh + 20 && y >= -40) {
+                const progress = Math.max(0, Math.min(1, (vh - y) / vh));
+                // Arc bows dynamically up to 76px mid-peel and flattens slightly at edges
+                const bend = Math.sin(progress * Math.PI) * 76 + 18;
+                setRimState({ visible: true, y, bend, opacity: Math.min(1, progress * 2.2 + 0.25) });
+              } else {
+                setRimState((prev) => (prev.visible ? { ...prev, visible: false } : prev));
+              }
+            }
+            rafId = requestAnimationFrame(update);
+          };
+          rafId = requestAnimationFrame(update);
+          return () => cancelAnimationFrame(rafId);
+        }, [mainRef]);
+
+        if (!rimState.visible) return null;
+
+        const vw = typeof window !== "undefined" ? window.innerWidth : 1440;
+        const y = rimState.y;
+        const ctrlY = y - rimState.bend;
+
+        return (
+          <svg
+            className="fixed inset-0 z-[60] pointer-events-none w-full h-full"
+            preserveAspectRatio="none"
+            style={{ opacity: rimState.opacity }}
+          >
+            <defs>
+              <linearGradient id="bendRimFade" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#8f9bff" stopOpacity="0" />
+                <stop offset="20%" stopColor="#8f9bff" stopOpacity="0.6" />
+                <stop offset="50%" stopColor="#8f9bff" stopOpacity="1" />
+                <stop offset="80%" stopColor="#8f9bff" stopOpacity="0.6" />
+                <stop offset="100%" stopColor="#8f9bff" stopOpacity="0" />
+              </linearGradient>
+              <filter id="bendRimBlur" x="-10%" y="-80%" width="120%" height="260%">
+                <feGaussianBlur stdDeviation="8" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+            <path
+              d={`M 0,${y} Q ${vw / 2},${ctrlY} ${vw},${y}`}
+              fill="none"
+              stroke="url(#bendRimFade)"
+              strokeWidth="2.5"
+              filter="url(#bendRimBlur)"
+            />
+          </svg>
+        );
+      }
+
+      // ==========================================
       // ROLLING TEXT
       // ==========================================
       function RollingText({ text, className = "" }) {
@@ -1101,10 +1265,7 @@
                 className="rolling-text__char"
                 style={{ width: char === " " ? "0.28em" : "auto" }}
               >
-                <span
-                  className="rolling-text__char-inner"
-                  style={{ transitionDelay: `${idx * 16}ms` }}
-                >
+                <span className="rolling-text__char-inner" style={{ transitionDelay: `${idx * 16}ms` }}>
                   <span>{char === " " ? "\u00A0" : char}</span>
                   <span className="text-[#8f9bff]">{char === " " ? "\u00A0" : char}</span>
                 </span>
@@ -1219,11 +1380,7 @@
             {value.split("").map((ch, i) => {
               const isDigit = /\d/.test(ch);
               if (!isDigit) {
-                return (
-                  <span key={i} className="inline-block text-[#8f9bff] ml-0.5">
-                    {ch}
-                  </span>
-                );
+                return <span key={i} className="inline-block text-[#8f9bff] ml-0.5">{ch}</span>;
               }
               const target = parseInt(ch, 10);
               return (
@@ -1236,9 +1393,7 @@
                     }}
                   >
                     {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => (
-                      <span key={d} className="h-[1em] leading-[1em] block">
-                        {d}
-                      </span>
+                      <span key={d} className="h-[1em] leading-[1em] block">{d}</span>
                     ))}
                   </span>
                 </span>
@@ -1249,7 +1404,7 @@
       }
 
       // ==========================================
-      // PRELOADER (000 - 100 COUNTER; 3D LOGO FLIES FROM CENTER!)
+      // PRELOADER
       // ==========================================
       function Preloader({ onDone }) {
         const [count, setCount] = useState(0);
@@ -1277,9 +1432,7 @@
             className={`fixed inset-0 z-[9999] flex flex-col justify-between p-8 sm:p-14 transition-opacity duration-500 ${
               wiping ? "opacity-0 pointer-events-none" : "opacity-100"
             }`}
-            style={{
-              background: "radial-gradient(70% 60% at 50% 50%, #121a52, #0a0e2a 70%)"
-            }}
+            style={{ background: "radial-gradient(70% 60% at 50% 50%, #121a52, #0a0e2a 70%)" }}
           >
             <div
               className={`fixed inset-0 bg-[#1f30ff] pointer-events-none transition-transform duration-500 ease-[cubic-bezier(0.77,0,0.175,1)] ${
@@ -1289,19 +1442,15 @@
             <div />
             <div />
             <div className="flex items-end justify-between relative z-10">
-              <span className="text-[12px] sm:text-[13px] font-medium uppercase tracking-[0.18em] text-[#8c90b0]">
-                LOADING
-              </span>
-              <span className="font-display text-[64px] sm:text-[116px] leading-[0.82] text-[#f4f2ee]">
-                {padded}
-              </span>
+              <span className="text-[12px] sm:text-[13px] font-medium uppercase tracking-[0.18em] text-[#8c90b0]">LOADING</span>
+              <span className="font-display text-[64px] sm:text-[116px] leading-[0.82] text-[#f4f2ee]">{padded}</span>
             </div>
           </div>
         );
       }
 
       // ==========================================
-      // HERO SECTION (Clean 1:1 Fidelity to divithchhajed.com)
+      // HERO SECTION
       // ==========================================
       function HeroSection({ setCursorLabel }) {
         const portraitRef = useRef(null);
@@ -1315,11 +1464,7 @@
           setSpot({ x, y, active: true });
         };
 
-        const lines = [
-          "SOFTWARE DEVELOPER",
-          "AI & ML ENTHUSIAST",
-          "B.TECH ISE STUDENT"
-        ];
+        const lines = ["SOFTWARE DEVELOPER", "AI & ML ENTHUSIAST", "B.TECH ISE STUDENT"];
 
         return (
           <section
@@ -1333,8 +1478,7 @@
           >
             <div className="h-28 sm:h-36" />
 
-            {/* Main 3-Line Headline */}
-            <div className="max-w-[1440px] w-full mx-auto px-6 sm:px-[75px] my-auto pb-20 sm:pb-10 relative z-10">
+            <div className="max-w-[1440px] w-full mx-auto px-6 md:px-10 lg:px-[75px] my-auto pb-20 sm:pb-10 relative z-10">
               <div className="max-w-[660px]">
                 <h1 className="font-display text-[clamp(2.5rem,min(6.4vw,12vh),6.4rem)] leading-[1.08] tracking-[-0.02em] text-white text-left md:text-right select-none">
                   {lines.map((line, lIdx) => (
@@ -1357,19 +1501,12 @@
               </div>
             </div>
 
-            {/* Bottom-Left Handle */}
-            <div className="px-6 sm:px-[75px] pb-[clamp(32px,8.5vh,60px)] relative z-20">
-              <a
-                href={PROFILE.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm sm:text-base font-medium text-white hover:text-[#8f9bff] transition-colors"
-              >
+            <div className="px-6 md:px-10 lg:px-[75px] pb-[clamp(32px,8.5vh,60px)] relative z-20">
+              <a href={PROFILE.github} target="_blank" rel="noopener noreferrer" className="text-sm sm:text-base font-medium text-white hover:text-[#8f9bff] transition-colors">
                 {PROFILE.handle}
               </a>
             </div>
 
-            {/* Bottom-Right Dual-Layer Character Spotlight */}
             <div
               ref={portraitRef}
               onMouseMove={handlePortraitMove}
@@ -1382,7 +1519,7 @@
                 setCursorLabel("");
               }}
               data-cursor-hover="true"
-              className="absolute bottom-0 right-2 sm:right-[clamp(20px,6vw,75px)] w-[clamp(250px,min(68vh,40vw),680px)] aspect-square z-10 pointer-events-auto"
+              className="absolute bottom-0 right-2 sm:right-[clamp(20px,6vw,75px)] w-[clamp(240px,min(64vh,38vw),640px)] aspect-square z-10 pointer-events-auto"
             >
               <div
                 className="absolute inset-[14%] rounded-full transition-opacity duration-300 pointer-events-none"
@@ -1392,24 +1529,15 @@
                   clipPath: spot.active ? `circle(34% at ${spot.x}% ${spot.y}%)` : "circle(0% at 50% 50%)"
                 }}
               />
-              <img
-                src="images/hero-grey.svg"
-                alt="Aditya Naik Silhouette"
-                className="absolute inset-0 w-full h-full object-contain object-bottom pointer-events-none select-none"
-              />
+              <img src="images/hero-grey.svg" alt="Aditya Naik Silhouette" className="absolute inset-0 w-full h-full object-contain object-bottom pointer-events-none select-none" />
               <img
                 src="images/hero-color.svg"
                 alt="Aditya Naik Portrait"
                 className="absolute inset-0 w-full h-full object-contain object-bottom pointer-events-none select-none transition-[clip-path] duration-100 ease-out"
-                style={{
-                  clipPath: spot.active ? `circle(34% at ${spot.x}% ${spot.y}%)` : "circle(0% at 50% 50%)"
-                }}
+                style={{ clipPath: spot.active ? `circle(34% at ${spot.x}% ${spot.y}%)` : "circle(0% at 50% 50%)" }}
               />
               {spot.active && (
-                <div
-                  className="absolute w-[68%] h-[68%] rounded-full border-2 border-white/85 pointer-events-none -translate-x-1/2 -translate-y-1/2"
-                  style={{ left: `${spot.x}%`, top: `${spot.y}%` }}
-                />
+                <div className="absolute w-[68%] h-[68%] rounded-full border-2 border-white/85 pointer-events-none -translate-x-1/2 -translate-y-1/2" style={{ left: `${spot.x}%`, top: `${spot.y}%` }} />
               )}
             </div>
           </section>
@@ -1417,12 +1545,149 @@
       }
 
       // ==========================================
-      // HOME VIEW
+      // RICH PROJECT VISUAL MOCKUP CARD (Used in Work Gallery & Services Hover Card!)
+      // ==========================================
+      function ProjectVisualCard({ proj, compact = false }) {
+        return (
+          <div
+            className="w-full h-full rounded-2xl border border-[#1d2560] relative overflow-hidden flex flex-col justify-between transition-all duration-500"
+            style={{
+              background: proj.bgGrad,
+              padding: compact ? "14px" : "28px"
+            }}
+          >
+            <div className="flex items-center justify-between relative z-10">
+              <span className="px-2.5 py-0.5 rounded-full bg-[#0a0e2a]/85 border border-[#1d2560] text-[9px] font-bold tracking-widest text-[#8f9bff]">
+                {proj.num}
+              </span>
+              <span className="px-2.5 py-0.5 rounded-full bg-[#1f30ff]/30 border border-[#1f30ff]/60 text-[9px] font-bold tracking-wider text-white">
+                {proj.badgeText}
+              </span>
+            </div>
+
+            {/* UI Mockup Artwork inside the Frame */}
+            <div className="my-auto relative z-10 flex items-center justify-center">
+              {proj.shape === "ui-shortlister" && (
+                <div className={`w-full max-w-[340px] rounded-xl bg-[#0a0e2a]/90 border border-[#1d2560] ${compact ? "p-2.5 space-y-1.5" : "p-5 space-y-3"} shadow-2xl`}>
+                  <div className="flex items-center justify-between">
+                    <span className={`${compact ? "text-[8px]" : "text-xs"} font-bold text-[#8f9bff]`}>SEMANTIC PARSER</span>
+                    <span className={`${compact ? "text-[9px]" : "text-sm"} font-display text-emerald-400`}>92% MATCH</span>
+                  </div>
+                  <div className="space-y-1.5">
+                    {[["Python / NLP", 94], ["React UI", 88], ["Flask API", 90]].map(([k, v]) => (
+                      <div key={k}>
+                        <div className={`flex justify-between ${compact ? "text-[7px]" : "text-[11px]"} text-[#f4f2ee] mb-0.5`}>
+                          <span>{k}</span>
+                          <span>{v}%</span>
+                        </div>
+                        <div className="w-full h-1 rounded-full bg-[#141a45]">
+                          <div className="h-full rounded-full bg-[#1f30ff]" style={{ width: `${v}%` }} />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {proj.shape === "ui-verifier" && (
+                <div className={`w-full max-w-[340px] rounded-xl bg-[#0a0e2a]/90 border border-[#1d2560] ${compact ? "p-2.5 space-y-1.5" : "p-5 space-y-3"} shadow-2xl`}>
+                  <div className="flex items-center gap-2">
+                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
+                    <span className={`${compact ? "text-[8px]" : "text-xs"} font-bold text-white`}>SHA-256 CREDENTIAL LEDGER</span>
+                  </div>
+                  <div className="p-2 rounded-lg bg-[#141a45] border border-[#1d2560] font-mono text-[9px] text-[#8f9bff] truncate">
+                    0x7f4c9a12e8b031d9...4a8c
+                  </div>
+                  {!compact && (
+                    <div className="flex justify-between text-[11px] text-[#8c90b0]">
+                      <span>NMAMIT Registry</span>
+                      <span className="text-emerald-400 font-semibold">AUTHENTIC ✓</span>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {proj.shape === "ui-portfolio" && (
+                <div className="text-center">
+                  <div className={`${compact ? "text-xl" : "text-5xl sm:text-6xl"} font-display text-white tracking-wider drop-shadow-[0_10px_28px_rgba(31,48,255,0.6)]`}>
+                    ᴀᴅɪᴛʏᴀ ɴᴀɪᴋ
+                  </div>
+                  {!compact && (
+                    <span className="block text-[11px] uppercase tracking-[0.26em] text-[#8f9bff] mt-2">
+                      THREE.JS WEBGL • LENIS
+                    </span>
+                  )}
+                </div>
+              )}
+
+              {proj.shape === "ui-student" && (
+                <div className={`w-full max-w-[340px] rounded-xl bg-[#0a0e2a]/90 border border-[#1d2560] ${compact ? "p-2.5" : "p-5"} shadow-2xl`}>
+                  <div className="flex items-end gap-2 h-24 justify-center">
+                    {[48, 80, 62, 95, 74].map((h, i) => (
+                      <div key={i} className="w-6 rounded-t bg-gradient-to-t from-[#1f30ff] to-[#8f9bff]" style={{ height: `${h}%` }} />
+                    ))}
+                  </div>
+                  {!compact && <span className="block text-center text-[11px] text-[#8c90b0] mt-3">3NF MySQL Academic Portal</span>}
+                </div>
+              )}
+
+              {proj.shape === "ui-face" && (
+                <svg viewBox="0 0 220 220" className={compact ? "w-20 h-20" : "w-44 h-44 sm:w-52 sm:h-52"}>
+                  <path d="M40,70 L40,40 L70,40 M150,40 L180,40 L180,70 M180,150 L180,180 L150,180 M70,180 L40,180 L40,150" fill="none" stroke="#00e5ff" strokeWidth="4" strokeLinecap="round" />
+                  <circle cx="110" cy="95" r="24" fill="rgba(143,155,255,0.25)" stroke="#8f9bff" strokeWidth="2.5" />
+                  <path d="M70,158 C70,132 150,132 150,158" fill="rgba(31,48,255,0.35)" stroke="#8f9bff" strokeWidth="2.5" />
+                </svg>
+              )}
+            </div>
+
+            {!compact && (
+              <div className="flex flex-wrap gap-2 relative z-10">
+                {proj.tags.map((t) => (
+                  <span key={t} className="px-2.5 py-1 rounded-full bg-[#0a0e2a]/80 border border-[#1d2560] text-[10px] font-semibold text-[#f4f2ee]">
+                    {t}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+        );
+      }
+
+      // ==========================================
+      // HOME VIEW (With Scroll-Pinned Services Accordion!)
       // ==========================================
       function HomeView({ onNavigate, setCursorLabel }) {
-        const [openService, setOpenService] = useState(1);
+        const [openService, setOpenService] = useState(0);
         const [hoverService, setHoverService] = useState(null);
         const [floatPos, setFloatPos] = useState({ x: 0, y: 0 });
+        const servicesWrapRef = useRef(null);
+
+        // Scroll-pinned auto-cycling through 01 -> 02 -> 03 (exact divithchhajed.com behavior!)
+        useEffect(() => {
+          const onScroll = () => {
+            if (!servicesWrapRef.current || window.innerWidth < 768) return;
+            const rect = servicesWrapRef.current.getBoundingClientRect();
+            const scrollable = rect.height - window.innerHeight;
+            if (scrollable <= 0) return;
+            if (rect.top <= 0 && rect.bottom >= window.innerHeight) {
+              const p = Math.max(0, Math.min(0.999, -rect.top / scrollable));
+              const idx = Math.floor(p * SERVICES_DATA.length);
+              setOpenService(idx);
+            }
+          };
+          window.addEventListener("scroll", onScroll, { passive: true });
+          return () => window.removeEventListener("scroll", onScroll);
+        }, []);
+
+        const jumpToService = (idx) => {
+          setOpenService(idx);
+          if (servicesWrapRef.current && window.innerWidth >= 768 && window.__lenis) {
+            const top = servicesWrapRef.current.offsetTop;
+            const scrollable = servicesWrapRef.current.offsetHeight - window.innerHeight;
+            const targetY = top + (idx / SERVICES_DATA.length + 0.05) * scrollable;
+            window.__lenis.scrollTo(targetY);
+          }
+        };
 
         return (
           <div className="relative z-[2] bg-[#0a0e2a]">
@@ -1430,10 +1695,7 @@
 
             <div className="relative z-[2] bg-[#0a0e2a]">
               {/* Intro Statement */}
-              <section
-                aria-label="About Aditya"
-                className="px-6 sm:px-[75px] pt-[clamp(100px,14vw,220px)] pb-[clamp(60px,8vw,120px)] max-w-[1440px] mx-auto"
-              >
+              <section aria-label="About Aditya" className="px-6 md:px-10 lg:px-[75px] pt-[clamp(100px,14vw,220px)] pb-[clamp(60px,8vw,120px)] max-w-[1440px] mx-auto">
                 <p className="text-[clamp(30px,4.4vw,76px)] leading-[1.12] font-medium tracking-[-0.02em] text-[#f4f2ee] max-w-[1300px]">
                   I'm Aditya. I build{" "}
                   <span className="font-semibold text-[#8f9bff]">software, AI tools</span>{" "}
@@ -1446,23 +1708,18 @@
                 </p>
 
                 <div className="mt-10">
-                  <button
-                    onClick={() => onNavigate("about")}
-                    className="font-display text-[clamp(24px,2vw,32px)] text-[#8f9bff] hover:text-white transition-colors inline-flex items-center gap-2"
-                  >
+                  <button onClick={() => onNavigate("about")} className="font-display text-[clamp(24px,2vw,32px)] text-[#8f9bff] hover:text-white transition-colors inline-flex items-center gap-2">
                     <RollingText text="MORE ABOUT ME →" />
                   </button>
                 </div>
               </section>
 
-              {/* Works Marquee & Tech Ring */}
+              {/* Works Marquee & Vector Tech Badges */}
               <section aria-label="Works" className="py-10 overflow-hidden">
                 <div className="overflow-hidden mb-10 marquee-pause">
                   <div className="animate-marquee-left">
                     {[0, 1, 2, 3, 4, 5].map((i) => (
-                      <span key={i} className="works-marquee-text mr-12">
-                        WORKS ©
-                      </span>
+                      <span key={i} className="works-marquee-text mr-12">WORKS ©</span>
                     ))}
                   </div>
                 </div>
@@ -1478,12 +1735,8 @@
                         onMouseLeave={() => setCursorLabel("")}
                         className="tech-badge w-[clamp(84px,8vw,128px)] h-[clamp(84px,8vw,128px)] rounded-full flex flex-col items-center justify-center shrink-0 cursor-pointer select-none"
                       >
-                        <span className="font-display text-2xl sm:text-3xl tracking-wider leading-none" style={{ color: item.color }}>
-                          {item.short}
-                        </span>
-                        <span className="text-[10px] font-semibold text-[#f4f2ee] mt-1 tracking-wide">
-                          {item.name}
-                        </span>
+                        <TechVectorGlyph techKey={item.key} color={item.color} size="w-8 h-8 sm:w-10 sm:h-10" />
+                        <span className="text-[10px] font-semibold text-[#f4f2ee] mt-1.5 tracking-wide">{item.name}</span>
                       </div>
                     ))}
                   </div>
@@ -1498,22 +1751,15 @@
                         onMouseLeave={() => setCursorLabel("")}
                         className="tech-badge w-[clamp(84px,8vw,128px)] h-[clamp(84px,8vw,128px)] rounded-full flex flex-col items-center justify-center shrink-0 cursor-pointer select-none"
                       >
-                        <span className="font-display text-2xl sm:text-3xl tracking-wider leading-none" style={{ color: item.color }}>
-                          {item.short}
-                        </span>
-                        <span className="text-[10px] font-semibold text-[#8c90b0] mt-1 tracking-wide">
-                          {item.sub}
-                        </span>
+                        <TechVectorGlyph techKey={item.key} color={item.color} size="w-8 h-8 sm:w-10 sm:h-10" />
+                        <span className="text-[10px] font-semibold text-[#8c90b0] mt-1.5 tracking-wide">{item.sub}</span>
                       </div>
                     ))}
                   </div>
                 </div>
 
                 <div className="mt-14 flex justify-center px-6">
-                  <button
-                    onClick={() => onNavigate("work")}
-                    className="font-display text-[clamp(28px,2.4vw,40px)] px-[30px] py-[14px] rounded-full border border-[#1d2560] text-[#f4f2ee] hover:bg-[#1f30ff] hover:border-[#1f30ff] transition-all duration-300"
-                  >
+                  <button onClick={() => onNavigate("work")} className="font-display text-[clamp(28px,2.4vw,40px)] px-[30px] py-[14px] rounded-full border border-[#1d2560] text-[#f4f2ee] hover:bg-[#1f30ff] hover:border-[#1f30ff] transition-all duration-300">
                     <RollingText text="SEE THE WORK →" />
                   </button>
                 </div>
@@ -1522,7 +1768,7 @@
               {/* Numbers Stats 4-Column Grid */}
               <section
                 aria-label="Numbers"
-                className="mt-16 py-16 px-6 sm:px-[75px]"
+                className="mt-16 py-16 px-6 md:px-10 lg:px-[75px]"
                 style={{
                   background:
                     "radial-gradient(45% 34% at 50% 50%, rgba(31,48,255,0.14), rgba(31,48,255,0)), radial-gradient(90% 44% at 50% 50%, rgba(18,26,92,0.7), rgba(18,26,92,0))"
@@ -1551,177 +1797,83 @@
                 </div>
               </section>
 
-              {/* Services Pinned Accordion */}
-              <section
-                aria-label="What I do"
-                className="relative py-24 sm:py-32 px-6 sm:px-[75px] max-w-[1440px] mx-auto"
+              {/* Scroll-Pinned Services Accordion Stage (divithchhajed.com .services--pinned) */}
+              <div
+                ref={servicesWrapRef}
+                className="relative md:h-[260vh]"
                 onMouseMove={(e) => setFloatPos({ x: e.clientX, y: e.clientY })}
               >
-                <div className="mb-12">
-                  <span className="block text-xs sm:text-sm font-semibold uppercase tracking-[0.16em] text-[#8f9bff] mb-2">
-                    WHAT I DO
-                  </span>
-                  <h2 className="font-display text-[clamp(56px,min(7vw,12vh),128px)] leading-[0.9] text-[#f4f2ee]">
-                    SERVICES
-                  </h2>
-                </div>
-
-                <div className="border-t border-[#1d2560]">
-                  {SERVICES_DATA.map((srv, idx) => {
-                    const isOpen = openService === idx;
-                    return (
-                      <div
-                        key={srv.num}
-                        onClick={() => setOpenService(isOpen ? -1 : idx)}
-                        onMouseEnter={() => setHoverService(srv)}
-                        onMouseLeave={() => setHoverService(null)}
-                        data-cursor-hover="true"
-                        className="border-b border-[#1d2560] transition-colors duration-300 cursor-pointer"
-                        style={{
-                          background: isOpen ? "linear-gradient(90deg, rgba(31,48,255,0.12), transparent 70%)" : "transparent"
-                        }}
-                      >
-                        <div className="py-7 sm:py-9 flex items-center justify-between gap-4">
-                          <div className="flex items-center gap-6 sm:gap-14">
-                            <span className="text-xs sm:text-sm font-medium text-[#8c90b0] w-6">{srv.num}</span>
-                            <h3 className="font-display text-[clamp(30px,4.2vw,64px)] leading-none text-[#f4f2ee]">
-                              {srv.title}
-                            </h3>
-                          </div>
-                          <span className="text-2xl sm:text-3xl font-light text-[#f4f2ee] w-8 text-center select-none">
-                            {isOpen ? "−" : "+"}
-                          </span>
-                        </div>
-
-                        {isOpen && (
-                          <div className="pl-12 sm:pl-20 pb-8 pr-6 max-w-2xl">
-                            <p className="text-sm sm:text-base text-[#f4f2ee]/90 leading-relaxed mb-5">{srv.description}</p>
-                            <div className="flex flex-wrap gap-2.5">
-                              {srv.tags.map((tag) => (
-                                <span key={tag} className="px-3.5 py-1.5 rounded-full border border-[#1d2560] text-xs font-medium text-[#8f9bff] bg-[#141a45]/60">
-                                  {tag}
-                                </span>
-                              ))}
-                            </div>
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
-
-                {hoverService && (
-                  <div
-                    className="hidden lg:flex fixed z-40 pointer-events-none w-[170px] h-[170px] rounded-[18px] p-4 flex-col justify-between border border-[#1d2560] shadow-[0_30px_80px_rgba(0,0,0,0.45)] transition-transform duration-100"
-                    style={{
-                      left: `${floatPos.x + 28}px`,
-                      top: `${floatPos.y - 85}px`,
-                      background: `radial-gradient(circle at 20% 20%, ${hoverService.previewAccent}33, #141a45 85%)`
-                    }}
-                  >
-                    <span className="text-[10px] font-bold tracking-widest text-[#8f9bff] uppercase">{hoverService.num} // STACK</span>
-                    <div>
-                      <p className="font-display text-xl leading-tight text-white">{hoverService.previewTitle}</p>
-                      <span className="text-[10px] text-[#8c90b0] block mt-1">{hoverService.previewMetric}</span>
-                    </div>
+                <section aria-label="What I do" className="md:sticky top-0 md:h-screen flex flex-col justify-center py-20 md:py-16 px-6 md:px-10 lg:px-[75px] max-w-[1440px] mx-auto">
+                  <div className="mb-10">
+                    <span className="block text-xs sm:text-sm font-semibold uppercase tracking-[0.16em] text-[#8f9bff] mb-2">WHAT I DO</span>
+                    <h2 className="font-display text-[clamp(56px,min(7vw,11vh),120px)] leading-[0.9] text-[#f4f2ee]">SERVICES</h2>
                   </div>
-                )}
-              </section>
-            </div>
-          </div>
-        );
-      }
 
-      // ==========================================
-      // PROJECT VISUAL ARTWORK FOR STICKY WORK GALLERY
-      // ==========================================
-      function ProjectVisualCard({ proj, isActive }) {
-        return (
-          <div
-            className="w-full h-full rounded-2xl border border-[#1d2560] relative overflow-hidden flex flex-col justify-between p-6 sm:p-10 transition-all duration-500"
-            style={{ background: proj.bgGrad }}
-          >
-            {/* Top Status Row */}
-            <div className="flex items-center justify-between relative z-10">
-              <span className="px-3 py-1 rounded-full bg-[#0a0e2a]/80 border border-[#1d2560] text-[10px] font-bold tracking-widest text-[#8f9bff]">
-                {proj.num} // PROJECT
-              </span>
-              <span className="px-3 py-1 rounded-full bg-[#1f30ff]/25 border border-[#1f30ff]/50 text-[10px] font-bold tracking-wider text-white">
-                {proj.badgeText}
-              </span>
-            </div>
+                  <div className="border-t border-[#1d2560]">
+                    {SERVICES_DATA.map((srv, idx) => {
+                      const isOpen = openService === idx;
+                      return (
+                        <div
+                          key={srv.num}
+                          onClick={() => jumpToService(idx)}
+                          onMouseEnter={() => setHoverService(srv)}
+                          onMouseLeave={() => setHoverService(null)}
+                          data-cursor-hover="true"
+                          className="border-b border-[#1d2560] transition-colors duration-300 cursor-pointer"
+                          style={{
+                            background: isOpen ? "linear-gradient(90deg, rgba(31,48,255,0.12), transparent 70%)" : "transparent"
+                          }}
+                        >
+                          <div className="py-6 sm:py-8 flex items-center justify-between gap-4">
+                            <div className="flex items-center gap-6 sm:gap-14">
+                              <span className="text-xs sm:text-sm font-medium text-[#8c90b0] w-6">{srv.num}</span>
+                              <h3 className="font-display text-[clamp(28px,4vw,62px)] leading-none text-[#f4f2ee]">{srv.title}</h3>
+                            </div>
+                            <span className="text-2xl sm:text-3xl font-light text-[#f4f2ee] w-8 text-center select-none">{isOpen ? "−" : "+"}</span>
+                          </div>
 
-            {/* Center Abstract Geometric Art matching Mystic Finance / divithchhajed.com */}
-            <div className="my-auto flex items-center justify-center relative">
-              {proj.shape === "diamond" && (
-                <svg viewBox="0 0 220 220" className={`w-44 h-44 sm:w-56 sm:h-56 transition-transform duration-700 ${isActive ? "scale-100" : "scale-90"}`}>
-                  <defs>
-                    <linearGradient id="d1" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stopColor="#8f9bff" />
-                      <stop offset="100%" stopColor="#1f30ff" />
-                    </linearGradient>
-                  </defs>
-                  <path d="M110,15 Q125,95 205,110 Q125,125 110,205 Q95,125 15,110 Q95,95 110,15 Z" fill="url(#d1)" opacity="0.9" />
-                  <path d="M110,15 L110,205 M15,110 L205,110" stroke="#f4f2ee" strokeWidth="1" opacity="0.4" />
-                </svg>
-              )}
-              {proj.shape === "rings" && (
-                <svg viewBox="0 0 220 220" className="w-44 h-44 sm:w-56 sm:h-56">
-                  <circle cx="110" cy="110" r="80" fill="none" stroke="#8f9bff" strokeWidth="2" strokeDasharray="8 6" />
-                  <circle cx="110" cy="110" r="54" fill="rgba(31,48,255,0.22)" stroke="#1f30ff" strokeWidth="3" />
-                  <path d="M90,110 L104,124 L132,94" fill="none" stroke="#f4f2ee" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              )}
-              {proj.shape === "monogram" && (
-                <div className="text-center">
-                  <span className="font-display text-6xl sm:text-7xl text-white tracking-wider drop-shadow-[0_10px_30px_rgba(31,48,255,0.65)]">
-                    ADITYA NAIK
-                  </span>
-                  <span className="block text-[11px] uppercase tracking-[0.28em] text-[#8f9bff] mt-1">
-                    3D WEBGL PORTFOLIO
-                  </span>
-                </div>
-              )}
-              {proj.shape === "bars" && (
-                <div className="flex items-end gap-3 h-32">
-                  {[45, 82, 64, 96, 72].map((h, i) => (
+                          {isOpen && (
+                            <div className="pl-12 sm:pl-20 pb-7 pr-6 max-w-2xl">
+                              <p className="text-sm sm:text-base text-[#f4f2ee]/90 leading-relaxed mb-4">{srv.description}</p>
+                              <div className="flex flex-wrap gap-2.5">
+                                {srv.tags.map((tag) => (
+                                  <span key={tag} className="px-3.5 py-1.5 rounded-full border border-[#1d2560] text-xs font-medium text-[#8f9bff] bg-[#141a45]/60">
+                                    {tag}
+                                  </span>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  {/* Cursor-Following Floating Visual Preview Card */}
+                  {hoverService && (
                     <div
-                      key={i}
-                      className="w-7 sm:w-9 rounded-t-lg bg-gradient-to-t from-[#1f30ff] to-[#8f9bff]"
-                      style={{ height: `${h}%`, opacity: 0.75 + i * 0.05 }}
-                    />
-                  ))}
-                </div>
-              )}
-              {proj.shape === "scanner" && (
-                <svg viewBox="0 0 220 220" className="w-44 h-44 sm:w-56 sm:h-56">
-                  <path d="M40,70 L40,40 L70,40 M150,40 L180,40 L180,70 M180,150 L180,180 L150,180 M70,180 L40,180 L40,150" fill="none" stroke="#00e5ff" strokeWidth="4" strokeLinecap="round" />
-                  <circle cx="110" cy="95" r="24" fill="rgba(143,155,255,0.25)" stroke="#8f9bff" strokeWidth="2.5" />
-                  <path d="M70,158 C70,132 150,132 150,158" fill="rgba(31,48,255,0.35)" stroke="#8f9bff" strokeWidth="2.5" />
-                </svg>
-              )}
-            </div>
-
-            {/* Bottom Tech Pills */}
-            <div className="flex flex-wrap gap-2 relative z-10">
-              {proj.tags.map((t) => (
-                <span key={t} className="px-2.5 py-1 rounded-full bg-[#0a0e2a]/80 border border-[#1d2560] text-[10px] font-semibold text-[#f4f2ee]">
-                  {t}
-                </span>
-              ))}
+                      className="hidden lg:block fixed z-40 pointer-events-none w-[176px] h-[176px] rounded-[18px] shadow-[0_30px_80px_rgba(0,0,0,0.55)] transition-transform duration-100"
+                      style={{ left: `${floatPos.x + 28}px`, top: `${floatPos.y - 88}px` }}
+                    >
+                      <ProjectVisualCard proj={PROJECTS_DATA[hoverService.projIndex]} compact={true} />
+                    </div>
+                  )}
+                </section>
+              </div>
             </div>
           </div>
         );
       }
 
       // ==========================================
-      // WORK VIEW (divithchhajed.com/work Sticky Split-Screen Gallery + 20-Col Mosaic Wall)
+      // WORK VIEW (Sticky Split-Screen + Case Study Drawer + Auto-Glowing 20-Col Mosaic Wall)
       // ==========================================
       function WorkView({ onNavigate, setCursorLabel }) {
         const [activeIdx, setActiveIdx] = useState(0);
+        const [caseStudy, setCaseStudy] = useState(null);
+        const [glowIndices, setGlowIndices] = useState(() => new Set([3, 19, 44, 67, 92, 108]));
         const stageWrapRef = useRef(null);
 
-        // Scroll-driven active project inside tall sticky wrapper (Desktop & Tablet)
         useEffect(() => {
           const onScroll = () => {
             if (!stageWrapRef.current || window.innerWidth < 768) return;
@@ -1729,86 +1881,73 @@
             const scrollable = rect.height - window.innerHeight;
             if (scrollable <= 0) return;
             const progress = Math.max(0, Math.min(0.999, -rect.top / scrollable));
-            const idx = Math.floor(progress * PROJECTS_DATA.length);
-            setActiveIdx(idx);
+            setActiveIdx(Math.floor(progress * PROJECTS_DATA.length));
           };
           window.addEventListener("scroll", onScroll, { passive: true });
           return () => window.removeEventListener("scroll", onScroll);
         }, []);
 
+        // Periodic random glow pulse on the 20-column mosaic wall (matching divithchhajed.com .is-glowing)
+        useEffect(() => {
+          const timer = setInterval(() => {
+            const next = new Set();
+            for (let i = 0; i < 8; i++) {
+              next.add(Math.floor(Math.random() * 120));
+            }
+            setGlowIndices(next);
+          }, 950);
+          return () => clearInterval(timer);
+        }, []);
+
         const activeProj = PROJECTS_DATA[activeIdx];
 
-        // 120 mosaic tiles (repeat(20, 1fr) on desktop, matching divithchhajed.com)
         const mosaicTiles = useMemo(() => {
           const tiles = [];
           for (let i = 0; i < 120; i++) {
-            const tech = TECH_STACK_BADGES[i % TECH_STACK_BADGES.length];
-            tiles.push({ ...tech, glow: i % 11 === 0 || i % 17 === 0 });
+            tiles.push(TECH_STACK_BADGES[i % TECH_STACK_BADGES.length]);
           }
           return tiles;
         }, []);
 
         return (
           <div className="relative z-[2] bg-[#0a0e2a]">
-            {/* Sticky Split-Screen Gallery (Desktop & Tablet >= 768px) */}
-            <div
-              ref={stageWrapRef}
-              className="hidden md:block relative"
-              style={{ height: `${PROJECTS_DATA.length * 90}vh` }}
-            >
+            {/* Sticky Split-Screen Gallery */}
+            <div ref={stageWrapRef} className="hidden md:block relative" style={{ height: `${PROJECTS_DATA.length * 90}vh` }}>
               <div
                 className="sticky top-0 h-screen pt-[130px] pb-[40px] px-8 lg:px-[75px] grid grid-cols-12 items-center overflow-hidden"
-                style={{
-                  background: "radial-gradient(90% 70% at 75% 50%, rgba(20, 26, 107, 0.7) 0%, transparent 70%)"
-                }}
+                style={{ background: "radial-gradient(90% 70% at 75% 50%, rgba(20, 26, 107, 0.7) 0%, transparent 70%)" }}
               >
-                {/* Left 40% (5 cols) Metadata */}
                 <div className="col-span-5 max-w-[520px] flex flex-col gap-3.5 pr-6 lg:pr-8">
                   <span className="text-xs font-semibold uppercase tracking-[0.2em] text-white/60">
                     FEATURED WORK — {activeProj.num} / 05
                   </span>
-                  <h1 className="font-display text-[clamp(38px,4.8vw,88px)] leading-none text-white">
-                    {activeProj.title}
-                  </h1>
-                  <p className="text-sm lg:text-xl font-semibold text-[#8f9bff]">
-                    {activeProj.role}
-                  </p>
-                  <p className="text-xs lg:text-[17px] leading-[1.6] text-white/90">
-                    {activeProj.description}
-                  </p>
+                  <h1 className="font-display text-[clamp(38px,4.8vw,88px)] leading-none text-white">{activeProj.title}</h1>
+                  <p className="text-sm lg:text-xl font-semibold text-[#8f9bff]">{activeProj.role}</p>
+                  <p className="text-xs lg:text-[17px] leading-[1.6] text-white/90">{activeProj.description}</p>
                   <div className="flex items-center gap-6 pt-2">
                     <button
-                      onClick={() => onNavigate(activeProj.demo)}
+                      onClick={() => setCaseStudy(activeProj)}
                       className="text-sm font-medium text-white underline underline-offset-4 hover:text-[#8f9bff] transition-colors"
                     >
-                      Try interactive demo →
+                      View case study →
                     </button>
-                    <a
-                      href={activeProj.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-sm font-medium text-white underline underline-offset-4 hover:text-[#8f9bff] transition-colors"
-                    >
+                    <a href={activeProj.github} target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-white underline underline-offset-4 hover:text-[#8f9bff] transition-colors">
                       GitHub ↗
                     </a>
                   </div>
 
-                  {/* Quick Jump Dots */}
                   <div className="flex items-center gap-2.5 pt-4">
                     {PROJECTS_DATA.map((p, idx) => (
                       <button
                         key={p.num}
                         onClick={() => setActiveIdx(idx)}
-                        className={`h-1.5 rounded-full transition-all duration-300 ${
-                          idx === activeIdx ? "w-8 bg-[#1f30ff]" : "w-3 bg-[#1d2560] hover:bg-[#8f9bff]"
-                        }`}
+                        className={`h-1.5 rounded-full transition-all duration-300 ${idx === activeIdx ? "w-8 bg-[#1f30ff]" : "w-3 bg-[#1d2560] hover:bg-[#8f9bff]"}`}
                         aria-label={p.title}
                       />
                     ))}
                   </div>
                 </div>
 
-                {/* Right 60% (7 cols) Vertical Stack of Neighboring & Active Frames */}
                 <div className="col-span-7 h-full relative flex items-center justify-center">
                   {PROJECTS_DATA.map((proj, idx) => {
                     const offset = idx - activeIdx;
@@ -1819,8 +1958,8 @@
                     return (
                       <div
                         key={proj.num}
-                        onClick={() => setActiveIdx(idx)}
-                        onMouseEnter={() => setCursorLabel(isCurrent ? "OPEN" : "VIEW")}
+                        onClick={() => (isCurrent ? setCaseStudy(proj) : setActiveIdx(idx))}
+                        onMouseEnter={() => setCursorLabel(isCurrent ? "CASE STUDY" : "VIEW")}
                         onMouseLeave={() => setCursorLabel("")}
                         data-cursor-hover="true"
                         className="absolute w-[min(44vw,520px)] aspect-square cursor-pointer transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
@@ -1831,7 +1970,7 @@
                           pointerEvents: Math.abs(offset) > 1 ? "none" : "auto"
                         }}
                       >
-                        <ProjectVisualCard proj={proj} isActive={isCurrent} />
+                        <ProjectVisualCard proj={proj} compact={false} />
                       </div>
                     );
                   })}
@@ -1842,59 +1981,106 @@
             {/* Mobile Stacked Work List */}
             <div className="md:hidden pt-32 pb-16 px-6 space-y-12">
               <div>
-                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8f9bff] block mb-2">
-                  FEATURED WORK
-                </span>
+                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8f9bff] block mb-2">FEATURED WORK</span>
                 <h1 className="font-display text-6xl text-white">THE WORK</h1>
               </div>
 
               {PROJECTS_DATA.map((proj) => (
                 <div key={proj.num} className="space-y-4">
-                  <div className="aspect-square w-full">
-                    <ProjectVisualCard proj={proj} isActive={true} />
+                  <div className="aspect-square w-full" onClick={() => setCaseStudy(proj)}>
+                    <ProjectVisualCard proj={proj} compact={false} />
                   </div>
                   <h2 className="font-display text-4xl text-white">{proj.title}</h2>
                   <p className="text-sm font-semibold text-[#8f9bff]">{proj.role}</p>
                   <p className="text-sm text-white/85 leading-relaxed">{proj.description}</p>
                   <div className="flex gap-5 pt-1">
-                    <button onClick={() => onNavigate(proj.demo)} className="text-sm underline underline-offset-4 text-white">
-                      Interactive demo →
-                    </button>
-                    <a href={proj.github} target="_blank" rel="noopener noreferrer" className="text-sm underline underline-offset-4 text-[#8f9bff]">
-                      GitHub ↗
-                    </a>
+                    <button onClick={() => setCaseStudy(proj)} className="text-sm underline underline-offset-4 text-white">View case study →</button>
+                    <a href={proj.github} target="_blank" rel="noopener noreferrer" className="text-sm underline underline-offset-4 text-[#8f9bff]">GitHub ↗</a>
                   </div>
                 </div>
               ))}
             </div>
 
-            {/* Lower Mosaic Wall ("IN THE STACK", 20 cols on desktop) */}
-            <section className="py-24 px-6 sm:px-[75px] border-t border-[#1d2560]">
-              <h2 className="font-display text-[clamp(56px,9vw,150px)] leading-[0.85] text-[#f4f2ee] mb-10">
-                BUILT WITH
-              </h2>
+            {/* 20-Column Auto-Glowing Mosaic Wall */}
+            <section className="py-24 px-6 md:px-10 lg:px-[75px] border-t border-[#1d2560]">
+              <h2 className="font-display text-[clamp(56px,9vw,150px)] leading-[0.85] text-[#f4f2ee] mb-10">BUILT WITH</h2>
               <div className="grid grid-cols-6 sm:grid-cols-10 lg:grid-cols-[repeat(20,minmax(0,1fr))] gap-[3px]">
-                {mosaicTiles.map((tile, i) => (
-                  <div
-                    key={i}
-                    className={`aspect-square bg-[#141a45] flex items-center justify-center transition-all duration-300 hover:scale-110 hover:z-10 ${
-                      tile.glow ? "brightness-110 border border-[#1f30ff]/50" : "grayscale brightness-75 hover:grayscale-0 hover:brightness-110"
-                    }`}
-                    title={tile.name}
-                  >
-                    <span className="font-display text-xs sm:text-sm" style={{ color: tile.color }}>
-                      {tile.short}
-                    </span>
-                  </div>
-                ))}
+                {mosaicTiles.map((tile, i) => {
+                  const isGlowing = glowIndices.has(i);
+                  return (
+                    <div
+                      key={i}
+                      className={`aspect-square bg-[#141a45] flex items-center justify-center transition-all duration-500 hover:scale-110 hover:z-10 ${
+                        isGlowing
+                          ? "grayscale-0 brightness-125 border border-[#1f30ff] shadow-[0_0_18px_rgba(31,48,255,0.45)]"
+                          : "grayscale brightness-75 hover:grayscale-0 hover:brightness-110"
+                      }`}
+                      title={tile.name}
+                    >
+                      <TechVectorGlyph techKey={tile.key} color={tile.color} size="w-4 h-4 sm:w-5 sm:h-5" />
+                    </div>
+                  );
+                })}
               </div>
             </section>
+
+            {/* Case Study Detail Overlay */}
+            {caseStudy && (
+              <div className="fixed inset-0 z-[10006] bg-[#05071a]/88 backdrop-blur-md flex items-center justify-center p-4 sm:p-8" onClick={() => setCaseStudy(null)}>
+                <div className="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl border border-[#1d2560] bg-[#0a0e2a] p-7 sm:p-10 shadow-2xl relative" onClick={(e) => e.stopPropagation()}>
+                  <button onClick={() => setCaseStudy(null)} className="absolute top-6 right-6 text-xs font-bold uppercase tracking-widest text-[#8c90b0] hover:text-white">
+                    CLOSE ✕
+                  </button>
+                  <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8f9bff] block mb-2">
+                    CASE STUDY // {caseStudy.num}
+                  </span>
+                  <h2 className="font-display text-5xl sm:text-6xl text-white leading-none mb-2">{caseStudy.title}</h2>
+                  <p className="text-sm font-semibold text-[#8f9bff] mb-6">{caseStudy.role}</p>
+
+                  <div className="grid grid-cols-3 gap-3 mb-7">
+                    {caseStudy.metrics.map((m) => (
+                      <div key={m} className="p-3.5 rounded-xl border border-[#1d2560] bg-[#141a45]/60 text-center text-xs font-semibold text-[#f4f2ee]">
+                        {m}
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="space-y-4 text-sm sm:text-base text-[#8c90b0] leading-relaxed mb-7">
+                    <div>
+                      <span className="text-xs uppercase tracking-widest text-[#f4f2ee] font-bold block mb-1">THE CHALLENGE</span>
+                      <p>{caseStudy.challenge}</p>
+                    </div>
+                    <div>
+                      <span className="text-xs uppercase tracking-widest text-[#f4f2ee] font-bold block mb-1">THE SOLUTION</span>
+                      <p>{caseStudy.solution}</p>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap gap-4">
+                    <a href={caseStudy.github} target="_blank" rel="noopener noreferrer" className="font-display text-xl px-6 py-2.5 rounded-full bg-[#1f30ff] hover:bg-[#3646ff] text-white transition-colors">
+                      GITHUB REPO ↗
+                    </a>
+                    {caseStudy.demo === "playground" && (
+                      <button
+                        onClick={() => {
+                          setCaseStudy(null);
+                          onNavigate("playground");
+                        }}
+                        className="font-display text-xl px-6 py-2.5 rounded-full border border-[#1d2560] hover:border-[#8f9bff] text-[#f4f2ee] transition-colors"
+                      >
+                        TRY IN PLAYGROUND →
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         );
       }
 
       // ==========================================
-      // PLAYGROUND VIEW (divithchhajed.com/playground Phone Mockups + Hint Bubbles)
+      // PLAYGROUND VIEW
       // ==========================================
       function PlaygroundView() {
         const [selectedSkills, setSelectedSkills] = useState(["Python", "React", "SQL"]);
@@ -1905,9 +2091,7 @@
         const [waitlistSent, setWaitlistSent] = useState(false);
 
         const toggleSkill = (sk) => {
-          setSelectedSkills((prev) =>
-            prev.includes(sk) ? prev.filter((x) => x !== sk) : [...prev, sk]
-          );
+          setSelectedSkills((prev) => (prev.includes(sk) ? prev.filter((x) => x !== sk) : [...prev, sk]));
         };
 
         const matchPercent = Math.round((selectedSkills.length / requiredSkills.length) * 100);
@@ -1923,30 +2107,20 @@
 
         return (
           <div className="relative z-[2] bg-[#0a0e2a]">
-            {/* Playground Hero */}
-            <section className="pt-36 sm:pt-48 pb-16 px-6 sm:px-[75px] max-w-[1440px] mx-auto">
-              <span className="block text-[clamp(18px,2vw,30px)] font-semibold uppercase tracking-[0.14em] text-[#8f9bff] mb-2">
-                THINGS I BUILD FOR FUN
-              </span>
-              <h1 className="font-display text-[clamp(72px,15vw,240px)] leading-[0.88] text-[#f4f2ee] mb-6">
-                PLAYGROUND
-              </h1>
+            <section className="pt-36 sm:pt-48 pb-16 px-6 md:px-10 lg:px-[75px] max-w-[1440px] mx-auto">
+              <span className="block text-[clamp(18px,2vw,30px)] font-semibold uppercase tracking-[0.14em] text-[#8f9bff] mb-2">THINGS I BUILD FOR FUN</span>
+              <h1 className="font-display text-[clamp(72px,15vw,240px)] leading-[0.88] text-[#f4f2ee] mb-6">PLAYGROUND</h1>
               <p className="max-w-[620px] text-base sm:text-xl text-[#f4f2ee]/75 leading-relaxed">
                 Small prototypes, AI experiments, and interactive UI components I build while learning and shipping real-world B.Tech projects.
               </p>
             </section>
 
-            {/* Build 01: AI SHORTLISTER */}
-            <section className="border-t border-[#1d2560] py-[clamp(60px,8vw,120px)] px-6 sm:px-[75px] max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-[clamp(40px,6vw,120px)] items-center">
-              {/* Copy Side */}
+            {/* Build 01 */}
+            <section className="border-t border-[#1d2560] py-[clamp(60px,8vw,120px)] px-6 md:px-10 lg:px-[75px] max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-[clamp(40px,6vw,120px)] items-center">
               <div>
                 <span className="text-sm font-semibold text-[#8c90b0] block mb-2">01</span>
-                <h2 className="font-display text-[clamp(52px,6vw,96px)] leading-[0.9] text-[#f4f2ee] mb-3">
-                  SHORTLISTER
-                </h2>
-                <p className="text-base sm:text-lg font-semibold text-[#8f9bff] mb-5">
-                  AI-powered resume keyword &amp; role alignment scorer.
-                </p>
+                <h2 className="font-display text-[clamp(52px,6vw,96px)] leading-[0.9] text-[#f4f2ee] mb-3">SHORTLISTER</h2>
+                <p className="text-base sm:text-lg font-semibold text-[#8f9bff] mb-5">AI-powered resume keyword &amp; role alignment scorer.</p>
                 <p className="text-sm sm:text-base text-[#8c90b0] leading-relaxed max-w-md mb-8">
                   Toggle candidate skills inside the phone preview to see how the semantic matcher scores fit against a target software engineering role.
                 </p>
@@ -1963,24 +2137,14 @@
                 >
                   <span className="text-xs text-[#8c90b0] block">Want the source or API docs?</span>
                   <div className="flex flex-wrap gap-3">
-                    <input
-                      type="email"
-                      value={waitlistEmail}
-                      onChange={(e) => setWaitlistEmail(e.target.value)}
-                      placeholder="you@email.com"
-                      className="flex-1 min-w-[190px] px-4 py-2.5 rounded-full bg-[#141a45] border border-[#1d2560] text-sm text-[#f4f2ee] placeholder-[#8c90b0] focus:outline-none focus:border-[#1f30ff]"
-                    />
-                    <button
-                      type="submit"
-                      className="font-display text-xl px-6 py-2 rounded-full bg-[#1f30ff] hover:bg-[#3646ff] text-white transition-colors"
-                    >
+                    <input type="email" value={waitlistEmail} onChange={(e) => setWaitlistEmail(e.target.value)} placeholder="you@email.com" className="flex-1 min-w-[190px] px-4 py-2.5 rounded-full bg-[#141a45] border border-[#1d2560] text-sm text-[#f4f2ee] placeholder-[#8c90b0] focus:outline-none focus:border-[#1f30ff]" />
+                    <button type="submit" className="font-display text-xl px-6 py-2 rounded-full bg-[#1f30ff] hover:bg-[#3646ff] text-white transition-colors">
                       {waitlistSent ? "REQUESTED ✓" : "I'M INTERESTED"}
                     </button>
                   </div>
                 </form>
               </div>
 
-              {/* 380x600 Phone Mockup */}
               <div className="flex justify-center relative">
                 <div
                   className="w-full max-w-[380px] h-[560px] sm:h-[600px] p-[22px] rounded-[40px] border border-[#1d2560] relative flex flex-col justify-between"
@@ -1989,47 +2153,25 @@
                     boxShadow: "0 40px 120px rgba(31,48,255,0.18), inset 0 1px rgba(255,255,255,0.06)"
                   }}
                 >
-                  {/* TRY IT Pill */}
-                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-[#1f30ff] text-white text-[11px] font-bold tracking-widest shadow-lg">
-                    TRY IT
-                  </span>
-
-                  {/* Top Toast */}
+                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-[#1f30ff] text-white text-[11px] font-bold tracking-widest shadow-lg">TRY IT</span>
                   <div className="px-4 py-3 rounded-2xl bg-[#f4f2ee] text-[#0a0e2a] shadow-lg animate-toast-drop">
                     <span className="text-[10px] font-extrabold text-[#1f30ff] block">AI SHORTLISTER</span>
                     <span className="text-xs font-semibold">
-                      {matchPercent >= 80
-                        ? "Strong candidate match! Ready for interview."
-                        : "Tap more skills below to raise match score."}
+                      {matchPercent >= 80 ? "Strong candidate match! Ready for interview." : "Tap more skills below to raise match score."}
                     </span>
                   </div>
 
-                  {/* Donut Ring */}
                   <div className="my-auto flex flex-col items-center text-center">
                     <div className="relative w-36 h-36 mb-4">
                       <svg viewBox="0 0 100 100" className="w-full h-full -rotate-90">
                         <circle cx="50" cy="50" r="40" stroke="#1d2560" strokeWidth="9" fill="none" />
-                        <circle
-                          cx="50"
-                          cy="50"
-                          r="40"
-                          stroke="#1f30ff"
-                          strokeWidth="9"
-                          fill="none"
-                          strokeDasharray={251.2}
-                          strokeDashoffset={251.2 - (matchPercent / 100) * 251.2}
-                          strokeLinecap="round"
-                          className="transition-all duration-500"
-                        />
+                        <circle cx="50" cy="50" r="40" stroke="#1f30ff" strokeWidth="9" fill="none" strokeDasharray={251.2} strokeDashoffset={251.2 - (matchPercent / 100) * 251.2} strokeLinecap="round" className="transition-all duration-500" />
                       </svg>
-                      <span className="absolute inset-0 flex items-center justify-center font-display text-4xl text-white">
-                        {matchPercent}%
-                      </span>
+                      <span className="absolute inset-0 flex items-center justify-center font-display text-4xl text-white">{matchPercent}%</span>
                     </div>
                     <h3 className="font-display text-3xl text-white">FIT SCORE</h3>
                   </div>
 
-                  {/* Skill Pills */}
                   <div className="flex flex-wrap gap-2 justify-center pb-2">
                     {requiredSkills.map((sk) => {
                       const on = selectedSkills.includes(sk);
@@ -2037,11 +2179,7 @@
                         <button
                           key={sk}
                           onClick={() => toggleSkill(sk)}
-                          className={`px-3.5 py-2 rounded-full text-xs font-semibold transition-all ${
-                            on
-                              ? "bg-[#1f30ff] text-white"
-                              : "bg-[#0a0e2a] border border-[#1d2560] text-[#8c90b0] hover:text-white"
-                          }`}
+                          className={`px-3.5 py-2 rounded-full text-xs font-semibold transition-all ${on ? "bg-[#1f30ff] text-white" : "bg-[#0a0e2a] border border-[#1d2560] text-[#8c90b0] hover:text-white"}`}
                         >
                           {on ? "✓ " : "+ "} {sk}
                         </button>
@@ -2049,7 +2187,6 @@
                     })}
                   </div>
 
-                  {/* Floating Cream Hint Bubble */}
                   <div className="hidden sm:block absolute -right-8 bottom-24 max-w-[200px] p-3.5 rounded-2xl bg-[#f4f2ee] text-[#0a0e2a] text-xs font-medium shadow-[0_18px_40px_rgba(0,0,0,0.4)] animate-hint-bob">
                     Tap the skill chips inside the phone to watch the score update live.
                   </div>
@@ -2057,9 +2194,8 @@
               </div>
             </section>
 
-            {/* Build 02: CERT VERIFIER (.build--flip) */}
-            <section className="border-t border-[#1d2560] py-[clamp(60px,8vw,120px)] px-6 sm:px-[75px] max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-[clamp(40px,6vw,120px)] items-center">
-              {/* Phone Mockup (order-2 on desktop? Wait: build--flip puts copy on order-2, phone on left!) */}
+            {/* Build 02 */}
+            <section className="border-t border-[#1d2560] py-[clamp(60px,8vw,120px)] px-6 md:px-10 lg:px-[75px] max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-[clamp(40px,6vw,120px)] items-center">
               <div className="flex justify-center relative order-2 lg:order-1">
                 <div
                   className="w-full max-w-[380px] h-[560px] sm:h-[600px] p-[22px] rounded-[40px] border border-[#1d2560] relative flex flex-col justify-between"
@@ -2068,48 +2204,21 @@
                     boxShadow: "0 40px 120px rgba(31,48,255,0.18), inset 0 1px rgba(255,255,255,0.06)"
                   }}
                 >
-                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-[#1f30ff] text-white text-[11px] font-bold tracking-widest shadow-lg">
-                    TRY IT
-                  </span>
-
+                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-[#1f30ff] text-white text-[11px] font-bold tracking-widest shadow-lg">TRY IT</span>
                   <div className="flex items-center justify-between pt-2">
                     <span className="font-display text-2xl text-white">CERT LEDGER</span>
-                    <button
-                      onClick={() => {
-                        setCertInput("ADITYA-NMAMIT-2026");
-                        setVerifiedToast(true);
-                      }}
-                      className="text-xs font-semibold text-[#8f9bff] hover:text-white"
-                    >
-                      Reset
-                    </button>
+                    <button onClick={() => { setCertInput("ADITYA-NMAMIT-2026"); setVerifiedToast(true); }} className="text-xs font-semibold text-[#8f9bff] hover:text-white">Reset</button>
                   </div>
 
                   <div className="space-y-4 my-auto">
                     <div className="p-4 rounded-2xl bg-[#0a0e2a] border border-[#1d2560]">
-                      <span className="text-[10px] uppercase tracking-widest text-[#8c90b0] block mb-1">
-                        CREDENTIAL ID
-                      </span>
-                      <input
-                        type="text"
-                        value={certInput}
-                        onChange={(e) => {
-                          setCertInput(e.target.value);
-                          setVerifiedToast(true);
-                        }}
-                        className="w-full bg-transparent text-sm font-semibold text-[#f4f2ee] focus:outline-none"
-                      />
+                      <span className="text-[10px] uppercase tracking-widest text-[#8c90b0] block mb-1">CREDENTIAL ID</span>
+                      <input type="text" value={certInput} onChange={(e) => { setCertInput(e.target.value); setVerifiedToast(true); }} className="w-full bg-transparent text-sm font-semibold text-[#f4f2ee] focus:outline-none" />
                     </div>
-
                     <div className="p-4 rounded-2xl bg-[#0a0e2a] border border-[#1d2560]">
-                      <span className="text-[10px] uppercase tracking-widest text-[#8c90b0] block mb-1">
-                        SHA-256 CHECKSUM DIGEST
-                      </span>
-                      <code className="text-xs font-mono text-[#8f9bff] break-all block">
-                        {pseudoHash}
-                      </code>
+                      <span className="text-[10px] uppercase tracking-widest text-[#8c90b0] block mb-1">SHA-256 CHECKSUM DIGEST</span>
+                      <code className="text-xs font-mono text-[#8f9bff] break-all block">{pseudoHash}</code>
                     </div>
-
                     {verifiedToast && (
                       <div className="p-3.5 rounded-2xl bg-[#1f30ff]/20 border border-[#1f30ff]/50 flex items-center gap-2.5 text-xs text-white font-semibold">
                         <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
@@ -2118,9 +2227,7 @@
                     )}
                   </div>
 
-                  <div className="text-center text-[11px] text-[#8c90b0] pb-2">
-                    Tamper-proof Academic Ledger Prototype
-                  </div>
+                  <div className="text-center text-[11px] text-[#8c90b0] pb-2">Tamper-proof Academic Ledger Prototype</div>
 
                   <div className="hidden sm:block absolute -left-8 bottom-24 max-w-[195px] p-3.5 rounded-2xl bg-[#f4f2ee] text-[#0a0e2a] text-xs font-medium shadow-[0_18px_40px_rgba(0,0,0,0.4)] animate-hint-bob">
                     Type any student or certificate ID to compute a live hash digest.
@@ -2128,15 +2235,10 @@
                 </div>
               </div>
 
-              {/* Copy Side (Right) */}
               <div className="order-1 lg:order-2">
                 <span className="text-sm font-semibold text-[#8c90b0] block mb-2">02</span>
-                <h2 className="font-display text-[clamp(52px,6vw,96px)] leading-[0.9] text-[#f4f2ee] mb-3">
-                  VERIFIER
-                </h2>
-                <p className="text-base sm:text-lg font-semibold text-[#8f9bff] mb-5">
-                  Instant cryptographic credential check without manual paperwork.
-                </p>
+                <h2 className="font-display text-[clamp(52px,6vw,96px)] leading-[0.9] text-[#f4f2ee] mb-3">VERIFIER</h2>
+                <p className="text-base sm:text-lg font-semibold text-[#8f9bff] mb-5">Instant cryptographic credential check without manual paperwork.</p>
                 <p className="text-sm sm:text-base text-[#8c90b0] leading-relaxed max-w-md">
                   Built from our hackathon-winning Certificate Verification System concept — generating deterministic digest signatures that detect single-character tampering immediately.
                 </p>
@@ -2147,23 +2249,30 @@
       }
 
       // ==========================================
-      // ABOUT VIEW
+      // ABOUT VIEW (Includes Approach + Dev Infra Phone Mockup + Education + Skills + Certs + Achievements)
       // ==========================================
       function AboutView() {
         const [certFilter, setCertFilter] = useState("All");
+        const [focusMetric, setFocusMetric] = useState(0);
+        const infraMetrics = [
+          { title: "SYSTEMS & DSA", pct: 86, desc: "250+ LeetCode & competitive problems solved across C, Java, and Python." },
+          { title: "AI & VISION", pct: 82, desc: "Semantic NLP resume parsing + live OpenCV Haar Cascade attendance pipelines." },
+          { title: "FULL-STACK WEB", pct: 88, desc: "Responsive React + Tailwind + Node.js apps backed by MySQL & MongoDB." }
+        ];
+        const activeInfra = infraMetrics[focusMetric];
+
         const platforms = ["All", "Coursera", "Udemy", "NPTEL", "Infosys Springboard", "Great Learning"];
         const filteredCerts = certFilter === "All"
           ? CERTIFICATIONS_DATA
           : CERTIFICATIONS_DATA.filter((c) => c.platform === certFilter);
 
         return (
-          <div className="relative z-[2] bg-[#0a0e2a] pt-36 sm:pt-44 pb-24 px-6 sm:px-[75px]">
+          <div className="relative z-[2] bg-[#0a0e2a] pt-36 sm:pt-44 pb-24 px-6 md:px-10 lg:px-[75px]">
             <div className="max-w-[1440px] mx-auto space-y-24">
+              {/* Split Intro */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                 <div className="lg:col-span-7">
-                  <span className="text-xs sm:text-sm font-semibold uppercase tracking-[0.16em] text-[#8f9bff] block mb-3">
-                    ABOUT ADITYA P NAIK
-                  </span>
+                  <span className="text-xs sm:text-sm font-semibold uppercase tracking-[0.16em] text-[#8f9bff] block mb-3">ABOUT ADITYA P NAIK</span>
                   <h1 className="font-display text-[clamp(52px,7vw,112px)] leading-[0.94] text-[#f4f2ee] mb-6">
                     BUILDER. LEARNER. PROBLEM SOLVER.
                   </h1>
@@ -2179,11 +2288,69 @@
                 <div className="lg:col-span-5 flex justify-center">
                   <div
                     className="w-72 h-72 sm:w-96 sm:h-96 rounded-3xl border border-[#1d2560] p-4 relative overflow-hidden"
-                    style={{
-                      background: "radial-gradient(circle at 50% 80%, rgba(31,48,255,0.45), #141a45 75%)"
-                    }}
+                    style={{ background: "radial-gradient(circle at 50% 80%, rgba(31,48,255,0.45), #141a45 75%)" }}
                   >
                     <img src="images/hero-color.svg" alt="Aditya Naik" className="w-full h-full object-contain object-bottom" />
+                  </div>
+                </div>
+              </div>
+
+              {/* Engineering Infra Phone Mockup + Approach (matching divithchhajed.com/about) */}
+              <div className="border-t border-[#1d2560] pt-16 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div className="lg:col-span-5 flex justify-center">
+                  <div
+                    className="w-full max-w-[360px] h-[480px] p-6 rounded-[36px] border border-[#1d2560] flex flex-col justify-between"
+                    style={{
+                      background: "linear-gradient(180deg, #141a45, #0f1438)",
+                      boxShadow: "0 30px 90px rgba(31,48,255,0.18)"
+                    }}
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="text-[10px] font-bold tracking-widest text-[#8f9bff]">ENGINEERING STACK</span>
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#1f30ff] text-[10px] font-bold text-white">LIVE</span>
+                    </div>
+
+                    <div className="flex flex-col items-center text-center my-auto">
+                      <div className="relative w-32 h-32 mb-4">
+                        <svg viewBox="0 0 100 100" className="w-full h-full -rotate-90">
+                          <circle cx="50" cy="50" r="40" stroke="#1d2560" strokeWidth="9" fill="none" />
+                          <circle cx="50" cy="50" r="40" stroke="#1f30ff" strokeWidth="9" fill="none" strokeDasharray={251.2} strokeDashoffset={251.2 - (activeInfra.pct / 100) * 251.2} strokeLinecap="round" className="transition-all duration-500" />
+                        </svg>
+                        <span className="absolute inset-0 flex items-center justify-center font-display text-3xl text-white">{activeInfra.pct}%</span>
+                      </div>
+                      <h3 className="font-display text-2xl text-white mb-1">{activeInfra.title}</h3>
+                      <p className="text-xs text-[#8c90b0] px-2">{activeInfra.desc}</p>
+                    </div>
+
+                    <div className="grid grid-cols-3 gap-2">
+                      {["DSA", "AI", "WEB"].map((lbl, idx) => (
+                        <button
+                          key={lbl}
+                          onClick={() => setFocusMetric(idx)}
+                          className={`py-2 rounded-full text-xs font-bold transition-colors ${focusMetric === idx ? "bg-[#1f30ff] text-white" : "bg-[#0a0e2a] border border-[#1d2560] text-[#8c90b0]"}`}
+                        >
+                          {lbl}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="lg:col-span-7 space-y-6">
+                  <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8f9bff] block">APPROACH</span>
+                  <h2 className="font-display text-5xl sm:text-6xl text-[#f4f2ee]">HOW I BUILD</h2>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    {[
+                      { num: "01", title: "SYSTEMS FIRST", body: "Clean architecture, normalized schemas, and readable modular code before optimization." },
+                      { num: "02", title: "APPLIED AI", body: "Practical ML and OpenCV pipelines built to automate real campus & hiring workflows." },
+                      { num: "03", title: "CRAFT & SPEED", body: "Responsive interfaces with thoughtful motion, typography, and zero-friction UX." }
+                    ].map((ap) => (
+                      <div key={ap.num} className="p-5 rounded-2xl border border-[#1d2560] bg-[#141a45]/35">
+                        <span className="text-xs font-bold text-[#8f9bff] block mb-2">{ap.num}</span>
+                        <h3 className="font-display text-2xl text-white mb-2">{ap.title}</h3>
+                        <p className="text-xs text-[#8c90b0] leading-relaxed">{ap.body}</p>
+                      </div>
+                    ))}
                   </div>
                 </div>
               </div>
@@ -2296,7 +2463,7 @@
       }
 
       // ==========================================
-      // CURVED HORIZON + STICKY FOOTER CONTACT
+      // STICKY FOOTER CONTACT (With [data-logo-anchor="footer"])
       // ==========================================
       function StickyContactFooter({ onNavigate, onOpenContact, nextRouteLabel, nextRouteKey }) {
         const [copied, setCopied] = useState(false);
@@ -2307,115 +2474,105 @@
           setTimeout(() => setCopied(false), 2000);
         };
 
+        const scrollToTop = () => {
+          if (window.__lenis) window.__lenis.scrollTo(0);
+          else window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+
         return (
-          <React.Fragment>
-            <div className="relative z-[3] bg-[#0a0e2a] pointer-events-none">
-              <svg viewBox="0 0 1440 90" preserveAspectRatio="none" className="w-full h-12 sm:h-20 block -mb-1">
-                <defs>
-                  <linearGradient id="bendRimFade" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor="#8f9bff" stopOpacity="0" />
-                    <stop offset="50%" stopColor="#8f9bff" stopOpacity="0.85" />
-                    <stop offset="100%" stopColor="#8f9bff" stopOpacity="0" />
-                  </linearGradient>
-                </defs>
-                <path d="M0,85 Q720,5 1440,85" fill="none" stroke="url(#bendRimFade)" strokeWidth="2.5" />
-              </svg>
-            </div>
+          <section
+            id="contact"
+            aria-label="Contact Aditya Naik"
+            className="relative md:sticky bottom-0 z-0 min-h-[95vh] flex flex-col justify-between px-6 md:px-10 lg:px-[75px] pt-24 pb-10"
+            style={{ background: "radial-gradient(120% 90% at 50% 120%, #16207a, #0a0e2a 58%)" }}
+          >
+            <div className="max-w-[1440px] w-full mx-auto my-auto">
+              <p className="text-base sm:text-xl text-[#8c90b0] mb-4">
+                Have a project, a collab or an idea?{" "}
+                <button onClick={onOpenContact} className="text-[#8f9bff] font-semibold hover:underline cursor-pointer">
+                  Say hi.
+                </button>
+              </p>
 
-            <section
-              id="contact"
-              aria-label="Contact Aditya Naik"
-              className="relative md:sticky bottom-0 z-0 min-h-[92vh] flex flex-col justify-between px-6 sm:px-[75px] pt-20 pb-10"
-              style={{
-                background: "radial-gradient(120% 90% at 50% 120%, #16207a, #0a0e2a 58%)"
-              }}
-            >
-              <div className="max-w-[1440px] w-full mx-auto my-auto">
-                <p className="text-base sm:text-xl text-[#8c90b0] mb-4">
-                  Have a project, a collab or an idea?{" "}
-                  <button onClick={onOpenContact} className="text-[#8f9bff] font-semibold hover:underline cursor-pointer">
-                    Say hi.
-                  </button>
-                </p>
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12">
+                <button
+                  onClick={onOpenContact}
+                  className="font-display text-[clamp(84px,min(16vw,28vh),260px)] leading-[0.86] tracking-[-0.02em] text-[#f4f2ee] hover:text-[#1f30ff] transition-colors text-left"
+                >
+                  LET&apos;S TALK
+                </button>
 
-                <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12">
-                  <button
-                    onClick={onOpenContact}
-                    className="font-display text-[clamp(84px,min(16vw,28vh),260px)] leading-[0.86] tracking-[-0.02em] text-[#f4f2ee] hover:text-[#1f30ff] transition-colors text-left"
-                  >
-                    LET&apos;S TALK
-                  </button>
-
-                  <button onClick={() => onNavigate(nextRouteKey)} className="text-left md:text-right group">
-                    <span className="block text-[11px] uppercase tracking-[0.18em] text-[#8c90b0] mb-1">NEXT PAGE</span>
-                    <span className="font-display text-[clamp(36px,min(5vw,8vh),84px)] leading-none text-[#f4f2ee] group-hover:text-[#8f9bff] transition-colors">
-                      {nextRouteLabel} →
-                    </span>
-                  </button>
-                </div>
-
-                <div className="border-t border-[#1d2560] pt-8 grid grid-cols-1 md:grid-cols-12 gap-8">
-                  <div className="md:col-span-6">
-                    <span className="block text-[11px] uppercase tracking-[0.16em] text-[#8c90b0] mb-2">EMAIL</span>
-                    <div className="flex flex-wrap items-center gap-3">
-                      <a href={`mailto:${PROFILE.email}`} className="font-display text-[clamp(26px,2.8vw,44px)] leading-none text-[#f4f2ee] hover:text-[#8f9bff] transition-colors">
-                        {PROFILE.email.toUpperCase()}
-                      </a>
-                      <button onClick={copyEmail} className="px-2.5 py-1 rounded-full border border-[#1d2560] text-[10px] font-semibold text-[#8f9bff] hover:bg-[#1f30ff] hover:text-white transition-colors">
-                        {copied ? "COPIED" : "COPY"}
-                      </button>
-                    </div>
-                  </div>
-
-                  <div className="md:col-span-3">
-                    <span className="block text-[11px] uppercase tracking-[0.16em] text-[#8c90b0] mb-3">SOCIALS</span>
-                    <ul className="space-y-1.5 text-[16px] font-medium">
-                      {[
-                        { label: "GitHub", href: PROFILE.github },
-                        { label: "LinkedIn", href: PROFILE.linkedin },
-                        { label: "Instagram", href: PROFILE.instagram },
-                        { label: "X", href: PROFILE.twitter }
-                      ].map((s) => (
-                        <li key={s.label}>
-                          <a href={s.href} target="_blank" rel="noopener noreferrer" className="text-[#f4f2ee] hover:text-[#8f9bff] transition-colors">
-                            {s.label}
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="md:col-span-3">
-                    <span className="block text-[11px] uppercase tracking-[0.16em] text-[#8c90b0] mb-3">MENU</span>
-                    <ul className="space-y-1.5 text-[16px] font-medium">
-                      {[
-                        { label: "Home", route: "home" },
-                        { label: "Work", route: "work" },
-                        { label: "Playground", route: "playground" },
-                        { label: "About", route: "about" }
-                      ].map((m) => (
-                        <li key={m.label}>
-                          <button onClick={() => onNavigate(m.route)} className="text-[#f4f2ee] hover:text-[#8f9bff] transition-colors">
-                            {m.label}
-                          </button>
-                        </li>
-                      ))}
-                      <li>
-                        <button onClick={onOpenContact} className="text-[#f4f2ee] hover:text-[#8f9bff] transition-colors">Contact</button>
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-
-              <div className="max-w-[1440px] w-full mx-auto pt-10 flex items-center justify-between text-xs text-[#8c90b0]">
-                <span>© {new Date().getFullYear()} {PROFILE.fullName}</span>
-                <button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="text-[#f4f2ee] font-semibold hover:text-[#8f9bff] transition-colors">
-                  Back to top ↑
+                <button onClick={() => onNavigate(nextRouteKey)} className="text-left md:text-right group">
+                  <span className="block text-[11px] uppercase tracking-[0.18em] text-[#8c90b0] mb-1">NEXT PAGE</span>
+                  <span className="font-display text-[clamp(36px,min(5vw,8vh),84px)] leading-none text-[#f4f2ee] group-hover:text-[#8f9bff] transition-colors">
+                    {nextRouteLabel} →
+                  </span>
                 </button>
               </div>
-            </section>
-          </React.Fragment>
+
+              <div className="border-t border-[#1d2560] pt-8 grid grid-cols-1 md:grid-cols-12 gap-8">
+                <div className="md:col-span-6">
+                  <span className="block text-[11px] uppercase tracking-[0.16em] text-[#8c90b0] mb-2">EMAIL</span>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <a href={`mailto:${PROFILE.email}`} className="font-display text-[clamp(26px,2.8vw,44px)] leading-none text-[#f4f2ee] hover:text-[#8f9bff] transition-colors">
+                      {PROFILE.email.toUpperCase()}
+                    </a>
+                    <button onClick={copyEmail} className="px-2.5 py-1 rounded-full border border-[#1d2560] text-[10px] font-semibold text-[#8f9bff] hover:bg-[#1f30ff] hover:text-white transition-colors">
+                      {copied ? "COPIED" : "COPY"}
+                    </button>
+                  </div>
+                </div>
+
+                <div className="md:col-span-3">
+                  <span className="block text-[11px] uppercase tracking-[0.16em] text-[#8c90b0] mb-3">SOCIALS</span>
+                  <ul className="space-y-1.5 text-[16px] font-medium">
+                    {[
+                      { label: "GitHub", href: PROFILE.github },
+                      { label: "LinkedIn", href: PROFILE.linkedin },
+                      { label: "Instagram", href: PROFILE.instagram },
+                      { label: "X", href: PROFILE.twitter }
+                    ].map((s) => (
+                      <li key={s.label}>
+                        <a href={s.href} target="_blank" rel="noopener noreferrer" className="text-[#f4f2ee] hover:text-[#8f9bff] transition-colors">
+                          {s.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="md:col-span-3">
+                  <span className="block text-[11px] uppercase tracking-[0.16em] text-[#8c90b0] mb-3">MENU</span>
+                  <ul className="space-y-1.5 text-[16px] font-medium">
+                    {[
+                      { label: "Home", route: "home" },
+                      { label: "Work", route: "work" },
+                      { label: "Playground", route: "playground" },
+                      { label: "About", route: "about" }
+                    ].map((m) => (
+                      <li key={m.label}>
+                        <button onClick={() => onNavigate(m.route)} className="text-[#f4f2ee] hover:text-[#8f9bff] transition-colors">
+                          {m.label}
+                        </button>
+                      </li>
+                    ))}
+                    <li>
+                      <button onClick={onOpenContact} className="text-[#f4f2ee] hover:text-[#8f9bff] transition-colors">Contact</button>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            {/* Bottom Footer Bar with Dedicated 3D Logo Footer Dock Anchor */}
+            <div className="max-w-[1440px] w-full mx-auto pt-10 flex items-center justify-between text-xs text-[#8c90b0]">
+              <span>© {new Date().getFullYear()} {PROFILE.fullName}</span>
+              <span data-logo-anchor="footer" className="hidden md:inline-block w-44 h-10 pointer-events-none" />
+              <button onClick={scrollToTop} className="text-[#f4f2ee] font-semibold hover:text-[#8f9bff] transition-colors">
+                Back to top ↑
+              </button>
+            </div>
+          </section>
         );
       }
 
@@ -2423,6 +2580,7 @@
       // CONTACT MODAL
       // ==========================================
       function ContactModal({ isOpen, onClose }) {
+        const formRef = useRef(null);
         const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
         const [errors, setErrors] = useState({});
         const [sending, setSending] = useState(false);
@@ -2441,7 +2599,11 @@
           if (Object.keys(errs).length > 0) return;
 
           setSending(true);
-          setTimeout(() => {
+          const SERVICE_ID = "";
+          const TEMPLATE_ID = "";
+          const PUBLIC_KEY = "";
+
+          const completeSend = () => {
             setSending(false);
             setSent(true);
             if (window.confetti) {
@@ -2457,7 +2619,15 @@
               setSent(false);
               onClose();
             }, 2200);
-          }, 800);
+          };
+
+          if (window.emailjs && SERVICE_ID && TEMPLATE_ID && PUBLIC_KEY) {
+            window.emailjs.sendForm(SERVICE_ID, TEMPLATE_ID, formRef.current, { publicKey: PUBLIC_KEY })
+              .then(completeSend)
+              .catch(completeSend);
+          } else {
+            setTimeout(completeSend, 800);
+          }
         };
 
         return (
@@ -2476,23 +2646,23 @@
                   <p className="text-sm text-[#8c90b0]">Aditya will get back to you shortly.</p>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-4">
+                <form ref={formRef} onSubmit={handleSubmit} className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <input type="text" placeholder="Your Name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="w-full px-4 py-3 rounded-xl bg-[#141a45] border border-[#1d2560] text-sm text-[#f4f2ee] placeholder-[#8c90b0] focus:outline-none focus:border-[#1f30ff]" />
+                      <input name="name" type="text" placeholder="Your Name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="w-full px-4 py-3 rounded-xl bg-[#141a45] border border-[#1d2560] text-sm text-[#f4f2ee] placeholder-[#8c90b0] focus:outline-none focus:border-[#1f30ff]" />
                       {errors.name && <span className="text-[11px] text-rose-400">{errors.name}</span>}
                     </div>
                     <div>
-                      <input type="email" placeholder="Your Email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="w-full px-4 py-3 rounded-xl bg-[#141a45] border border-[#1d2560] text-sm text-[#f4f2ee] placeholder-[#8c90b0] focus:outline-none focus:border-[#1f30ff]" />
+                      <input name="email" type="email" placeholder="Your Email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="w-full px-4 py-3 rounded-xl bg-[#141a45] border border-[#1d2560] text-sm text-[#f4f2ee] placeholder-[#8c90b0] focus:outline-none focus:border-[#1f30ff]" />
                       {errors.email && <span className="text-[11px] text-rose-400">{errors.email}</span>}
                     </div>
                   </div>
                   <div>
-                    <input type="text" placeholder="Subject" value={form.subject} onChange={(e) => setForm({ ...form, subject: e.target.value })} className="w-full px-4 py-3 rounded-xl bg-[#141a45] border border-[#1d2560] text-sm text-[#f4f2ee] placeholder-[#8c90b0] focus:outline-none focus:border-[#1f30ff]" />
+                    <input name="subject" type="text" placeholder="Subject" value={form.subject} onChange={(e) => setForm({ ...form, subject: e.target.value })} className="w-full px-4 py-3 rounded-xl bg-[#141a45] border border-[#1d2560] text-sm text-[#f4f2ee] placeholder-[#8c90b0] focus:outline-none focus:border-[#1f30ff]" />
                     {errors.subject && <span className="text-[11px] text-rose-400">{errors.subject}</span>}
                   </div>
                   <div>
-                    <textarea rows="4" placeholder="Tell me about your project or idea..." value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className="w-full px-4 py-3 rounded-xl bg-[#141a45] border border-[#1d2560] text-sm text-[#f4f2ee] placeholder-[#8c90b0] focus:outline-none focus:border-[#1f30ff]" />
+                    <textarea name="message" rows="4" placeholder="Tell me about your project or idea..." value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className="w-full px-4 py-3 rounded-xl bg-[#141a45] border border-[#1d2560] text-sm text-[#f4f2ee] placeholder-[#8c90b0] focus:outline-none focus:border-[#1f30ff]" />
                     {errors.message && <span className="text-[11px] text-rose-400">{errors.message}</span>}
                   </div>
                   <button type="submit" disabled={sending} className="w-full py-3.5 rounded-full bg-[#1f30ff] hover:bg-[#3646ff] font-display text-2xl tracking-wider text-white transition-colors">
@@ -2506,10 +2676,10 @@
       }
 
       // ==========================================
-      // ROOT APPLICATION WITH EXACT DIVITHCHHAJED TRANSITIONS
+      // ROOT APPLICATION WITH LENIS + DYNAMIC BEND RIM + ROUTE CHOREOGRAPHY
       // ==========================================
       function App() {
-        const [phase, setPhase] = useState("loading"); // "loading" | "idle" | "cover" | "reveal"
+        const [phase, setPhase] = useState("loading");
         const [route, setRoute] = useState(() => {
           const hash = window.location.hash.replace("#/", "");
           return ["work", "about", "playground"].includes(hash) ? hash : "home";
@@ -2523,6 +2693,28 @@
         const [cursorLabel, setCursorLabel] = useState("");
         const [contactOpen, setContactOpen] = useState(false);
         const mainRef = useRef(null);
+
+        // Initialize Lenis Smooth Scrolling
+        useEffect(() => {
+          if (!window.Lenis) return;
+          const lenis = new window.Lenis({
+            duration: 1.15,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            smoothWheel: true
+          });
+          window.__lenis = lenis;
+          let rafId;
+          const raf = (time) => {
+            lenis.raf(time);
+            rafId = requestAnimationFrame(raf);
+          };
+          rafId = requestAnimationFrame(raf);
+          return () => {
+            cancelAnimationFrame(rafId);
+            lenis.destroy();
+            window.__lenis = null;
+          };
+        }, []);
 
         useEffect(() => {
           const onScroll = () => {
@@ -2547,44 +2739,32 @@
           return () => window.removeEventListener("hashchange", onHash);
         }, []);
 
-        // Exact divithchhajed.com 3-Phase Page Transition Choreography:
-        // Phase 1 ("cover"):
-        //   - Frame shrinks inward (0 -> 44px inset, 32px radius) over 550ms cubic-bezier(0.33, 1, 0.68, 1)
-        //   - Panel fades in (0 -> 1) over 300ms ease-out after 100ms delay
-        //   - Old page content exits over 400ms linear; 3D Logo flies elliptical arc (800ms) to center spinning -9 rad/s
-        // Phase 2 (Route Swap + 700ms Showcase Hold):
-        //   - Scroll resets to top, new route mounts hidden (.is-waiting), centered spinning 3D logo highlighted
-        // Phase 3 ("reveal"):
-        //   - Panel fades out (1 -> 0) over 400ms ease-in-out
-        //   - Frame expands outward (44px -> 0px) over 550ms cubic-bezier(0.33, 1, 0.68, 1) after 150ms delay
-        //   - 3D Logo flies cubic Bézier arc (1200ms) back to top-left executing 3 crisp turns + color lerp!
         const navigate = (target) => {
           setMobileOpen(false);
           setQuickMenuOpen(false);
           if (target === "contact") {
-            const el = document.getElementById("contact");
-            if (el) el.scrollIntoView({ behavior: "smooth" });
+            if (window.__lenis) window.__lenis.scrollTo("#contact");
+            else document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
             return;
           }
           if (target === route) {
-            window.scrollTo({ top: 0, behavior: "smooth" });
+            if (window.__lenis) window.__lenis.scrollTo(0);
+            else window.scrollTo({ top: 0, behavior: "smooth" });
             return;
           }
           if (phase === "cover" || phase === "reveal") return;
 
-          // Step 1: COVER
           setPhase("cover");
           setWaitingContent(true);
 
-          // Step 2: Route swap after 400ms exit + hold 700ms at center
           setTimeout(() => {
             setRoute(target);
             window.location.hash = target === "home" ? "#/" : `#/${target}`;
-            window.scrollTo(0, 0);
+            if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true });
+            else window.scrollTo(0, 0);
             setScrolledPastHero(false);
             setInFooter(false);
 
-            // Step 3: REVEAL after 700ms showcase hold
             setTimeout(() => {
               setPhase("reveal");
               setWaitingContent(false);
@@ -2630,7 +2810,7 @@
 
             <CustomCursor cursorLabel={cursorLabel} />
 
-            {/* REAL 3D WEBGL ROTATING "ADITYA NAIK" LOGO (flies center <-> top-left <-> bottom-center <-> footer) */}
+            {/* REAL 3D WEBGL ROTATING "ᴀᴅɪᴛʏᴀ ɴᴀɪᴋ" LOGO */}
             <Floating3DLogo
               phase={phase}
               route={route}
@@ -2642,29 +2822,22 @@
                 else setQuickMenuOpen((o) => !o);
               }}
               onGoHome={() => navigate("home")}
-              onScrollTop={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            />
-
-            {/* EXACT DIVITHCHHAJED.COM ROUTE TRANSITION PANEL & ROUNDED INSET FRAME */}
-            <div
-              className="page-panel"
-              style={{
-                opacity: isCovered ? 1 : 0,
-                transition: panelTransition
+              onScrollTop={() => {
+                if (window.__lenis) window.__lenis.scrollTo(0);
+                else window.scrollTo({ top: 0, behavior: "smooth" });
               }}
             />
+
+            {/* DYNAMIC SCROLL-DRIVEN HORIZON CURVE OVERLAY */}
+            <DynamicBendRim mainRef={mainRef} />
+
+            {/* ROUTE TRANSITION PANEL & ROUNDED INSET FRAME */}
+            <div className="page-panel" style={{ opacity: isCovered ? 1 : 0, transition: panelTransition }} />
             <div className={`page-frame ${phase === "cover" || phase === "reveal" ? "is-active" : ""}`}>
-              <i
-                className="page-frame__bezel"
-                style={{
-                  inset: bezelInset,
-                  borderRadius: bezelRadius,
-                  transition: bezelTransition
-                }}
-              />
+              <i className="page-frame__bezel" style={{ inset: bezelInset, borderRadius: bezelRadius, transition: bezelTransition }} />
             </div>
 
-            {/* TOP NAVBAR (Right-side 5 uppercase links; upper-left reserved solely for 3D ADITYA NAIK!) */}
+            {/* TOP NAVBAR */}
             <header className="absolute top-0 left-0 right-0 z-30 px-6 md:px-10 lg:px-[75px] pt-[36px] sm:pt-[52px]">
               <div className="max-w-[1440px] mx-auto flex items-center justify-end">
                 <nav className="hidden md:flex items-center gap-[clamp(22px,3.8vw,68px)]">
@@ -2681,10 +2854,7 @@
                   ))}
                 </nav>
 
-                <button
-                  onClick={() => setMobileOpen(!mobileOpen)}
-                  className="md:hidden px-3.5 py-2 rounded-full border border-[#1d2560] bg-[#141a45]/70 font-display text-lg tracking-wider text-white"
-                >
+                <button onClick={() => setMobileOpen(!mobileOpen)} className="md:hidden px-3.5 py-2 rounded-full border border-[#1d2560] bg-[#141a45]/70 font-display text-lg tracking-wider text-white">
                   {mobileOpen ? "CLOSE" : "MENU"}
                 </button>
               </div>
@@ -2692,9 +2862,7 @@
 
             {mobileOpen && (
               <div className="fixed inset-0 z-[9995] bg-[#1f30ff] flex flex-col justify-center px-8 gap-5">
-                <button onClick={() => setMobileOpen(false)} className="absolute top-8 right-6 font-display text-2xl text-white">
-                  CLOSE ✕
-                </button>
+                <button onClick={() => setMobileOpen(false)} className="absolute top-8 right-6 font-display text-2xl text-white">CLOSE ✕</button>
                 {navItems.map((item) => (
                   <button key={item.key} onClick={() => navigate(item.key)} className="font-display text-6xl text-left text-white hover:translate-x-3 transition-transform">
                     {item.label}
@@ -2716,7 +2884,7 @@
               {route === "playground" && <PlaygroundView />}
             </main>
 
-            {/* CURVED HORIZON + STICKY CONTACT FOOTER */}
+            {/* STICKY CONTACT FOOTER */}
             <StickyContactFooter
               onNavigate={navigate}
               onOpenContact={() => setContactOpen(true)}
