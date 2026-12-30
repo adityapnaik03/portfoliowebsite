@@ -1211,9 +1211,22 @@
             >
               <div ref={canvasHostRef} className="w-full h-full pointer-events-none" />
 
-              {tipText && (hovered || (posModeState === "bottom" && quickMenuOpen)) && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 pointer-events-none">
-                  <span className="px-3 py-1 rounded-full bg-[#f4f2ee] text-[#0a0e2a] text-[12px] font-semibold tracking-wide shadow-lg whitespace-nowrap">
+              {tipText && (
+                <div
+                  className={`absolute pointer-events-none transition-all duration-[250ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                    posModeState === "nav"
+                      ? "top-1/2 -translate-y-1/2 left-[calc(50%+126px)]"
+                      : "-top-3 left-1/2 -translate-x-1/2"
+                  }`}
+                  style={{
+                    opacity: hovered || (posModeState === "bottom" && quickMenuOpen) ? 1 : 0,
+                    transform:
+                      posModeState === "nav"
+                        ? `translateY(-50%) scale(${hovered ? 1 : 0.85})`
+                        : `translateX(-50%) scale(${hovered || (posModeState === "bottom" && quickMenuOpen) ? 1 : 0.85})`
+                  }}
+                >
+                  <span className="px-3.5 py-1.5 rounded-full bg-[#f4f2ee] text-[#0a0e2a] text-[13px] font-semibold tracking-wide shadow-lg whitespace-nowrap inline-block">
                     {tipText}
                   </span>
                 </div>
